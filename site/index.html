@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simple Finance Tracker: know where your money goes in 2 minutes a week</title>
-<meta name="description" content="A free Google Sheets template for people who gave up on budgeting apps. Write down your account balances once a week; the sheet works out what you spent, what you saved and your net worth. No transactions, no categories, no bank connections.">
+<meta name="description" content="A free Google Sheets template: write down your balances once a week, see what you spent, saved and own. No transactions to log.">
 <meta property="og:title" content="Simple Finance Tracker">
 <meta property="og:description" content="Track your money in 2 minutes a week. No transactions to log: just your balances, once a week.">
 <meta property="og:type" content="website">
@@ -172,8 +172,8 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
-    <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Telegram bot</a><a href="#faq">FAQ</a></div>
-    <a class="btn primary small" href="#start">Get the template</a>
+    <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Bot</a><a href="#faq">FAQ</a></div>
+    <a class="btn primary small" href="#start">Get template</a>
   </div>
 </nav>
 
@@ -182,24 +182,24 @@
     <div>
       <div class="kicker">Free Google Sheets template</div>
       <h1>Know where your money goes in <em>2&nbsp;minutes a&nbsp;week</em>.</h1>
-      <p class="lead">No transactions to log. No categories. No bank connections. Once a week you write down your account balances, and the sheet works out what you spent, what you saved and where your net worth is heading.</p>
+      <p class="lead">No transactions, no categories, no bank connections. Write down your balances once a week; the sheet does the rest.</p>
       <div class="ctas">
-        <a class="btn primary" href="#start">Get the free template →</a>
-        <a class="btn ghost" href="#how">See how it works</a>
+        <a class="btn primary" href="#start">Get template →</a>
+        <a class="btn ghost" href="#how">How it works</a>
       </div>
-      <p class="fine">Free · No sign-up · Your data stays in your own Google Drive</p>
+      <p class="fine">Free · Private · No sign-up</p>
     </div>
     <div class="card snap" aria-label="Example weekly snapshot">
-      <div class="top"><span>Sunday evening snapshot</span><span class="timer">⏱ 1 min 40 s</span></div>
+      <div class="top"><span>Sunday snapshot</span><span class="timer">⏱ 1 min 40 s</span></div>
       <table>
         <tr><td>Main account</td><td class="n">3,100</td><td class="was">was 2,000</td></tr>
         <tr><td>Cash</td><td class="n">120</td><td class="was">was 200</td></tr>
         <tr><td>Savings</td><td class="n">5,000</td><td class="was">same</td></tr>
-        <tr><td>Credit card</td><td class="n">−150</td><td class="was">was −150</td></tr>
+        <tr><td>Credit card</td><td class="n">−150</td><td class="was">same</td></tr>
         <tr><td>Salary this week</td><td class="n">+1,500</td><td class="was">income</td></tr>
       </table>
       <div class="result"><span>Spent this week</span><b>480 EUR</b></div>
-      <p class="note">Calculated for you. Plus net worth, savings rate and your normal weekly spend.</p>
+      <p class="note">Plus net worth and savings rate, calculated for you.</p>
     </div>
   </div>
 </header>
@@ -207,23 +207,22 @@
 <section id="who">
   <div class="wrap">
     <div class="kicker">Who it's for</div>
-    <h2>For everyone who gave up on budgeting, or never dared to start</h2>
-    <p class="lead">Most people don't fail at tracking money because they don't care. They fail because the usual way takes too much effort to keep up.</p>
+    <h2>For people who gave up on budgeting, or never started</h2>
     <div class="three">
       <div class="card">
         <span class="q">"I tried and quit"</span>
         <h3>Logging every purchase wore you out</h3>
-        <p>It worked for three weeks. Then you missed a few days, the backlog of receipts grew, and the app went quiet. Here there is no backlog: you never enter a transaction, and a missed week costs nothing.</p>
+        <p>No transactions here, and a missed week costs nothing.</p>
       </div>
       <div class="card">
         <span class="q">"I want to start, but how?"</span>
         <h3>You don't know where to begin</h3>
-        <p>Budgets, categories, envelopes, 50/30/20 rules… Skip all of it. Start with one number per account, once a week. The sheet does the maths and a step-by-step guide is built in.</p>
+        <p>Skip budgets and categories. One number per account, once a week.</p>
       </div>
       <div class="card">
         <span class="q">"It must be so much work"</span>
         <h3>You expect hours of upkeep</h3>
-        <p>It's a handful of numbers a week, copied from your banking apps. About two minutes. Setup is listing your accounts once, about ten minutes, with instructions for every step.</p>
+        <p>A few numbers a week, about two minutes. Setup takes ten.</p>
       </div>
     </div>
   </div>
@@ -233,13 +232,13 @@
   <div class="wrap">
     <div class="kicker">How it works</div>
     <h2>Your balances already contain every transaction</h2>
-    <p class="lead">Every coffee, bill and online order lowers the balance of some account. So if you know your balances last week, your balances this week and what you earned, you know how much you spent, without writing down a single purchase.</p>
+    <p class="lead">Every purchase lowers some balance. Compare two weeks, add income, and you know what you spent.</p>
     <div class="card formula">
       <span class="t">last week's balances</span><span class="op">−</span><span class="t">this week's balances</span><span class="op">+</span><span class="t">income</span><span class="op">=</span><span class="t res">what you spent</span>
     </div>
     <div class="two">
       <div class="card">
-        <h3>An example</h3>
+        <h3>Example</h3>
         <div class="calc">
           Main account &nbsp;2,000 → 3,100 &nbsp;&nbsp;= −1,100<br>
           Cash &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;200 → 120 &nbsp;&nbsp;&nbsp;&nbsp;= &nbsp;&nbsp;+80<br>
@@ -248,11 +247,11 @@
         </div>
       </div>
       <div class="card">
-        <h3>And it stays right when</h3>
+        <h3>It stays right when</h3>
         <ul>
-          <li><b>You move money between accounts.</b> One goes down, the other goes up: it cancels out.</li>
-          <li><b>You hold several currencies or crypto.</b> Everything is converted at that week's rate, and a rate or price move is shown separately, never counted as spending.</li>
-          <li><b>You lend money or invest it.</b> One "correction" line keeps the numbers honest.</li>
+          <li><b>You move money between accounts:</b> it cancels out.</li>
+          <li><b>You hold currencies or crypto:</b> rate moves aren't counted as spending.</li>
+          <li><b>You lend or invest:</b> one correction line.</li>
         </ul>
       </div>
     </div>
@@ -263,11 +262,10 @@
   <div class="wrap">
     <div class="kicker">The weekly ritual</div>
     <h2>Two minutes, once a week</h2>
-    <p class="lead">Pick a day, say Sunday evening. That's the whole commitment.</p>
     <div class="steps">
-      <div class="card"><h3>Open your banking apps</h3><p>Glance at each balance: bank, cards, cash in your wallet, crypto.</p><p class="time">≈ 60 seconds</p></div>
-      <div class="card"><h3>Type the numbers</h3><p>Copy last week's rows, change the amounts that moved. Or just answer the optional Telegram bot.</p><p class="time">≈ 45 seconds</p></div>
-      <div class="card"><h3>Look at the dashboard</h3><p>This week's spend, your normal week, savings rate and net worth, already calculated.</p><p class="time">≈ 15 seconds</p></div>
+      <div class="card"><h3>Open your banking apps</h3><p>Check each balance.</p><p class="time">≈ 60 seconds</p></div>
+      <div class="card"><h3>Type the numbers</h3><p>Or answer the Telegram bot.</p><p class="time">≈ 45 seconds</p></div>
+      <div class="card"><h3>Look at the dashboard</h3><p>Spend, savings rate, net worth.</p><p class="time">≈ 15 seconds</p></div>
     </div>
   </div>
 </section>
@@ -275,17 +273,17 @@
 <section id="features">
   <div class="wrap">
     <div class="kicker">Features</div>
-    <h2>Everything you need, nothing you have to maintain</h2>
+    <h2>Everything you need, nothing to maintain</h2>
     <div class="grid">
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Spend without transactions</h3><p>Weekly and monthly spending worked out from balances and income alone.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Any currency, plus crypto</h3><p>Pick your base currency. Rates and coin prices load from Google Finance for every week, history included.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M7 18V9M12 18V5M17 18v-6"/></svg></div><h3>Your normal week</h3><p>Medians over 4 weeks, 12 weeks and all time, so one holiday or a new laptop doesn't distort the picture. Averages too.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Savings rate and months</h3><p>Income, spend, saved and savings rate per month, plus a savings rate for the last 12 weeks.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Where your money is</h3><p>Net worth split into cash, bank, crypto and debts; cash by currency, bank by bank, pies by company, currency and country, and a history of every account by week or month.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Price moves kept apart</h3><p>If Bitcoin drops, your net worth falls but your spending doesn't. The sheet shows the "FX &amp; price effect" separately.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>A plan for the future</h3><p>Projects your net worth for two years under four spending scenarios, and shows week by week whether you're ahead or behind.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22c5-3 8-6.5 8-11V5l-8-3-8 3v6c0 4.5 3 8 8 11z"/></svg></div><h3>Private by design</h3><p>A sheet in your own Google Drive. No scripts, no add-ons, no bank logins, no account with us.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Forgiving</h3><p>Missed a week? Enter the next one, that week's spend simply covers two. Nothing to catch up on, ever.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Spend without transactions</h3><p>Weekly and monthly spend from balances and income.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Any currency, plus crypto</h3><p>Rates and prices from Google Finance, for every week.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M7 18V9M12 18V5M17 18v-6"/></svg></div><h3>Your normal week</h3><p>Medians that one holiday can't distort. Averages too.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Savings rate and months</h3><p>Income, spend and savings per month.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Where your money is</h3><p>By type, currency, bank and country, plus each account's history.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Price moves kept apart</h3><p>A Bitcoin drop lowers net worth, not spending.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>A plan for the future</h3><p>Net worth projected two years ahead, four scenarios.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22c5-3 8-6.5 8-11V5l-8-3-8 3v6c0 4.5 3 8 8 11z"/></svg></div><h3>Private by design</h3><p>Your own Google Drive. No scripts, no bank logins.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Forgiving</h3><p>Missed a week? Just enter the next one.</p></div>
     </div>
   </div>
 </section>
@@ -295,15 +293,15 @@
     <div class="kicker">Why balances</div>
     <h2>Transaction apps vs weekly snapshots</h2>
     <table class="compare">
-      <tr><th></th><th>Typical budgeting app</th><th>Simple Finance Tracker</th></tr>
-      <tr><td>What you enter</td><td>Every purchase, or you fix what the bank sync got wrong</td><td class="us">One number per account, once a week</td></tr>
-      <tr><td>Time</td><td>A few minutes every day, plus catching up</td><td class="us">About 2 minutes a week</td></tr>
-      <tr><td>Missed a week</td><td>A backlog that makes you quit</td><td class="us">Nothing to catch up on</td></tr>
-      <tr><td>Bank connections</td><td>Usually required</td><td class="us">None</td></tr>
-      <tr><td>Categories</td><td>Yes, and you maintain them</td><td class="us">None</td></tr>
+      <tr><th></th><th>Budgeting app</th><th>Simple Finance Tracker</th></tr>
+      <tr><td>You enter</td><td>Every purchase</td><td class="us">One balance per account, weekly</td></tr>
+      <tr><td>Time</td><td>Minutes every day</td><td class="us">2 minutes a week</td></tr>
+      <tr><td>Missed a week</td><td>A backlog</td><td class="us">Nothing to catch up</td></tr>
+      <tr><td>Bank connections</td><td>Usually</td><td class="us">None</td></tr>
+      <tr><td>Categories</td><td>To maintain</td><td class="us">None</td></tr>
       <tr><td>Cost</td><td>Often a subscription</td><td class="us">Free</td></tr>
     </table>
-    <p class="tradeoff"><b>The honest trade-off:</b> you see <i>how much</i> you spend, save and own, not <i>on what</i>. If you need "how much on restaurants", this isn't the tool for that. For most people the total is the number that changes behaviour.</p>
+    <p class="tradeoff"><b>The trade-off:</b> you see how much you spend, not on what. For most people the total is what matters.</p>
   </div>
 </section>
 
@@ -311,38 +309,38 @@
   <div class="wrap">
     <div class="kicker" style="color:#7fd3ac">Get started</div>
     <h2>Start this Sunday</h2>
-    <p class="lead">Everything is explained inside the sheet, in a "Start here" tab written for someone who has never seen it.</p>
+    <p class="lead">A "Start here" tab inside walks you through it.</p>
     <ol>
-      <li><b>Copy the template</b>Click the button, then "Make a copy". It lands in your Google Drive, private to you.</li>
-      <li><b>List your accounts</b>Bank accounts, cards, cash, crypto. About ten minutes, once.</li>
-      <li><b>Every week, type balances</b>Same day each week. The dashboard does the rest.</li>
+      <li><b>Copy the template</b>Private, in your Google Drive.</li>
+      <li><b>List your accounts</b>About ten minutes, once.</li>
+      <li><b>Type balances weekly</b>Same day each week.</li>
     </ol>
-    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy">Copy the free template →</a>
-    <p class="fine">Needs a Google account. Works in the browser and the Google Sheets app.</p>
+    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy">Copy template →</a>
+    <p class="fine">Needs a Google account.</p>
   </div>
 </section>
 
 <section class="bot" id="bot">
   <div class="wrap">
     <div>
-      <div class="kicker">Optional · for the curious</div>
-      <h2>A Telegram bot that asks you every Monday</h2>
-      <p class="lead">Don't want to open the sheet at all? Run your own small bot. It's free, open source, and only answers you.</p>
+      <div class="kicker">Optional</div>
+      <h2>A Telegram bot that asks every Monday</h2>
+      <p class="lead">Free, open source, answers only you.</p>
       <ul>
-        <li><b>Monday reminder:</b> it asks for each account in turn, with "same as last week" and "0" buttons, and writes the answers into your sheet.</li>
-        <li><b>Summary</b> right after: net worth, cash by currency, bank by bank, spend and savings rate.</li>
-        <li><b>Income any time:</b> <code>/income 2500 EUR salary</code>.</li>
-        <li><b>Ask in plain words</b>, like "spend by month this year". Claude writes a spreadsheet formula, your sheet computes it, and the bot sends you the answer. <b>Claude never sees your amounts.</b></li>
+        <li><b>Monday check-in:</b> one account at a time, with "same" and "0" buttons.</li>
+        <li><b>Summary</b> right after: net worth, spend, savings rate.</li>
+        <li><b>Income any time:</b> <code>/income 2500 EUR salary</code></li>
+        <li><b>Questions in plain words.</b> Claude writes a formula, your sheet computes it. <b>Claude never sees your amounts.</b></li>
       </ul>
       <div class="deploy">
         <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%2Ftree%2Fmain%2Fbot&project-name=finance-bot&repository-name=finance-bot&env=TELEGRAM_BOT_TOKEN,OWNER_USERNAME,SHEET_ID,GOOGLE_SERVICE_ACCOUNT,ANTHROPIC_API_KEY,CRON_SECRET&envDescription=See%20the%20table%20under%20Environment%20variables&envLink=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%23environment-variables"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
-        <a class="btn ghost small" href="https://github.com/nine876-ps/simple-finance-tracker#2-the-telegram-bot-optional">Code &amp; instructions on GitHub</a>
+        <a class="btn ghost small" href="https://github.com/nine876-ps/simple-finance-tracker#2-the-telegram-bot-optional">GitHub</a>
       </div>
-      <p class="fine">You'll need: your copy of the template, a Telegram bot token, a free Google service account and a free Vercel account. About 20 minutes. Questions need an Anthropic API key (a few cents each); everything else is free.</p>
+      <p class="fine">About 20 minutes to set up. Free, except questions (a few cents each).</p>
 
       <details class="prompt">
-        <summary>Not technical? Let an AI assistant walk you through it</summary>
-        <p class="fine" style="margin-top:8px">Copy this into ChatGPT, Claude or Gemini. It guides you one step at a time and never asks for your secrets.</p>
+        <summary>Not technical? Let an AI guide you</summary>
+        <p class="fine" style="margin-top:8px">Paste into ChatGPT, Claude or Gemini.</p>
         <div class="box">
           <button class="btn ghost small copy" type="button" onclick="copyPrompt(this)">Copy</button>
           <pre id="prompt">You are my patient setup guide. I want to set up the Telegram bot for "Simple Finance Tracker", a Google
@@ -409,25 +407,24 @@ Nov 2026  1,768.20</pre><i>=QUERY(Weekly!A2:I, …)</i></div>
     <div class="kicker">FAQ</div>
     <h2>Questions</h2>
     <div class="faq">
-      <details><summary>What questions can the sheet answer?</summary><p>How much did I spend last week, this month, this year? What is my normal week (the median), and is it going up or down? How much do I save, and what is my savings rate? What is my net worth, and how did it change week by week or month by month? How much is in each account, at each bank, in each currency and country? How much did exchange rates and crypto prices add or take away? And if I keep spending like this, where will my net worth be in a year or two? With the optional Telegram bot you can ask these in plain words.</p></details>
-      <details><summary>What data does it store?</summary><p>Only what you type in: one row per account per week (date, account, balance and an optional note), the income you received, the occasional correction, and your list of accounts (name, bank, country, type, currency). Plus exchange rates it fetches from Google Finance. No transactions, no shops, no card numbers, no bank logins. Everything sits in your own Google Sheet.</p></details>
-      <details><summary>What questions can't it answer?</summary><p>Anything about <i>what</i> you spent on: categories (restaurants vs groceries), shops, individual purchases, or a budget per category. It also doesn't see inside a week: it knows the weekly total, not day by day. It doesn't track how your stock or brokerage investments perform. And it is not a record of transactions for taxes or expense claims: your bank statements already are.</p></details>
-      <details><summary>Why is logging every transaction overkill for most people?</summary><p>Because it's a lot of work for data you will hardly ever use. Dozens of entries a week, sorting them into categories, fixing what the bank sync got wrong: that is exactly where most people give up. And the result mostly confirms what you already know (food and rent are the big ones), while the long tail of small categories rarely changes a decision. What changes behaviour is the total and its trend. When a week looks high, you can remember where the money went, since it was only seven days ago, or open your banking app, which already lists every payment.</p></details>
-      <details><summary>Don't I need categories to save money?</summary><p>Not to start. Knowing your real weekly spend and watching it move is what changes behaviour for most people. If one week looks high you'll remember why: it was only seven days ago.</p></details>
-      <details><summary>What if I miss a week?</summary><p>Nothing breaks. Enter the next week as usual; that week's spend simply covers two weeks. There is never a backlog.</p></details>
-      <details><summary>I pay cash a lot. Does that work?</summary><p>Yes. Count the cash in your wallet once a week and enter it like any account. Whatever left the wallet is counted as spent.</p></details>
-      <details><summary>Several currencies? Crypto? Debts?</summary><p>All supported. Enter each balance in its own currency or coin; the sheet converts everything to your base currency with Google Finance rates. Credit cards and loans are entered as negative numbers.</p></details>
-      <details><summary>What about stocks or an investment account?</summary><p>Their value moves with the market and would look like income or spending, so don't add them as accounts. When you move money into them, add one "correction" line: it counts as saved, not spent. The guide shows how.</p></details>
-      <details><summary>Is my data safe?</summary><p>The template is a plain Google Sheet that lives in your own Drive. It has no scripts or add-ons and never asks for bank logins. Only the currency codes are sent to Google Finance to fetch rates. The optional bot runs on your own free Vercel account.</p></details>
-      <details><summary>Does it work in Excel or Apple Numbers?</summary><p>No, it uses Google Sheets features (live exchange rates and modern formulas). The Google Sheets app works fine on a phone.</p></details>
-      <details><summary>Does it cost anything?</summary><p>The template is free. The Telegram bot is free to run on Vercel's free plan; only the optional questions use the Anthropic API, a few cents each.</p></details>
+      <details><summary>What questions can the sheet answer?</summary><p>How much you spend per week, month and year, and what your normal week is. How much you save. Your net worth and its history. Where your money is: by account, bank, currency and country. Where you'll be in a year or two.</p></details>
+      <details><summary>What data does it store?</summary><p>Only what you type: weekly balances, income, corrections and your account list. Plus exchange rates. No transactions, card numbers or bank logins.</p></details>
+      <details><summary>What can't it answer?</summary><p>What you spent on: categories, shops, single purchases. Day-by-day spend. How your investments perform.</p></details>
+      <details><summary>Why is logging every transaction overkill?</summary><p>It's a lot of work for data you rarely use, and it's why most people quit. The total and its trend are what change behaviour. If a week looks high, you'll remember why, or check your banking app.</p></details>
+      <details><summary>What if I miss a week?</summary><p>Enter the next one. That week's spend covers two.</p></details>
+      <details><summary>I pay cash a lot.</summary><p>Count your wallet weekly and enter it like any account.</p></details>
+      <details><summary>Currencies, crypto, debts?</summary><p>All supported. Debts are negative numbers.</p></details>
+      <details><summary>What about stocks?</summary><p>Don't add them as accounts. Record deposits as a correction: saved, not spent.</p></details>
+      <details><summary>Is my data safe?</summary><p>It's a plain sheet in your Drive: no scripts, no bank logins. The bot runs on your own Vercel account.</p></details>
+      <details><summary>Excel or Numbers?</summary><p>No, Google Sheets only. The phone app works.</p></details>
+      <details><summary>Does it cost anything?</summary><p>No. Only bot questions cost a few cents each.</p></details>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>Simple Finance Tracker · free template and open-source bot (MIT)</span>
+    <span>Simple Finance Tracker · free template, open-source bot</span>
     <span><a href="https://github.com/nine876-ps/simple-finance-tracker">GitHub</a> · Made by <a href="https://seredkin.me/">Paul Seredkin</a></span>
   </div>
 </footer>
