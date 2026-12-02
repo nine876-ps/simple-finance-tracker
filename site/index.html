@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Finance Tracker: know where your money goes in 2 minutes a week</title>
+<meta name="description" content="A free Google Sheets template for people who gave up on budgeting apps. Write down your account balances once a week; the sheet works out what you spent, what you saved and your net worth. No transactions, no categories, no bank connections.">
+<meta property="og:title" content="Simple Finance Tracker">
+<meta property="og:description" content="Track your money in 2 minutes a week. No transactions to log: just your balances, once a week.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://simple-finance-tracker.seredkin.me/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f7b55'/><path d='M8 21l5-5 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+  :root {
+    --bg: #fbfaf6; --paper: #ffffff; --ink: #1c1d1a; --muted: #5f625b; --faint: #8d9088; --line: #e6e4dc;
+    --green: #0f7b55; --green-soft: #e3f2ea; --amber: #b86a00; --amber-soft: #fbf0dc; --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--green); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+  h2 { font-size: clamp(30px, 4.4vw, 42px); margin-bottom: 14px; }
+  h3 { font-size: 22px; margin-bottom: 8px; }
+  .lead { color: var(--muted); font-size: 20px; max-width: 680px; }
+  section { padding: 88px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  .kicker { font: 600 13px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(251, 250, 246, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--ink); text-decoration: none; font-size: 17px; }
+  .brand svg { width: 26px; height: 26px; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+  nav .links a { color: var(--muted); text-decoration: none; }
+  nav .links a:hover { color: var(--ink); }
+  @media (max-width: 760px) { nav .links { display: none; } nav .btn { margin-left: auto; } }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font: 600 16px/1 var(--sans);
+         text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--green); color: #fff; }
+  .btn.primary:hover { background: #0b6847; }
+  .btn.ghost { background: var(--paper); color: var(--ink); border-color: var(--line); }
+  .btn.small { padding: 9px 14px; font-size: 14px; }
+
+  /* hero */
+  .hero { padding: 80px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); margin-bottom: 22px; }
+  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero .lead { margin-bottom: 30px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fine { margin-top: 18px; font-size: 14px; color: var(--faint); }
+  @media (max-width: 880px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 12px 32px -18px rgba(30, 40, 20, .25); }
+  .snap { padding: 22px 24px; }
+  .snap .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+  .timer { background: var(--green-soft); color: var(--green); padding: 4px 10px; border-radius: 99px; font-weight: 600; font-size: 13px; }
+  .snap table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .snap td { padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .snap td.n { text-align: right; font-family: var(--mono); font-size: 14px; }
+  .snap td.was { color: var(--faint); font-size: 13px; text-align: right; padding-left: 10px; }
+  .snap .result { margin-top: 16px; display: flex; justify-content: space-between; align-items: baseline; }
+  .snap .result b { font-family: var(--serif); font-size: 30px; }
+  .snap .note { font-size: 13px; color: var(--faint); margin-top: 6px; }
+
+  /* for whom */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .three .card { padding: 26px; }
+  .three .card .q { font-family: var(--serif); font-size: 15px; color: var(--amber); background: var(--amber-soft); display: inline-block; padding: 3px 10px; border-radius: 99px; margin-bottom: 14px; }
+  .three p { color: var(--muted); font-size: 16.5px; }
+  @media (max-width: 880px) { .three { grid-template-columns: 1fr; } }
+
+  /* how */
+  .formula { margin: 36px 0 28px; padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 19px; }
+  .formula .t { background: var(--bg); border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; }
+  .formula .op { font-family: var(--serif); font-size: 26px; color: var(--faint); }
+  .formula .t.res { background: var(--green-soft); border-color: transparent; color: var(--green); font-weight: 650; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .two .card { padding: 26px; }
+  .two p, .two li { color: var(--muted); font-size: 16.5px; }
+  .two ul { padding-left: 20px; }
+  .two li + li { margin-top: 6px; }
+  .calc { font-family: var(--mono); font-size: 14.5px; line-height: 1.9; color: var(--ink); }
+  .calc .hl { color: var(--green); font-weight: 700; }
+  @media (max-width: 880px) { .two { grid-template-columns: 1fr; } }
+
+  /* ritual */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; counter-reset: s; }
+  .steps .card { padding: 26px; position: relative; }
+  .steps .card::before { counter-increment: s; content: counter(s); position: absolute; top: -16px; left: 24px; width: 34px; height: 34px; border-radius: 50%;
+                         background: var(--green); color: #fff; font: 700 16px/34px var(--sans); text-align: center; }
+  .steps .time { font-size: 13px; color: var(--faint); margin-top: 10px; }
+  .steps p { color: var(--muted); font-size: 16.5px; }
+  @media (max-width: 880px) { .steps { grid-template-columns: 1fr; gap: 30px; } }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 40px; }
+  .grid > div { background: var(--paper); padding: 26px; }
+  .grid h3 { font-size: 19px; }
+  .grid p { color: var(--muted); font-size: 16px; }
+  .grid .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--green-soft); color: var(--green); display: grid; place-items: center; margin-bottom: 14px; }
+  .grid .ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+  /* compare */
+  .compare { width: 100%; border-collapse: collapse; margin-top: 36px; font-size: 16.5px; background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .compare th, .compare td { text-align: left; padding: 15px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare th { font-size: 14px; color: var(--muted); font-weight: 600; background: var(--bg); }
+  .compare td:first-child { color: var(--muted); width: 26%; }
+  .compare td.us { color: var(--ink); font-weight: 550; background: #f6fbf8; }
+  .compare tr:last-child td { border-bottom: 0; }
+  .tradeoff { margin-top: 22px; padding: 18px 22px; border-left: 3px solid var(--amber); background: var(--amber-soft); border-radius: 0 10px 10px 0; color: #5b4310; font-size: 16.5px; }
+  @media (max-width: 640px) { .compare td, .compare th { padding: 12px; font-size: 15px; } }
+
+  /* start */
+  .start { background: var(--ink); color: #f2f1ec; }
+  .start h2 { color: #fff; }
+  .start .lead { color: #b9bab3; }
+  .start ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 40px 0 36px; counter-reset: s; }
+  .start li { border-top: 1px solid #3a3b36; padding-top: 18px; color: #c9cac3; font-size: 16.5px; }
+  .start li b { display: block; color: #fff; font-family: var(--serif); font-size: 21px; margin-bottom: 6px; font-weight: 600; }
+  .start .fine { color: #8d8e87; }
+  @media (max-width: 880px) { .start ol { grid-template-columns: 1fr; } }
+
+  /* bot */
+  .bot .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .bot ul { list-style: none; margin: 22px 0 28px; }
+  .bot li { padding-left: 30px; position: relative; color: var(--muted); font-size: 16.5px; margin-bottom: 12px; }
+  .bot li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--green-soft);
+                    box-shadow: inset 0 0 0 5px var(--green-soft), inset 0 0 0 9px var(--green); }
+  .bot li b { color: var(--ink); }
+  .chat { padding: 18px; font-size: 15px; background: #eef1ec; }
+  .msg { max-width: 86%; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; background: #fff; line-height: 1.45; }
+  .msg.me { margin-left: auto; background: #d9f2df; }
+  .msg .b { font-weight: 650; }
+  .msg .btns { display: flex; gap: 6px; margin-top: 8px; }
+  .msg .btns span { flex: 1; text-align: center; background: #f1f3f0; border-radius: 8px; padding: 6px; font-size: 13.5px; color: var(--green); font-weight: 600; }
+  .msg pre { font: 12.5px/1.5 var(--mono); margin: 6px 0 2px; white-space: pre; overflow-x: auto; }
+  .msg i { color: var(--faint); font-size: 12px; font-family: var(--mono); }
+  .deploy { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .prompt { margin-top: 26px; }
+  .prompt summary { cursor: pointer; font-weight: 600; font-size: 16.5px; color: var(--ink); }
+  .prompt .box { position: relative; margin-top: 12px; }
+  .prompt pre { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; font: 13px/1.55 var(--mono); white-space: pre-wrap; max-height: 340px; overflow: auto; color: #33352f; }
+  .prompt .copy { position: absolute; top: 10px; right: 10px; }
+  @media (max-width: 880px) { .bot .wrap { grid-template-columns: 1fr; } }
+
+  /* faq */
+  .faq { max-width: 780px; margin-top: 32px; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+  .faq summary::after { content: "+"; color: var(--faint); font-weight: 400; font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { color: var(--muted); margin-top: 10px; font-size: 16.5px; }
+
+  footer { padding: 40px 0 56px; color: var(--faint); font-size: 14.5px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
+    <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Telegram bot</a><a href="#faq">FAQ</a></div>
+    <a class="btn primary small" href="#start">Get the template</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Free Google Sheets template</div>
+      <h1>Know where your money goes in <em>2&nbsp;minutes a&nbsp;week</em>.</h1>
+      <p class="lead">No transactions to log. No categories. No bank connections. Once a week you write down your account balances, and the sheet works out what you spent, what you saved and where your net worth is heading.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#start">Get the free template →</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="fine">Free · No sign-up · Your data stays in your own Google Drive</p>
+    </div>
+    <div class="card snap" aria-label="Example weekly snapshot">
+      <div class="top"><span>Sunday evening snapshot</span><span class="timer">⏱ 1 min 40 s</span></div>
+      <table>
+        <tr><td>Main account</td><td class="n">3,100</td><td class="was">was 2,000</td></tr>
+        <tr><td>Cash</td><td class="n">120</td><td class="was">was 200</td></tr>
+        <tr><td>Savings</td><td class="n">5,000</td><td class="was">same</td></tr>
+        <tr><td>Credit card</td><td class="n">−150</td><td class="was">was −150</td></tr>
+        <tr><td>Salary this week</td><td class="n">+1,500</td><td class="was">income</td></tr>
+      </table>
+      <div class="result"><span>Spent this week</span><b>480 EUR</b></div>
+      <p class="note">Calculated for you. Plus net worth, savings rate and your normal weekly spend.</p>
+    </div>
+  </div>
+</header>
+
+<section id="who">
+  <div class="wrap">
+    <div class="kicker">Who it's for</div>
+    <h2>For everyone who gave up on budgeting, or never dared to start</h2>
+    <p class="lead">Most people don't fail at tracking money because they don't care. They fail because the usual way takes too much effort to keep up.</p>
+    <div class="three">
+      <div class="card">
+        <span class="q">"I tried and quit"</span>
+        <h3>Logging every purchase wore you out</h3>
+        <p>It worked for three weeks. Then you missed a few days, the backlog of receipts grew, and the app went quiet. Here there is no backlog: you never enter a transaction, and a missed week costs nothing.</p>
+      </div>
+      <div class="card">
+        <span class="q">"I want to start, but how?"</span>
+        <h3>You don't know where to begin</h3>
+        <p>Budgets, categories, envelopes, 50/30/20 rules… Skip all of it. Start with one number per account, once a week. The sheet does the maths and a step-by-step guide is built in.</p>
+      </div>
+      <div class="card">
+        <span class="q">"It must be so much work"</span>
+        <h3>You expect hours of upkeep</h3>
+        <p>It's a handful of numbers a week, copied from your banking apps. About two minutes. Setup is listing your accounts once, about ten minutes, with instructions for every step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Your balances already contain every transaction</h2>
+    <p class="lead">Every coffee, bill and online order lowers the balance of some account. So if you know your balances last week, your balances this week and what you earned, you know how much you spent, without writing down a single purchase.</p>
+    <div class="card formula">
+      <span class="t">last week's balances</span><span class="op">−</span><span class="t">this week's balances</span><span class="op">+</span><span class="t">income</span><span class="op">=</span><span class="t res">what you spent</span>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>An example</h3>
+        <div class="calc">
+          Main account &nbsp;2,000 → 3,100 &nbsp;&nbsp;= −1,100<br>
+          Cash &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;200 → 120 &nbsp;&nbsp;&nbsp;&nbsp;= &nbsp;&nbsp;+80<br>
+          Salary received &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= +1,500<br>
+          <span class="hl">Spent this week &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= &nbsp;&nbsp;480 EUR</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>And it stays right when</h3>
+        <ul>
+          <li><b>You move money between accounts.</b> One goes down, the other goes up: it cancels out.</li>
+          <li><b>You hold several currencies or crypto.</b> Everything is converted at that week's rate, and a rate or price move is shown separately, never counted as spending.</li>
+          <li><b>You lend money or invest it.</b> One "correction" line keeps the numbers honest.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ritual">
+  <div class="wrap">
+    <div class="kicker">The weekly ritual</div>
+    <h2>Two minutes, once a week</h2>
+    <p class="lead">Pick a day, say Sunday evening. That's the whole commitment.</p>
+    <div class="steps">
+      <div class="card"><h3>Open your banking apps</h3><p>Glance at each balance: bank, cards, cash in your wallet, crypto.</p><p class="time">≈ 60 seconds</p></div>
+      <div class="card"><h3>Type the numbers</h3><p>Copy last week's rows, change the amounts that moved. Or just answer the optional Telegram bot.</p><p class="time">≈ 45 seconds</p></div>
+      <div class="card"><h3>Look at the dashboard</h3><p>This week's spend, your normal week, savings rate and net worth, already calculated.</p><p class="time">≈ 15 seconds</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">Features</div>
+    <h2>Everything you need, nothing you have to maintain</h2>
+    <div class="grid">
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Spend without transactions</h3><p>Weekly and monthly spending worked out from balances and income alone.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Any currency, plus crypto</h3><p>Pick your base currency. Rates and coin prices load from Google Finance for every week, history included.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M7 18V9M12 18V5M17 18v-6"/></svg></div><h3>Your normal week</h3><p>Medians over 4 weeks, 12 weeks and all time, so one holiday or a new laptop doesn't distort the picture. Averages too.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Savings rate and months</h3><p>Income, spend, saved and savings rate per month, plus a savings rate for the last 12 weeks.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Where your money is</h3><p>Net worth split into cash, bank, crypto and debts; cash by currency, bank by bank, pies by company, currency and country, and a history of every account by week or month.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Price moves kept apart</h3><p>If Bitcoin drops, your net worth falls but your spending doesn't. The sheet shows the "FX &amp; price effect" separately.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>A plan for the future</h3><p>Projects your net worth for two years under four spending scenarios, and shows week by week whether you're ahead or behind.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22c5-3 8-6.5 8-11V5l-8-3-8 3v6c0 4.5 3 8 8 11z"/></svg></div><h3>Private by design</h3><p>A sheet in your own Google Drive. No scripts, no add-ons, no bank logins, no account with us.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Forgiving</h3><p>Missed a week? Enter the next one, that week's spend simply covers two. Nothing to catch up on, ever.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="kicker">Why balances</div>
+    <h2>Transaction apps vs weekly snapshots</h2>
+    <table class="compare">
+      <tr><th></th><th>Typical budgeting app</th><th>Simple Finance Tracker</th></tr>
+      <tr><td>What you enter</td><td>Every purchase, or you fix what the bank sync got wrong</td><td class="us">One number per account, once a week</td></tr>
+      <tr><td>Time</td><td>A few minutes every day, plus catching up</td><td class="us">About 2 minutes a week</td></tr>
+      <tr><td>Missed a week</td><td>A backlog that makes you quit</td><td class="us">Nothing to catch up on</td></tr>
+      <tr><td>Bank connections</td><td>Usually required</td><td class="us">None</td></tr>
+      <tr><td>Categories</td><td>Yes, and you maintain them</td><td class="us">None</td></tr>
+      <tr><td>Cost</td><td>Often a subscription</td><td class="us">Free</td></tr>
+    </table>
+    <p class="tradeoff"><b>The honest trade-off:</b> you see <i>how much</i> you spend, save and own, not <i>on what</i>. If you need "how much on restaurants", this isn't the tool for that. For most people the total is the number that changes behaviour.</p>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="kicker" style="color:#7fd3ac">Get started</div>
+    <h2>Start this Sunday</h2>
+    <p class="lead">Everything is explained inside the sheet, in a "Start here" tab written for someone who has never seen it.</p>
+    <ol>
+      <li><b>Copy the template</b>Click the button, then "Make a copy". It lands in your Google Drive, private to you.</li>
+      <li><b>List your accounts</b>Bank accounts, cards, cash, crypto. About ten minutes, once.</li>
+      <li><b>Every week, type balances</b>Same day each week. The dashboard does the rest.</li>
+    </ol>
+    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy">Copy the free template →</a>
+    <p class="fine">Needs a Google account. Works in the browser and the Google Sheets app.</p>
+  </div>
+</section>
+
+<section class="bot" id="bot">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Optional · for the curious</div>
+      <h2>A Telegram bot that asks you every Monday</h2>
+      <p class="lead">Don't want to open the sheet at all? Run your own small bot. It's free, open source, and only answers you.</p>
+      <ul>
+        <li><b>Monday reminder:</b> it asks for each account in turn, with "same as last week" and "0" buttons, and writes the answers into your sheet.</li>
+        <li><b>Summary</b> right after: net worth, cash by currency, bank by bank, spend and savings rate.</li>
+        <li><b>Income any time:</b> <code>/income 2500 EUR salary</code>.</li>
+        <li><b>Ask in plain words</b>, like "spend by month this year". Claude writes a spreadsheet formula, your sheet computes it, and the bot sends you the answer. <b>Claude never sees your amounts.</b></li>
+      </ul>
+      <div class="deploy">
+        <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%2Ftree%2Fmain%2Fbot&project-name=finance-bot&repository-name=finance-bot&env=TELEGRAM_BOT_TOKEN,OWNER_USERNAME,SHEET_ID,GOOGLE_SERVICE_ACCOUNT,ANTHROPIC_API_KEY,CRON_SECRET&envDescription=See%20the%20table%20under%20Environment%20variables&envLink=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%23environment-variables"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
+        <a class="btn ghost small" href="https://github.com/nine876-ps/simple-finance-tracker#2-the-telegram-bot-optional">Code &amp; instructions on GitHub</a>
+      </div>
+      <p class="fine">You'll need: your copy of the template, a Telegram bot token, a free Google service account and a free Vercel account. About 20 minutes. Questions need an Anthropic API key (a few cents each); everything else is free.</p>
+
+      <details class="prompt">
+        <summary>Not technical? Let an AI assistant walk you through it</summary>
+        <p class="fine" style="margin-top:8px">Copy this into ChatGPT, Claude or Gemini. It guides you one step at a time and never asks for your secrets.</p>
+        <div class="box">
+          <button class="btn ghost small copy" type="button" onclick="copyPrompt(this)">Copy</button>
+          <pre id="prompt">You are my patient setup guide. I want to set up the Telegram bot for "Simple Finance Tracker", a Google
+Sheets template where I enter my account balances once a week. The bot asks me for the balances every
+Monday, writes them into my sheet and sends me a summary. The code and the official instructions are here:
+https://github.com/nine876-ps/simple-finance-tracker (read the README if you can open links).
+
+Assume I am not technical. Rules:
+- One step at a time. Tell me exactly where to click, then wait until I say "done" or describe a problem.
+- Before starting, ask which device I'm on (computer is strongly recommended) and whether I already have
+  a Google account, a GitHub account and Telegram.
+- NEVER ask me to paste a secret into this chat: not the Telegram bot token, not the Google JSON key file,
+  not the Anthropic API key, not the cron secret. Tell me where to paste them instead (the Vercel form).
+  If I paste one by mistake, tell me to revoke it and create a new one.
+- If a screen looks different from what you describe, ask me what I see and adapt.
+
+The steps:
+1. Make my own copy of the template:
+   https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy
+   Then help me find the sheet ID (the part of the address between /d/ and /edit) and keep it in a note.
+   Suggest I fill the Accounts tab now, using its "Start here" tab.
+2. Google service account (a robot account the bot uses to edit my sheet):
+   create a project at console.cloud.google.com, enable the "Google Sheets API",
+   create a service account (no roles needed), create a JSON key for it (a file downloads), and copy the
+   service account's email address.
+3. Share my sheet with that email as Editor (untick "Notify people").
+4. Telegram: create a bot with @BotFather (/newbot), keep the token private. Then /setjoingroups → Disable.
+   Check that my own Telegram account has a username (Settings → Username): the bot only answers that username.
+5. Optional: an Anthropic API key at console.anthropic.com for asking questions about my finances
+   (a few cents per question). If I don't want it, I'll type "none" in step 6.
+6. Deploy: open the README on GitHub and click the "Deploy with Vercel" button. Help me sign in with GitHub
+   and fill in: TELEGRAM_BOT_TOKEN, OWNER_USERNAME (my Telegram username without @), SHEET_ID,
+   GOOGLE_SERVICE_ACCOUNT (the whole content of the JSON file: open it in a text editor, select all, copy),
+   ANTHROPIC_API_KEY (or "none"), CRON_SECRET (any long random text). Then Deploy.
+7. Open https://&lt;my-project&gt;.vercel.app/api/bot?task=setup and read me what it says. "ok": true means done.
+   If not, use the README's Troubleshooting table to fix it.
+8. Open my bot in Telegram, press Start, then send /balances to try it.
+
+At the end, summarise what I set up, remind me that the weekly message comes on Mondays around 07:00 UTC,
+and how to change that (the schedule in bot/vercel.json in my copy of the repository).</pre>
+        </div>
+      </details>
+    </div>
+
+    <div class="card chat" aria-label="Example conversation with the bot">
+      <div class="msg"><span class="b">Weekly check-in:</span> 5 accounts for the week ending 29.11.<br><br><span class="b">Main account</span> (EUR) · 1/5<br>Last: 2,000. Type the amount.
+        <div class="btns"><span>Same: 2,000</span><span>0</span></div></div>
+      <div class="msg me">3100</div>
+      <div class="msg"><span class="b">Cash</span> (EUR) · 2/5<br>Last: 200.
+        <div class="btns"><span>Same: 200</span><span>0</span></div></div>
+      <div class="msg me">120</div>
+      <div class="msg">… <span class="b">All accounts saved.</span><br>Spend, last week: <span class="b">480.00</span><br>Savings rate: <span class="b">68%</span></div>
+      <div class="msg me">spend by month this year</div>
+      <div class="msg"><span class="b">Spend by month, 2026</span><pre>Month     Spend
+Sep 2026  1,912.40
+Oct 2026  2,105.75
+Nov 2026  1,768.20</pre><i>=QUERY(Weekly!A2:I, …)</i></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Don't I need categories to save money?</summary><p>Not to start. Knowing your real weekly spend and watching it move is what changes behaviour for most people. If one week looks high you'll remember why: it was only seven days ago.</p></details>
+      <details><summary>What if I miss a week?</summary><p>Nothing breaks. Enter the next week as usual; that week's spend simply covers two weeks. There is never a backlog.</p></details>
+      <details><summary>I pay cash a lot. Does that work?</summary><p>Yes. Count the cash in your wallet once a week and enter it like any account. Whatever left the wallet is counted as spent.</p></details>
+      <details><summary>Several currencies? Crypto? Debts?</summary><p>All supported. Enter each balance in its own currency or coin; the sheet converts everything to your base currency with Google Finance rates. Credit cards and loans are entered as negative numbers.</p></details>
+      <details><summary>What about stocks or an investment account?</summary><p>Their value moves with the market and would look like income or spending, so don't add them as accounts. When you move money into them, add one "correction" line: it counts as saved, not spent. The guide shows how.</p></details>
+      <details><summary>Is my data safe?</summary><p>The template is a plain Google Sheet that lives in your own Drive. It has no scripts or add-ons and never asks for bank logins. Only the currency codes are sent to Google Finance to fetch rates. The optional bot runs on your own free Vercel account.</p></details>
+      <details><summary>Does it work in Excel or Apple Numbers?</summary><p>No, it uses Google Sheets features (live exchange rates and modern formulas). The Google Sheets app works fine on a phone.</p></details>
+      <details><summary>Does it cost anything?</summary><p>The template is free. The Telegram bot is free to run on Vercel's free plan; only the optional questions use the Anthropic API, a few cents each.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Simple Finance Tracker · free template and open-source bot (MIT)</span>
+    <span><a href="https://github.com/nine876-ps/simple-finance-tracker">GitHub</a> · Made by <a href="https://seredkin.me/">Paul Seredkin</a></span>
+  </div>
+</footer>
+
+<script>
+  function copyPrompt(btn) {
+    navigator.clipboard.writeText(document.getElementById("prompt").innerText).then(() => {
+      btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1800);
+    });
+  }
+</script>
+</body>
+</html>
