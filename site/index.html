@@ -34,14 +34,14 @@
   /* nav */
   nav { position: sticky; top: 0; z-index: 10; background: rgba(251, 250, 246, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   nav .wrap { display: flex; align-items: center; gap: 28px; height: 62px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--ink); text-decoration: none; font-size: 17px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--ink); text-decoration: none; font-size: 17px; white-space: nowrap; }
   .brand svg { width: 26px; height: 26px; }
   nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
   nav .links a { color: var(--muted); text-decoration: none; }
   nav .links a:hover { color: var(--ink); }
   @media (max-width: 760px) { nav .links { display: none; } nav .btn { margin-left: auto; } }
 
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font: 600 16px/1 var(--sans);
+  .btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; gap: 8px; padding: 13px 22px; border-radius: 10px; font: 600 16px/1 var(--sans);
          text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .15s; }
   .btn:hover { transform: translateY(-1px); }
   .btn.primary { background: var(--green); color: #fff; }
@@ -57,7 +57,7 @@
   .hero .lead { margin-bottom: 30px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .fine { margin-top: 18px; font-size: 14px; color: var(--faint); }
-  @media (max-width: 880px) { .hero .wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 
   .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 12px 32px -18px rgba(30, 40, 20, .25); }
   .snap { padding: 22px 24px; }
@@ -76,7 +76,7 @@
   .three .card { padding: 26px; }
   .three .card .q { font-family: var(--serif); font-size: 15px; color: var(--amber); background: var(--amber-soft); display: inline-block; padding: 3px 10px; border-radius: 99px; margin-bottom: 14px; }
   .three p { color: var(--muted); font-size: 16.5px; }
-  @media (max-width: 880px) { .three { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .three { grid-template-columns: minmax(0, 1fr); } }
 
   /* how */
   .formula { margin: 36px 0 28px; padding: 26px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; font-size: 19px; }
@@ -90,7 +90,7 @@
   .two li + li { margin-top: 6px; }
   .calc { font-family: var(--mono); font-size: 14.5px; line-height: 1.9; color: var(--ink); }
   .calc .hl { color: var(--green); font-weight: 700; }
-  @media (max-width: 880px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .two { grid-template-columns: minmax(0, 1fr); } }
 
   /* ritual */
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; counter-reset: s; }
@@ -99,7 +99,7 @@
                          background: var(--green); color: #fff; font: 700 16px/34px var(--sans); text-align: center; }
   .steps .time { font-size: 13px; color: var(--faint); margin-top: 10px; }
   .steps p { color: var(--muted); font-size: 16.5px; }
-  @media (max-width: 880px) { .steps { grid-template-columns: 1fr; gap: 30px; } }
+  @media (max-width: 880px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 30px; } }
 
   /* features */
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 40px; }
@@ -109,7 +109,7 @@
   .grid .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--green-soft); color: var(--green); display: grid; place-items: center; margin-bottom: 14px; }
   .grid .ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 880px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 580px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 
   /* compare */
   .compare { width: 100%; border-collapse: collapse; margin-top: 36px; font-size: 16.5px; background: var(--paper); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
@@ -119,7 +119,35 @@
   .compare td.us { color: var(--ink); font-weight: 550; background: #f6fbf8; }
   .compare tr:last-child td { border-bottom: 0; }
   .tradeoff { margin-top: 22px; padding: 18px 22px; border-left: 3px solid var(--amber); background: var(--amber-soft); border-radius: 0 10px 10px 0; color: #5b4310; font-size: 16.5px; }
-  @media (max-width: 640px) { .compare td, .compare th { padding: 12px; font-size: 15px; } }
+  @media (max-width: 640px) { .compare td, .compare th { padding: 10px; font-size: 14px; } }
+
+  /* phones: nothing may be wider than the screen */
+  .hero .wrap > *, .bot .wrap > *, .two > *, .three > *, .steps > *, .grid > * { min-width: 0; }
+  .calc, .msg pre { overflow-x: auto; }
+  .compare { table-layout: fixed; }
+  .compare td, .compare th { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 18px; }
+    section { padding: 56px 0; }
+    .hero { padding: 36px 0 56px; }
+    .hero h1 { font-size: 38px; }
+    .lead { font-size: 17.5px; }
+    .ctas .btn { flex: 1 1 auto; justify-content: center; }
+    .snap { padding: 18px; }
+    .formula { padding: 18px; font-size: 16px; gap: 8px 10px; }
+    .formula .op { font-size: 20px; }
+    .two .card, .three .card, .steps .card, .grid > div { padding: 20px; }
+    .calc { font-size: 12.5px; }
+    .compare td:first-child { width: 27%; }
+    .chat { padding: 12px; }
+    .msg { max-width: 92%; }
+    .prompt pre { font-size: 12px; padding: 14px; }
+    footer .wrap { flex-direction: column; }
+    nav .wrap { gap: 12px; }
+    .brand { font-size: 15px; gap: 8px; }
+    .brand svg { width: 24px; height: 24px; }
+  }
 
   /* start */
   .start { background: var(--ink); color: #f2f1ec; }
@@ -129,7 +157,7 @@
   .start li { border-top: 1px solid #3a3b36; padding-top: 18px; color: #c9cac3; font-size: 16.5px; }
   .start li b { display: block; color: #fff; font-family: var(--serif); font-size: 21px; margin-bottom: 6px; font-weight: 600; }
   .start .fine { color: #8d8e87; }
-  @media (max-width: 880px) { .start ol { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .start ol { grid-template-columns: minmax(0, 1fr); } }
 
   /* bot */
   .bot .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
@@ -138,6 +166,7 @@
   .bot li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--green-soft);
                     box-shadow: inset 0 0 0 5px var(--green-soft), inset 0 0 0 9px var(--green); }
   .bot li b { color: var(--ink); }
+  .bot code { font: 14px/1.4 var(--mono); background: var(--green-soft); color: var(--green); padding: 2px 6px; border-radius: 5px; white-space: nowrap; }
   .chat { padding: 18px; font-size: 15px; background: #eef1ec; }
   .msg { max-width: 86%; padding: 10px 14px; border-radius: 14px; margin-bottom: 10px; background: #fff; line-height: 1.45; }
   .msg.me { margin-left: auto; background: #d9f2df; }
@@ -147,12 +176,15 @@
   .msg pre { font: 12.5px/1.5 var(--mono); margin: 6px 0 2px; white-space: pre; overflow-x: auto; }
   .msg i { color: var(--faint); font-size: 12px; font-family: var(--mono); }
   .deploy { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .deploy a { display: inline-flex; height: 36px; }
+  .deploy img { height: 36px; width: auto; display: block; }
+  .deploy .btn { height: 36px; padding: 0 16px; }
   .prompt { margin-top: 26px; }
   .prompt summary { cursor: pointer; font-weight: 600; font-size: 16.5px; color: var(--ink); }
   .prompt .box { position: relative; margin-top: 12px; }
   .prompt pre { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; font: 13px/1.55 var(--mono); white-space: pre-wrap; max-height: 340px; overflow: auto; color: #33352f; }
   .prompt .copy { position: absolute; top: 10px; right: 10px; }
-  @media (max-width: 880px) { .bot .wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 880px) { .bot .wrap { grid-template-columns: minmax(0, 1fr); } }
 
   /* faq */
   .faq { max-width: 780px; margin-top: 32px; }
@@ -173,7 +205,7 @@
   <div class="wrap">
     <a class="brand" href="#"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
     <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Bot</a><a href="#faq">FAQ</a></div>
-    <a class="btn primary small" href="#start">Get template</a>
+    <a class="btn primary small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
   </div>
 </nav>
 
@@ -184,7 +216,7 @@
       <h1>Know where your money goes in <em>2&nbsp;minutes a&nbsp;week</em>.</h1>
       <p class="lead">No transactions, no categories, no bank connections. Write down your balances once a week; the sheet does the rest.</p>
       <div class="ctas">
-        <a class="btn primary" href="#start">Get template →</a>
+        <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template →</a>
         <a class="btn ghost" href="#how">How it works</a>
       </div>
       <p class="fine">Free · Private · No sign-up</p>
@@ -315,7 +347,7 @@
       <li><b>List your accounts</b>About ten minutes, once.</li>
       <li><b>Type balances weekly</b>Same day each week.</li>
     </ol>
-    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy">Copy template →</a>
+    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Copy template →</a>
     <p class="fine">Needs a Google account.</p>
   </div>
 </section>
