@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/e/static/:path*", "destination": "https://eu-assets.i.posthog.com/static/:path*" },
-    { "source": "/e/:path*", "destination": "https://eu.i.posthog.com/:path*" }
+    { "source": "/e/static/:path(.*)", "destination": "https://eu-assets.i.posthog.com/static/:path" },
+    { "source": "/e/:path(.*)", "destination": "https://eu.i.posthog.com/:path" }
   ]
 }
