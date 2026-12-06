@@ -21,6 +21,8 @@
 <meta name="twitter:description" content="What changed in the Simple Finance Tracker template and Telegram bot.">
 <meta name="twitter:image" content="https://simple-finance-tracker.seredkin.me/og.png">
 <link rel="alternate" type="application/rss+xml" title="Simple Finance Tracker changelog" href="https://simple-finance-tracker.seredkin.me/changelog.xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f7b55'/><path d='M8 21l5-5 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <style>
   :root {
@@ -94,6 +96,18 @@
     <h1>Changelog</h1>
     <p>What changed in the template and the Telegram bot. Follow along with the <a href="/changelog.xml">RSS feed</a>.</p>
   </header>
+
+  <article class="entry" id="2026-12-06-guides">
+    <div class="meta"><span class="tag">Guides</span><time datetime="2026-12-06">6 December 2026</time></div>
+    <h2>Bot setup guide and corrected claims</h2>
+    <ul>
+      <li><b>A full bot setup guide.</b> <a href="/guides/telegram-finance-bot-google-sheets#setup">Every step on one page</a>, with each click described, the six values Vercel asks for in plain words, the Deploy button and a troubleshooting table. No coding needed.</li>
+      <li><b>Using the bot? Match your snapshot day.</b> The bot files each answer under the week that ends on your snapshot day (the weekday of your first Balances date; Sunday in an empty sheet). It asks on Mondays, so either use Monday as your snapshot day or move the bot to your day. <a href="/guides/telegram-finance-bot-google-sheets#week">How</a>.</li>
+      <li><b>Currencies, stated exactly.</b> The site used to say "any currency, plus crypto". Precisely: EUR, USD, GBP, CHF, PLN, BTC and ETH are preloaded; you can add other codes (up to 25), and they get a rate when Google Finance prices them; stablecoins count as USD. The template itself hasn't changed.</li>
+      <li><b>Two guide formulas fixed.</b> The historical rate formulas now end at <code>A2+1</code>, so they return the snapshot day's close rather than the day before. The monthly <code>QUERY</code> now reads its headers from row 1.</li>
+    </ul>
+    <p>Your sheet and your bot don't need any changes.</p>
+  </article>
 
   <article class="entry" id="2026-12-06">
     <div class="meta"><span class="tag">Bot</span><time datetime="2026-12-06">6 December 2026</time></div>
