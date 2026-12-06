@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multi-Currency Net Worth Spreadsheet in Google Sheets (with GOOGLEFINANCE)</title>
+<title>Multi-Currency Net Worth Spreadsheet (Google Sheets)</title>
 <meta name="description" content="Track accounts in EUR, USD, GBP and more in one Google Sheet: record balances in their own currency, convert with GOOGLEFINANCE, and keep exchange-rate moves out of spending.">
 <link rel="canonical" href="https://simple-finance-tracker.seredkin.me/guides/multi-currency-net-worth-spreadsheet">
 <meta property="og:site_name" content="Simple Finance Tracker">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Multi-Currency Net Worth Spreadsheet in Google Sheets (with GOOGLEFINANCE)">
+<meta property="og:title" content="Multi-Currency Net Worth Spreadsheet (Google Sheets)">
 <meta property="og:description" content="Track accounts in EUR, USD, GBP and more in one Google Sheet: record balances in their own currency, convert with GOOGLEFINANCE, and keep exchange-rate moves out of spending.">
 <meta property="og:url" content="https://simple-finance-tracker.seredkin.me/guides/multi-currency-net-worth-spreadsheet">
 <meta property="og:image" content="https://simple-finance-tracker.seredkin.me/og.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Simple Finance Tracker: know where your money goes in 2 minutes a week">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Multi-Currency Net Worth Spreadsheet in Google Sheets (with GOOGLEFINANCE)">
+<meta name="twitter:title" content="Multi-Currency Net Worth Spreadsheet (Google Sheets)">
 <meta name="twitter:description" content="Track accounts in EUR, USD, GBP and more in one Google Sheet: record balances in their own currency, convert with GOOGLEFINANCE, and keep exchange-rate moves out of spending.">
 <meta name="twitter:image" content="https://simple-finance-tracker.seredkin.me/og.png">
 <link rel="alternate" type="application/rss+xml" title="Simple Finance Tracker changelog" href="https://simple-finance-tracker.seredkin.me/changelog.xml">
@@ -37,7 +37,7 @@
    "datePublished": "2026-12-06",
    "dateModified": "2026-12-06",
    "inLanguage": "en",
-   "wordCount": 992,
+   "wordCount": 1048,
    "author": {
     "@type": "Person",
     "name": "Paul Seredkin",
@@ -121,10 +121,10 @@
 <p>Pick one <b>base currency</b>: the one you think in. All totals are shown in it. Then convert each balance using the exchange rate on the day you took the snapshot.</p>
 <p>Google Sheets has exchange rates built in, through <code>GOOGLEFINANCE</code>. Today's rate from US dollars to euros:</p>
 <pre><code>=GOOGLEFINANCE("CURRENCY:USDEUR")</code></pre>
-<p>The rate on a past date is trickier. Asked for a date, <code>GOOGLEFINANCE</code> returns a small table (with headers), and on weekends there may be no rate at all. This formula asks for the last few days up to the date in A2 and takes the latest close:</p>
-<pre><code>=LET(r, GOOGLEFINANCE("CURRENCY:USDEUR", "price", A2-5, A2), INDEX(r, ROWS(r), 2))</code></pre>
+<p>The rate on a past date is trickier. Asked for a date, <code>GOOGLEFINANCE</code> returns a small table (with headers), and on weekends there may be no rate at all. This formula asks for the last few days up to and including the date in A2 and takes the latest close. Google Finance time-stamps each daily close just before midnight, so an end date of <code>A2</code> would stop at the day before; <code>A2+1</code> includes the snapshot day:</p>
+<pre><code>=LET(r, GOOGLEFINANCE("CURRENCY:USDEUR", "price", A2-5, A2+1), INDEX(r, ROWS(r), 2))</code></pre>
 <p>To make it work for any currency in column C, build the code from the cell:</p>
-<pre><code>=IF(C2="EUR", 1, LET(r, GOOGLEFINANCE("CURRENCY:"&amp;C2&amp;"EUR", "price", A2-5, A2), INDEX(r, ROWS(r), 2)))</code></pre>
+<pre><code>=IF(C2="EUR", 1, LET(r, GOOGLEFINANCE("CURRENCY:"&amp;C2&amp;"EUR", "price", A2-5, A2+1), INDEX(r, ROWS(r), 2)))</code></pre>
 <p>Then the value in your base currency is simply amount × rate. Net worth for a date is the sum of those values.</p>
 <div class="note">Calling <code>GOOGLEFINANCE</code> on every row gets slow once you have hundreds of rows. A faster layout is a separate <i>Rates</i> tab: one row per week, one column per currency, filled once. Then each balance row just looks up its rate.</div>
 
@@ -151,7 +151,7 @@ This week   1,000 USD × 0.88 = 880 EUR
 <h3>Which currency should be my base?</h3>
 <p>The one you spend most in, or the one you'll retire in. If you change your mind later, a well-built sheet just recalculates history at the old rates.</p>
 <h3>What if Google Finance doesn't know my currency?</h3>
-<p>Most major currencies work. For a less common one, the lookup may return an error. You can type the rate yourself for each week, or, for a currency pegged to another, use the one it's pegged to.</p>
+<p>Most major currencies work. For a less common one, the lookup may return an error. In a sheet you build yourself, you can type the rate for each week. In the Simple Finance Tracker template, rates come only from Google Finance, so for a currency it doesn't know, use the currency it's pegged to (USD for stablecoins), or leave that account out if it's small.</p>
 <h3>Stablecoins like USDT or USDC?</h3>
 <p>Treat them as USD. That's what they're designed to track, and it avoids a separate price feed.</p>
 <h3>Income in another currency?</h3>
@@ -182,7 +182,7 @@ This week   1,000 USD × 0.88 = 880 EUR
       <ul>
     <li><a href="/guides/track-crypto-and-bank-accounts">How to track crypto and bank accounts in one spreadsheet</a><span>Crypto and bank in one net worth, without API keys or wallet connections.</span></li>
     <li><a href="/guides/net-worth-tracker-google-sheets">How to track your net worth in Google Sheets</a><span>What to count, a sheet layout that never breaks, and the formulas.</span></li>
-    <li><a href="/guides/calculate-spending-from-balances">How to calculate your spending from your bank balances</a><span>The formula, credit cards, monthly totals, and median vs average.</span></li>
+    <li><a href="/guides/calculate-spending-from-balances">How to calculate your spending from your bank balances</a><span>The formula, hard cases like loans and joint accounts, bank statements, and a fix-it table.</span></li>
       </ul>
     </section>
   </article>

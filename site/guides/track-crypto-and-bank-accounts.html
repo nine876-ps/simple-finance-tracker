@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Track Crypto and Bank Accounts in One Google Sheet (No API Keys)</title>
+<title>Track Crypto and Bank Accounts in One Google Sheet</title>
 <meta name="description" content="See crypto and bank balances in one net worth, without connecting exchanges. Record coins, price them with GOOGLEFINANCE, and keep price swings out of your spending.">
 <link rel="canonical" href="https://simple-finance-tracker.seredkin.me/guides/track-crypto-and-bank-accounts">
 <meta property="og:site_name" content="Simple Finance Tracker">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Track Crypto and Bank Accounts in One Google Sheet (No API Keys)">
+<meta property="og:title" content="Track Crypto and Bank Accounts in One Google Sheet">
 <meta property="og:description" content="See crypto and bank balances in one net worth, without connecting exchanges. Record coins, price them with GOOGLEFINANCE, and keep price swings out of your spending.">
 <meta property="og:url" content="https://simple-finance-tracker.seredkin.me/guides/track-crypto-and-bank-accounts">
 <meta property="og:image" content="https://simple-finance-tracker.seredkin.me/og.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Simple Finance Tracker: know where your money goes in 2 minutes a week">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Track Crypto and Bank Accounts in One Google Sheet (No API Keys)">
+<meta name="twitter:title" content="Track Crypto and Bank Accounts in One Google Sheet">
 <meta name="twitter:description" content="See crypto and bank balances in one net worth, without connecting exchanges. Record coins, price them with GOOGLEFINANCE, and keep price swings out of your spending.">
 <meta name="twitter:image" content="https://simple-finance-tracker.seredkin.me/og.png">
 <link rel="alternate" type="application/rss+xml" title="Simple Finance Tracker changelog" href="https://simple-finance-tracker.seredkin.me/changelog.xml">
@@ -37,7 +37,7 @@
    "datePublished": "2026-12-06",
    "dateModified": "2026-12-06",
    "inLanguage": "en",
-   "wordCount": 935,
+   "wordCount": 962,
    "author": {
     "@type": "Person",
     "name": "Paul Seredkin",
@@ -124,9 +124,9 @@
 <p>Google Sheets can price the major coins the same way it prices currencies:</p>
 <pre><code>=GOOGLEFINANCE("CURRENCY:BTCEUR")
 =GOOGLEFINANCE("CURRENCY:ETHUSD")</code></pre>
-<p>For a past date, ask for a few days and take the last close (weekends can be missing for some pairs):</p>
-<pre><code>=LET(r, GOOGLEFINANCE("CURRENCY:BTCEUR", "price", A2-5, A2), INDEX(r, ROWS(r), 2))</code></pre>
-<p>Coverage is limited. Bitcoin and Ether work. Many smaller coins don't. If a coin returns an error, your choices are: type its price yourself each week, track it via a coin it's pegged to, or leave it out if it's small. A spreadsheet that relies on add-ons or API keys to price hundreds of tokens is a different kind of tool, with more to break and more to secure.</p>
+<p>For a past date, ask for a few days and take the last close (weekends can be missing for some pairs). The end date is <code>A2+1</code> so that the snapshot day itself is included:</p>
+<pre><code>=LET(r, GOOGLEFINANCE("CURRENCY:BTCEUR", "price", A2-5, A2+1), INDEX(r, ROWS(r), 2))</code></pre>
+<p>Coverage is limited. Bitcoin and Ether work. Many smaller coins don't. If a coin returns an error, your choices are: type its price yourself each week (in a sheet you build), track it via the currency it's pegged to (USD for stablecoins), or leave it out if it's small. A spreadsheet that relies on add-ons or API keys to price hundreds of tokens is a different kind of tool, with more to break and more to secure.</p>
 <p>The <a href="/guides/multi-currency-net-worth-spreadsheet">multi-currency guide</a> explains a faster layout: one Rates tab with a column per currency or coin, so each price is fetched once per week instead of once per row.</p>
 
 <h2>Price moves are not spending</h2>
@@ -159,7 +159,7 @@ Net worth change                    −600 EUR
 <p>A manual weekly entry needs neither. You read the balance in the app and type it in. Two minutes a week, nothing to revoke, nothing to leak. Your sheet knows your numbers; nobody else does.</p>
 
 <h2>A template built for this</h2>
-<p>The free <a href="/"><b>Simple Finance Tracker</b></a> Google Sheets template has crypto as an account type next to cash, bank and liabilities. BTC and ETH prices load from Google Finance for every week, any other currency can be added by its code, and stablecoins use USD.</p>
+<p>The free <a href="/"><b>Simple Finance Tracker</b></a> Google Sheets template has crypto as an account type next to cash, bank and liabilities. BTC and ETH prices load from Google Finance for every week. You can add another code, but it gets a price only if Google Finance has one; stablecoins use USD.</p>
 <ul>
   <li>Net worth is split into cash, bank, crypto and liabilities.</li>
   <li>Spending is calculated at each week's price, and the <b>FX and price effect</b> has its own column, so a Bitcoin drop lowers your net worth, not your spending.</li>
