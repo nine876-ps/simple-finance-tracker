@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Calculate Monthly Spending From Your Bank Balances</title>
-<meta name="description" content="Work out weekly and monthly spending from account balances and income, with credit cards, transfers and corrections. Formulas and examples for Google Sheets.">
+<meta name="description" content="Work out weekly and monthly spending from balances or bank statements: credit cards, loans, joint accounts, refunds, Sheets formulas and a fix-it table.">
 <link rel="canonical" href="https://simple-finance-tracker.seredkin.me/guides/calculate-spending-from-balances">
 <meta property="og:site_name" content="Simple Finance Tracker">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Calculate Monthly Spending From Your Bank Balances">
-<meta property="og:description" content="Work out weekly and monthly spending from account balances and income, with credit cards, transfers and corrections. Formulas and examples for Google Sheets.">
+<meta property="og:description" content="Work out weekly and monthly spending from balances or bank statements: credit cards, loans, joint accounts, refunds, Sheets formulas and a fix-it table.">
 <meta property="og:url" content="https://simple-finance-tracker.seredkin.me/guides/calculate-spending-from-balances">
 <meta property="og:image" content="https://simple-finance-tracker.seredkin.me/og.png">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Simple Finance Tracker: know where your money goes in 2 minutes a week">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Calculate Monthly Spending From Your Bank Balances">
-<meta name="twitter:description" content="Work out weekly and monthly spending from account balances and income, with credit cards, transfers and corrections. Formulas and examples for Google Sheets.">
+<meta name="twitter:description" content="Work out weekly and monthly spending from balances or bank statements: credit cards, loans, joint accounts, refunds, Sheets formulas and a fix-it table.">
 <meta name="twitter:image" content="https://simple-finance-tracker.seredkin.me/og.png">
 <link rel="alternate" type="application/rss+xml" title="Simple Finance Tracker changelog" href="https://simple-finance-tracker.seredkin.me/changelog.xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f7b55'/><path d='M8 21l5-5 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
@@ -30,14 +30,14 @@
   {
    "@type": "Article",
    "headline": "How to calculate your spending from your bank balances",
-   "description": "Work out weekly and monthly spending from account balances and income, with credit cards, transfers and corrections. Formulas and examples for Google Sheets.",
+   "description": "Work out weekly and monthly spending from balances or bank statements: credit cards, loans, joint accounts, refunds, Sheets formulas and a fix-it table.",
    "url": "https://simple-finance-tracker.seredkin.me/guides/calculate-spending-from-balances",
    "mainEntityOfPage": "https://simple-finance-tracker.seredkin.me/guides/calculate-spending-from-balances",
    "image": "https://simple-finance-tracker.seredkin.me/og.png",
    "datePublished": "2026-12-06",
    "dateModified": "2026-12-06",
    "inLanguage": "en",
-   "wordCount": 989,
+   "wordCount": 1548,
    "author": {
     "@type": "Person",
     "name": "Paul Seredkin",
@@ -98,72 +98,98 @@
     <header class="head" id="intro">
       <div class="kicker">Guide</div>
       <h1>How to calculate your spending from your bank balances</h1>
-      <p class="lead">The formula, how it handles credit cards and transfers, how to get monthly totals, and why the median tells you more than the average.</p>
-      <p class="meta">Updated <time datetime="2026-12-06">6 December 2026</time> · 4 min read</p>
+      <p class="lead">The formula and every awkward case: credit cards, loans, joint accounts, work expenses, missed weeks. Plus monthly totals from bank statements, Google Sheets formulas and a fix-it table.</p>
+      <p class="meta">Updated <time datetime="2026-12-06">6 December 2026</time> · 7 min read</p>
       <p class="tpl">Want the formulas ready-made? <a href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-calculate-spending-from-balances:top">Copy the free spending tracker template</a>; it does every calculation below in Google Sheets.</p>
     </header>
     <section class="body" id="guide">
-<p>You can work out exactly how much you spent in a week or a month without a single receipt. All you need is your account balances at two points in time and the income that arrived in between. This guide walks through the calculation step by step, with formulas you can use in Google Sheets.</p>
+<p>You can work out exactly how much you spent in a week or a month without a single receipt. All you need is your account balances at two points in time and the income that arrived in between. This is the reference version: the formula, every awkward case we know of, the Google Sheets formulas, and a table for when the number looks wrong. For the idea itself and who it suits, read <a href="/guides/budget-without-tracking-transactions">budgeting without tracking transactions</a>.</p>
 
 <h2>The formula</h2>
-<pre><code>spend = (balances at the start − balances at the end) + income</code></pre>
-<p>Read it like this. Start with what you had. Add what came in. Whatever is missing at the end must have gone out. If it didn't go to another of your own accounts, it was spent.</p>
+<pre><code>spend = (balances at the start − balances at the end) + income + corrections</code></pre>
+<p>Read it like this. Start with what you had. Add what came in. Whatever is missing at the end must have gone out. If it didn't go to another of your own accounts, it was spent. Corrections are for the rare money that left without being spent (more below).</p>
 
 <h2>Step by step, with several accounts</h2>
 <div class="example"><b>Example: one week, four accounts</b>
 <div class="scroll"><table class="t">
-  <tr><th>Account</th><th class="n">Last week</th><th class="n">This week</th><th class="n">Start − end</th></tr>
-  <tr><td>Current account</td><td class="n">2,000</td><td class="n">3,100</td><td class="n">−1,100</td></tr>
-  <tr><td>Cash</td><td class="n">200</td><td class="n">120</td><td class="n">+80</td></tr>
-  <tr><td>Savings</td><td class="n">5,000</td><td class="n">5,000</td><td class="n">0</td></tr>
-  <tr><td>Credit card</td><td class="n">−150</td><td class="n">−150</td><td class="n">0</td></tr>
-  <tr><td><b>Total</b></td><td class="n">7,050</td><td class="n">8,070</td><td class="n">−1,020</td></tr>
+  <tr><th>Account</th><th class="n">Start</th><th class="n">End</th><th class="n">Start − end</th></tr>
+  <tr><td>Current account</td><td class="n">1,840</td><td class="n">2,610</td><td class="n">−770</td></tr>
+  <tr><td>Savings</td><td class="n">4,000</td><td class="n">4,300</td><td class="n">−300</td></tr>
+  <tr><td>Cash</td><td class="n">90</td><td class="n">60</td><td class="n">+30</td></tr>
+  <tr><td>Credit card</td><td class="n">−220</td><td class="n">−410</td><td class="n">+190</td></tr>
+  <tr><td><b>Total</b></td><td class="n">5,710</td><td class="n">6,560</td><td class="n">−850</td></tr>
 </table></div>
-<div class="calc">Start − end           −1,020
-Income (salary)       +1,500
-<span class="hl">Spent this week          480</span></div>
+<div class="calc">Start − end           −850
+Income (salary)     +1,500
+<span class="hl">Spent this week        650</span></div>
 </div>
-<p>Notice you don't need to calculate each account separately. The total at the start minus the total at the end gives the same result. Doing it per account just makes mistakes easier to spot.</p>
+<p>The 300 moved to savings is inside these numbers and cancels out: current account −300, savings +300. You don't need to calculate each account separately; the total at the start minus the total at the end gives the same result. Doing it per account just makes mistakes easier to spot.</p>
 
 <h2>Credit cards and other debts</h2>
 <p>Enter what you owe as a <b>negative</b> balance. Then the formula works without any special rules.</p>
 <div class="example"><b>Example</b>
-<p>Your card goes from −150 to −400 during the week. Start − end = −150 − (−400) = <b>+250</b>. You spent 250 on the card.</p>
-<p>The next week you pay the card off from your current account. Current account: −400. Card: from −400 to 0, so +400. They cancel out: the payment itself isn't spending. The purchases were already counted the week you made them.</p>
+<p>In the week above, the card went from −220 to −410: start − end = −220 − (−410) = <b>+190</b>. You spent 190 on it.</p>
+<p>The next week you pay the card off from your current account. Current account: −410. Card: from −410 to 0, so +410. They cancel out: the payment itself isn't spending. The purchases were already counted the week you made them.</p>
 </div>
 
-<h2>Transfers cancel out</h2>
-<p>Moving 1,000 from current to savings: current shows +1,000 in the start − end column, savings −1,000. Total: zero. This is why you should track <b>every</b> account you move money between. Leave the savings account out, and that transfer would look like 1,000 of spending.</p>
+<h2>Transfers cancel out, if you track both sides</h2>
+<p>This is why you track <b>every</b> account you move money between. Leave the savings account out, and the 300 transfer in the example would look like 300 of spending.</p>
 
 <h2>Corrections: when money leaves without being spent</h2>
-<p>A few things look like spending to the formula but aren't:</p>
+<p>A correction is a number added to that week's spend. Use it when money leaves or appears without being spent or earned:</p>
 <ul>
-  <li>You lend someone money.</li>
-  <li>You move money into an investment or pension account you don't track.</li>
-  <li>You start tracking an account that already had money in it (it looks like money appeared from nowhere).</li>
+  <li>You lend a friend 500: correction −500. When they pay you back, +500.</li>
+  <li>You move 1,000 into an investment or pension account you don't track: correction −1,000 (saved, not spent).</li>
+  <li>You start tracking an account that already had 300 in it: correction +300 in the week you first enter it. Otherwise the 300 looks like money from nowhere.</li>
 </ul>
-<p>Add a correction for that week: a number that's added to spend. Lent 500: correction −500. Moved 1,000 to investments: correction −1,000 (saved, not spent). New account with 300 in it: correction +300 in the week you first enter it.</p>
-<p>The full formula becomes:</p>
-<pre><code>spend = (start − end) + income + corrections</code></pre>
+
+<h2>Harder cases</h2>
+<h3>Joint accounts</h3>
+<p>Simplest: don't track the joint account. Your transfers into it count as spending, which is what they pay for. If you do track it, also record your partner's deposits into it as income, and accept that your spend now includes theirs: you're measuring the household.</p>
+<h3>Work expenses you get back</h3>
+<p>You pay 400 for a work trip and get it back three weeks later. Don't record the refund as income. The trip week looks 400 higher and the refund week 400 lower; over the month it evens out. For clean weeks, add a correction of −400 when you pay and +400 when you're repaid.</p>
+<h3>Cash withdrawals</h3>
+<p>If you track your wallet, a withdrawal cancels out: bank −200, wallet +200. The cash counts as spent when it leaves your wallet. If you don't track cash, the withdrawal counts as spent at once, which is fine if you spend it all anyway.</p>
+<h3>Loan repayments: principal and interest</h3>
+<p>Track the loan as a negative balance. You pay 500; the loan goes from −80,000 to −79,580.</p>
+<div class="calc">Current account    start − end   +500
+Loan               start − end   −420
+<span class="hl">Spent                             80</span>   (the interest)</div>
+<p>The 420 of principal is money you still own, as less debt, so it isn't spending. If you don't track the loan, the whole 500 counts as spending; add a correction of −420 if you want only the interest counted.</p>
+<h3>An account opened mid-week</h3>
+<p>If you funded it from an account you track, it's a transfer: no correction. If money arrived from outside (a gift, a deposit from someone else), it's income. Only an account that already held money before you started tracking it needs a correction.</p>
+<h3>A missed week</h3>
+<p>Enter the next week as usual. Its spend covers two weeks, and the total is still right. For medians, you can halve it, or leave that double week out.</p>
+<h3>Pending card payments</h3>
+<p>Banks show pending and booked amounts differently. It doesn't matter which you use, as long as you use the same one every week.</p>
+
+<h2>How to calculate monthly spending from two bank statements</h2>
+<p>If all you have is statements, the same formula works month by month. Take the opening balance of one statement and the closing balance of the same statement, for every account, and add the income received in that month:</p>
+<div class="example"><b>Example: one month, one account</b>
+<div class="calc">Opening balance, 1 May      3,200
+Closing balance, 31 May     2,950
+Salary received            +2,600
+<span class="hl">Spent in May                2,850</span></div>
+</div>
+<p>With several accounts, add up all the openings and all the closings first. Count only real income as income: a statement's credits also include refunds and transfers from your own other accounts, and those aren't income.</p>
 
 <h2>Doing it in Google Sheets</h2>
 <p>Keep balances in a long table, one row per account per date (see <a href="/guides/net-worth-tracker-google-sheets">the net worth guide</a> for why). Columns: A = date, B = account, C = amount. Keep income in a second tab, <i>Income</i>, with A = date and B = amount.</p>
-<p>Then make a <i>Weekly</i> tab with one row per date. Put the dates in column A, oldest first, starting in A2. In B2, the total for that date:</p>
+<p>Then make a <i>Weekly</i> tab with one row per date. Put headers in row 1 (Date, Total, Income, Spend, Month) and the dates in column A from A2, oldest first. In B2, the total for that date:</p>
 <pre><code>=SUMIFS(Balances!C:C, Balances!A:A, A2)</code></pre>
 <p>In C3, the income that arrived during the week ending on A3 (after the previous date, up to and including this one):</p>
 <pre><code>=SUMIFS(Income!B:B, Income!A:A, "&gt;"&amp;A2, Income!A:A, "&lt;="&amp;A3)</code></pre>
 <p>In D3, the spending for that week:</p>
 <pre><code>=B2 - B3 + C3</code></pre>
-<p>Fill B down from row 2, and C and D down from row 3. The first week has no spending figure: you need two weeks to compare.</p>
+<p>Fill B down from row 2, and C and D down from row 3. The first week has no spending figure: you need two weeks to compare. If you use corrections, add them as another column and include it in D.</p>
 
 <h2>Monthly spending from weekly numbers</h2>
-<p>Two simple options.</p>
 <p><b>Sum the weeks.</b> Give each week to the month its end date falls in, and add them up. A week from 28 November to 4 December counts for December. Over a year it evens out.</p>
 <p><b>Take month-end snapshots.</b> Use the same formula with the balances on the last day of each month. More precise, but you have to remember to check on that exact day.</p>
-<p>In Sheets, add a helper column E to the Weekly tab with the month each week belongs to. In E3, fill down, and format the column as a date:</p>
+<p>In Sheets, add the month to column E of the Weekly tab. In E3, fill down, and format the column as a date:</p>
 <pre><code>=EOMONTH(A3, 0)</code></pre>
-<p>Then a monthly table is one <code>QUERY</code>:</p>
-<pre><code>=QUERY(Weekly!A2:E, "select E, sum(D) where D is not null group by E label E 'Month', sum(D) 'Spend'", 1)</code></pre>
+<p>Then a monthly table is one <code>QUERY</code>. The range starts at row 1, so the last argument, <code>1</code>, tells it that row 1 holds the headers:</p>
+<pre><code>=QUERY(Weekly!A1:E, "select E, sum(D) where D is not null group by E label E 'Month', sum(D) 'Spend'", 1)</code></pre>
 
 <h2>Median versus average</h2>
 <p>Once you have a few months of weeks, you'll want to know what a normal week costs you. Use the <b>median</b>, not just the average.</p>
@@ -172,19 +198,22 @@ Income (salary)       +1,500
 Average:       750
 <span class="hl">Median:        420</span></div>
 </div>
-<p>The average says you spend 750 a week. You don't: one holiday pulled it up. The median, the middle value, says 420, which is what a normal week really looks like. Keep both: the average tells you the true total cost of your life, including holidays; the median tells you what an ordinary week costs.</p>
+<p>The average says you spend 750 a week. You don't: one holiday pulled it up. The median, the middle value, says 420, which is what a normal week really looks like. Keep both: the average tells you the true cost of your life, including holidays; the median tells you what an ordinary week costs.</p>
 <p>In Sheets: <code>=MEDIAN(D3:D)</code> and <code>=AVERAGE(D3:D)</code>.</p>
 
 <h2>When the number looks wrong</h2>
-<ul>
-  <li><b>Spending is negative or much too low:</b> money came in that you didn't record as income. A transfer from someone, a loan, a new account. Add the income or a correction.</li>
-  <li><b>Spending is much too high:</b> income is missing, or money went somewhere you don't track. Add the income or a correction.</li>
-  <li><b>A spike you can't explain:</b> check that every account has a balance for both dates. A missing row counts as zero.</li>
-</ul>
+<div class="scroll"><table class="t">
+  <tr><th>What you see</th><th>Likely cause</th><th>Fix</th></tr>
+  <tr><td>Spending is negative</td><td>Money came in that isn't recorded: income, a repayment, a new account</td><td>Add the income, or a correction</td></tr>
+  <tr><td>Spending is far too high</td><td>Missing income, or money moved to an account you don't track</td><td>Add the income, track the account, or add a correction</td></tr>
+  <tr><td>A spike you can't explain</td><td>An account has no balance for one of the two dates; a missing row counts as zero</td><td>Enter the missing balance</td></tr>
+  <tr><td>One week high, the next low</td><td>Income recorded in a different week from the balance it changed</td><td>Record income in the week whose balances include it</td></tr>
+  <tr><td>Spending jumps after a card payment</td><td>The card isn't tracked, so the payment looks like spending</td><td>Track the card as a negative balance</td></tr>
+  <tr><td>Monthly totals jump around</td><td>Some months have five weekly snapshots, others four</td><td>Compare weekly medians, or use month-end snapshots</td></tr>
+</table></div>
 
 <h2>Skip the setup</h2>
-<p>The <a href="/"><b>Simple Finance Tracker</b></a> template already contains all of this: the long balance table, a Flows tab for income and corrections, the Weekly tab with spend per week, monthly totals with savings rate, and medians over 4 weeks, 12 weeks and all time. It also values every account at that week's exchange rate, so currency moves don't show up as spending.</p>
-<p>It's free, it's a plain Google Sheet in your own Drive, and the weekly update takes about two minutes. If you're new to the idea, start with <a href="/guides/budget-without-tracking-transactions">the weekly balance method</a>.</p>
+<p>The <a href="/"><b>Simple Finance Tracker</b></a> template already contains all of this: the long balance table, a Flows tab for income and corrections, the Weekly tab with spend per week, monthly totals with savings rate, and medians over 4 weeks, 12 weeks and all time. It also values every account at that week's exchange rate, so currency moves don't show up as spending. It's free, it's a plain Google Sheet in your own Drive, and the weekly update takes about two minutes.</p>
     </section>
     <section class="cta" id="cta">
       <!-- TODO(screenshot): Dashboard screenshot from the demo sheet above the button (demo numbers only). -->
@@ -196,7 +225,7 @@ Average:       750
     <section class="related" id="related">
       <h2>Related guides</h2>
       <ul>
-    <li><a href="/guides/budget-without-tracking-transactions">Budgeting without tracking transactions: the weekly balance method</a><span>Know what you spend from one number per account, once a week.</span></li>
+    <li><a href="/guides/budget-without-tracking-transactions">Budgeting without tracking transactions: the weekly balance method</a><span>How the weekly balance method works, who it suits, and how it compares with other budgets.</span></li>
     <li><a href="/guides/savings-rate">How to calculate your savings rate without tracking every purchase</a><span>The share of income you keep, from balances, measured honestly.</span></li>
     <li><a href="/guides/net-worth-tracker-google-sheets">How to track your net worth in Google Sheets</a><span>What to count, a sheet layout that never breaks, and the formulas.</span></li>
       </ul>
