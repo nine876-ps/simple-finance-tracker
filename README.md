@@ -7,9 +7,10 @@ Track your money in about **2 minutes a week** without logging a single transact
 Once a week you write down how much is in each account. A Google Sheet works out what you spent,
 what you saved and where your net worth is heading.
 
-<!-- TODO(screenshot): replace with a screenshot of the Dashboard from the demo sheet (demo numbers only),
-     and add a Telegram check-in / question screenshot in the bot section. Owner decision pending. -->
-[![Simple Finance Tracker](docs/screenshot.png)](https://simple-finance-tracker.seredkin.me)
+<!-- TODO(screenshot): add a Telegram check-in / question screenshot in the bot section. Owner decision pending. -->
+[![The Dashboard tab of the demo sheet: net worth 13,964.72 EUR, last week's spend, medians and savings rate (made-up numbers)](docs/dashboard.png)](https://simple-finance-tracker.seredkin.me/demo?s=github)
+
+*The Dashboard of the [demo sheet](https://simple-finance-tracker.seredkin.me/demo?s=github), with made-up numbers.*
 
 **Website:** https://simple-finance-tracker.seredkin.me
 
