@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Crypto and Bank Accounts in One Google Sheet (No API Keys)</title>
+<meta name="description" content="See crypto and bank balances in one net worth, without connecting exchanges. Record coins, price them with GOOGLEFINANCE, and keep price swings out of your spending.">
+<link rel="canonical" href="https://simple-finance-tracker.seredkin.me/guides/track-crypto-and-bank-accounts">
+<meta property="og:site_name" content="Simple Finance Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Track Crypto and Bank Accounts in One Google Sheet (No API Keys)">
+<meta property="og:description" content="See crypto and bank balances in one net worth, without connecting exchanges. Record coins, price them with GOOGLEFINANCE, and keep price swings out of your spending.">
+<meta property="og:url" content="https://simple-finance-tracker.seredkin.me/guides/track-crypto-and-bank-accounts">
+<meta property="og:image" content="https://simple-finance-tracker.seredkin.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simple Finance Tracker: know where your money goes in 2 minutes a week">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Track Crypto and Bank Accounts in One Google Sheet (No API Keys)">
+<meta name="twitter:description" content="See crypto and bank balances in one net worth, without connecting exchanges. Record coins, price them with GOOGLEFINANCE, and keep price swings out of your spending.">
+<meta name="twitter:image" content="https://simple-finance-tracker.seredkin.me/og.png">
+<link rel="alternate" type="application/rss+xml" title="Simple Finance Tracker changelog" href="https://simple-finance-tracker.seredkin.me/changelog.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f7b55'/><path d='M8 21l5-5 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How to track crypto and bank accounts in one spreadsheet",
+   "description": "See crypto and bank balances in one net worth, without connecting exchanges. Record coins, price them with GOOGLEFINANCE, and keep price swings out of your spending.",
+   "url": "https://simple-finance-tracker.seredkin.me/guides/track-crypto-and-bank-accounts",
+   "mainEntityOfPage": "https://simple-finance-tracker.seredkin.me/guides/track-crypto-and-bank-accounts",
+   "image": "https://simple-finance-tracker.seredkin.me/og.png",
+   "datePublished": "2026-12-06",
+   "dateModified": "2026-12-06",
+   "inLanguage": "en",
+   "wordCount": 935,
+   "author": {
+    "@type": "Person",
+    "name": "Paul Seredkin",
+    "url": "https://seredkin.me/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Paul Seredkin",
+    "url": "https://seredkin.me/"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Simple Finance Tracker",
+    "url": "https://simple-finance-tracker.seredkin.me/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://simple-finance-tracker.seredkin.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://simple-finance-tracker.seredkin.me/guides"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to track crypto and bank accounts in one spreadsheet",
+     "item": "https://simple-finance-tracker.seredkin.me/guides/track-crypto-and-bank-accounts"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="https://www.seredkin.me/a.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
+    <div class="links"><a href="/#how">How it works</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a><a href="/changelog">Changelog</a></div>
+    <a class="btn small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/guides">Guides</a></p>
+  <article>
+    <header class="head">
+      <div class="kicker">Guide</div>
+      <h1>How to track crypto and bank accounts in one spreadsheet</h1>
+      <p class="lead">One net worth across your bank, your exchange and your wallet, with no API keys and no wallet connections. And a Bitcoin drop never shows up as spending.</p>
+      <p class="meta">Updated <time datetime="2026-12-06">6 December 2026</time> · 4 min read</p>
+    </header>
+    <div class="body">
+<p>Crypto trackers show your coins. Banking apps show your bank. Neither tells you what you own in total, or how much you spend. A spreadsheet can do both, if you set it up so that price swings don't wreck your numbers.</p>
+<p>This guide is for people who hold some crypto next to normal bank accounts and want one honest picture. It's not about trading: if you need cost basis, profit per trade or tax reports, use a dedicated portfolio tool for that part.</p>
+
+<h2>Record coins, not their value</h2>
+<p>Write down the number of coins, exactly as the exchange or wallet shows it: 0.25 BTC, 1.5 ETH. Not "15,000 euros of Bitcoin".</p>
+<p>The value changes every minute. The number of coins only changes when you buy, sell, send or receive. If you record coins, the sheet can always work out the value for any date, and you can tell your own actions apart from the market's.</p>
+<p>Treat each coin in each place as its own account. Your BTC on an exchange and your BTC in a hardware wallet are two rows. Add a column for where it is (the exchange or wallet name), so you can see your money by provider later.</p>
+<div class="scroll"><table class="t">
+  <tr><th>Account</th><th>Where</th><th>Type</th><th>Currency</th><th class="n">Balance</th></tr>
+  <tr><td>Main bank</td><td>Bank A</td><td>Bank</td><td>EUR</td><td class="n">3,000</td></tr>
+  <tr><td>Savings</td><td>Bank B</td><td>Bank</td><td>EUR</td><td class="n">8,000</td></tr>
+  <tr><td>Exchange BTC</td><td>Exchange X</td><td>Crypto</td><td>BTC</td><td class="n">0.05</td></tr>
+  <tr><td>Cold wallet BTC</td><td>Hardware wallet</td><td>Crypto</td><td>BTC</td><td class="n">0.2</td></tr>
+  <tr><td>Exchange USDC</td><td>Exchange X</td><td>Crypto</td><td>USD</td><td class="n">500</td></tr>
+</table></div>
+<p>Stablecoins pegged to the dollar, like USDT and USDC, can simply use USD as their currency. That avoids needing a separate price for them.</p>
+
+<h2>Get prices with GOOGLEFINANCE</h2>
+<p>Google Sheets can price the major coins the same way it prices currencies:</p>
+<pre><code>=GOOGLEFINANCE("CURRENCY:BTCEUR")
+=GOOGLEFINANCE("CURRENCY:ETHUSD")</code></pre>
+<p>For a past date, ask for a few days and take the last close (weekends can be missing for some pairs):</p>
+<pre><code>=LET(r, GOOGLEFINANCE("CURRENCY:BTCEUR", "price", A2-5, A2), INDEX(r, ROWS(r), 2))</code></pre>
+<p>Coverage is limited. Bitcoin and Ether work. Many smaller coins don't. If a coin returns an error, your choices are: type its price yourself each week, track it via a coin it's pegged to, or leave it out if it's small. A spreadsheet that relies on add-ons or API keys to price hundreds of tokens is a different kind of tool, with more to break and more to secure.</p>
+<p>The <a href="/guides/multi-currency-net-worth-spreadsheet">multi-currency guide</a> explains a faster layout: one Rates tab with a column per currency or coin, so each price is fetched once per week instead of once per row.</p>
+
+<h2>Price moves are not spending</h2>
+<p>This is the part that matters most. If you work out spending from balances (see <a href="/guides/budget-without-tracking-transactions">the weekly balance method</a>), a falling coin price looks exactly like money disappearing.</p>
+<div class="example"><b>Example</b>
+<p>You hold 0.1 BTC all month and don't touch it. The price falls from 60,000 to 54,000 EUR.</p>
+<div class="calc">Value at the start   0.1 × 60,000 = 6,000 EUR
+Value at the end     0.1 × 54,000 = 5,400 EUR
+Net worth change                    −600 EUR
+<span class="hl">Spending                               0 EUR</span></div>
+</div>
+<p>You didn't spend 600 euros. To keep it that way, value both dates' balances at the <b>same</b>, current price when you calculate spending:</p>
+<pre><code>spend from this account = (coins at start − coins at end) × this week's price</code></pre>
+<p>Then the difference between your net worth change and your savings is the <b>price effect</b>. Show it in its own column. In a volatile month, it will often be bigger than everything else combined, and it should never leak into your spending figure or your <a href="/guides/savings-rate">savings rate</a>.</p>
+
+<h2>Everyday situations</h2>
+<h3>Buying crypto from your bank account</h3>
+<p>The bank goes down by 1,000 EUR. The exchange goes up by roughly 1,000 EUR worth of coins. They cancel out. The exchange's fee is the small difference, and it counts as spending. That's correct: it's money you paid.</p>
+<h3>Moving coins from an exchange to your own wallet</h3>
+<p>One account goes down, the other up. The network fee shows up as a tiny amount of spending.</p>
+<h3>Staking rewards, interest, airdrops</h3>
+<p>Your coin balance grows, but no income was recorded, so the maths would count it as negative spending. Record rewards as income in the week they arrive. If they're tiny, rounding them away is fine too.</p>
+<h3>Paying with a crypto card</h3>
+<p>It lowers your crypto balance, so it counts as spending, like a debit card.</p>
+<h3>Selling crypto</h3>
+<p>Coins go down, bank or stablecoin balance goes up by about the same value. Not spending, not income. The sheet simply shows that your money moved.</p>
+
+<h2>Privacy: why no API keys</h2>
+<p>Many crypto trackers ask you to connect exchanges with API keys, or to paste wallet addresses. That's convenient, but it means a third party holds keys to your accounts or a map of your holdings.</p>
+<p>A manual weekly entry needs neither. You read the balance in the app and type it in. Two minutes a week, nothing to revoke, nothing to leak. Your sheet knows your numbers; nobody else does.</p>
+
+<h2>A template built for this</h2>
+<p>The free <b>Simple Finance Tracker</b> Google Sheets template has crypto as an account type next to cash, bank and liabilities. BTC and ETH prices load from Google Finance for every week, any other currency can be added by its code, and stablecoins use USD.</p>
+<ul>
+  <li>Net worth is split into cash, bank, crypto and liabilities.</li>
+  <li>Spending is calculated at each week's price, and the <b>FX and price effect</b> has its own column, so a Bitcoin drop lowers your net worth, not your spending.</li>
+  <li>The Dashboard shows your money by provider (bank, exchange, wallet), by currency and by country.</li>
+</ul>
+<p>No scripts, no add-ons, no exchange connections. Your copy lives in your own Google Drive.</p>
+    </div>
+    <aside class="cta">
+      <h2>Try it in your own sheet</h2>
+      <p>Simple Finance Tracker is a free Google Sheets template. Write down your balances once a week; it shows what you spent, what you saved and what you own.</p>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get the free template →</a>
+      <p class="fine">Free · Private, in your own Google Drive · No sign-up. <a href="/" style="color:#c9cac3">See how it works</a></p>
+    </aside>
+    <section class="related">
+      <h2>Related guides</h2>
+      <ul>
+    <li><a href="/guides/multi-currency-net-worth-spreadsheet">A multi-currency net worth spreadsheet that gets the maths right</a><span>Three rules and the GOOGLEFINANCE formulas for accounts in several currencies.</span></li>
+    <li><a href="/guides/net-worth-tracker-google-sheets">How to track your net worth in Google Sheets</a><span>What to count, a sheet layout that never breaks, and the formulas.</span></li>
+    <li><a href="/guides/savings-rate">How to calculate your savings rate without tracking every purchase</a><span>The share of income you keep, from balances, measured honestly.</span></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Simple Finance Tracker · free template, open-source bot</span>
+    <span><a href="/">Home</a> · <a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
+  </div>
+</footer>
+</body>
+</html>

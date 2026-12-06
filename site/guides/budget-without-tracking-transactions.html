@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budgeting Without Tracking Transactions: The Weekly Balance Method</title>
+<meta name="description" content="Know what you spend without logging a single purchase. The weekly balance method: one number per account, once a week, and simple maths. With examples.">
+<link rel="canonical" href="https://simple-finance-tracker.seredkin.me/guides/budget-without-tracking-transactions">
+<meta property="og:site_name" content="Simple Finance Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Budgeting Without Tracking Transactions: The Weekly Balance Method">
+<meta property="og:description" content="Know what you spend without logging a single purchase. The weekly balance method: one number per account, once a week, and simple maths. With examples.">
+<meta property="og:url" content="https://simple-finance-tracker.seredkin.me/guides/budget-without-tracking-transactions">
+<meta property="og:image" content="https://simple-finance-tracker.seredkin.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simple Finance Tracker: know where your money goes in 2 minutes a week">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Budgeting Without Tracking Transactions: The Weekly Balance Method">
+<meta name="twitter:description" content="Know what you spend without logging a single purchase. The weekly balance method: one number per account, once a week, and simple maths. With examples.">
+<meta name="twitter:image" content="https://simple-finance-tracker.seredkin.me/og.png">
+<link rel="alternate" type="application/rss+xml" title="Simple Finance Tracker changelog" href="https://simple-finance-tracker.seredkin.me/changelog.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f7b55'/><path d='M8 21l5-5 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Budgeting without tracking transactions: the weekly balance method",
+   "description": "Know what you spend without logging a single purchase. The weekly balance method: one number per account, once a week, and simple maths. With examples.",
+   "url": "https://simple-finance-tracker.seredkin.me/guides/budget-without-tracking-transactions",
+   "mainEntityOfPage": "https://simple-finance-tracker.seredkin.me/guides/budget-without-tracking-transactions",
+   "image": "https://simple-finance-tracker.seredkin.me/og.png",
+   "datePublished": "2026-12-06",
+   "dateModified": "2026-12-06",
+   "inLanguage": "en",
+   "wordCount": 1024,
+   "author": {
+    "@type": "Person",
+    "name": "Paul Seredkin",
+    "url": "https://seredkin.me/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Paul Seredkin",
+    "url": "https://seredkin.me/"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Simple Finance Tracker",
+    "url": "https://simple-finance-tracker.seredkin.me/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://simple-finance-tracker.seredkin.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://simple-finance-tracker.seredkin.me/guides"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Budgeting without tracking transactions: the weekly balance method",
+     "item": "https://simple-finance-tracker.seredkin.me/guides/budget-without-tracking-transactions"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="https://www.seredkin.me/a.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
+    <div class="links"><a href="/#how">How it works</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a><a href="/changelog">Changelog</a></div>
+    <a class="btn small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/guides">Guides</a></p>
+  <article>
+    <header class="head">
+      <div class="kicker">Guide</div>
+      <h1>Budgeting without tracking transactions: the weekly balance method</h1>
+      <p class="lead">You don&#x27;t need to log every coffee to know what you spend. Your balances already contain every transaction. Here is how to read them.</p>
+      <p class="meta">Updated <time datetime="2026-12-06">6 December 2026</time> · 5 min read</p>
+    </header>
+    <div class="body">
+<p>Most budgeting advice starts with the same instruction: record every purchase. Many people try it. Many stop after a few weeks, because it takes time every day, and one missed weekend leaves a backlog that never gets cleared.</p>
+<p>There is a quieter method that gives you the most useful number, <b>how much you spend</b>, without logging anything. It takes about two minutes a week.</p>
+
+<h2>The idea in one sentence</h2>
+<p>Every purchase lowers the balance of some account. So if you know last week's balances, this week's balances and the income you received, you already know what you spent:</p>
+<pre><code>spend = (last week's balances − this week's balances) + income</code></pre>
+<p>That's the whole method. No receipts, no categories, no bank connections.</p>
+
+<h2>A worked example</h2>
+<div class="example"><b>Example</b>
+<p>Last Sunday you had 2,000 in your main account and 200 in cash. This Sunday you have 3,100 and 120. Your salary of 1,500 arrived during the week.</p>
+<div class="calc">Main account   2,000 → 3,100   = −1,100
+Cash             200 →   120   =    +80
+Salary received                = +1,500
+<span class="hl">Spent this week                =    480</span></div>
+</div>
+<p>You never wrote down a single purchase, yet you know you spent 480 that week. Whether it went on groceries, a train ticket or a birthday present, every bit of it is in that number.</p>
+
+<h2>Why it stays right</h2>
+<p>People are often suspicious of a method this simple. Here is how it handles the usual complications.</p>
+<h3>Moving money between your own accounts</h3>
+<p>You move 500 from current to savings. One balance goes down by 500, the other goes up by 500. They cancel out. Nothing is counted as spending.</p>
+<h3>Credit cards</h3>
+<p>Record a card as a negative number: what you owe. If it goes from −150 to −400, you spent 250 on it. When you pay it off from your bank account, the bank goes down and the card goes up to zero. That cancels out too, so nothing is counted twice.</p>
+<h3>Refunds</h3>
+<p>A refund raises a balance, so it lowers that week's spending. Which is true: you got the money back.</p>
+<h3>Bank fees and exchange fees</h3>
+<p>They lower a balance, so they count as spending. That's correct. They are money you no longer have.</p>
+<h3>Lending, investing and other special cases</h3>
+<p>Some money leaves your accounts without being spent. You lend a friend 500, or put 1,000 into an investment account you don't track. The method would count both as spending. The fix is one correction line for that week: "−500, lent to a friend". When the friend pays you back, add "+500". It's rare enough that it costs almost nothing.</p>
+
+<h2>What you give up</h2>
+<p>Be honest about the trade-off. This method tells you <b>how much</b> you spend, not <b>on what</b>. You won't get a pie chart of restaurants versus groceries.</p>
+<p>For many people that's fine. The total and its trend are what you act on. And when a week looks high, you usually remember why: a dentist, a flight, a new phone. If you don't, your banking app has the list. You look only when there's a reason to, instead of every day.</p>
+<p>If you genuinely need categories, for a business, for a shared household budget, or because you're paying off debt line by line, a transaction-based app is the better tool. This method is for people who want the big picture with the least effort.</p>
+
+<h2>Turning it into a budget</h2>
+<p>A number on its own is not a budget. Three simple steps turn it into one.</p>
+<ol>
+  <li><b>Find your normal week.</b> After a month or two, look at the median of your weekly spend. The median ignores one-off spikes, so it shows what a typical week costs you.</li>
+  <li><b>Pick a target.</b> If your normal week is 500 and you'd like to save more, try 450. Small and specific beats ambitious and vague.</li>
+  <li><b>Check once a week.</b> Compare last week with the target. Over: was it a one-off, or a pattern? Under: good, move on.</li>
+</ol>
+<p>This is close in spirit to what's sometimes called the "anti-budget" or "pay yourself first" approach: save first, then spend the rest without tracking categories. The weekly balance method adds one thing to it: you can see, every week, whether the rest is actually being spent the way you thought.</p>
+
+<h2>How to start today</h2>
+<p>You can do this on paper or in any spreadsheet:</p>
+<ol>
+  <li>List every place you keep money: bank accounts, cash, cards, crypto. Debts as negative numbers.</li>
+  <li>Pick one day of the week. Sunday evening works for many people.</li>
+  <li>Write down each balance. That's week one. You can't calculate spending yet; you need two weeks to compare.</li>
+  <li>Next week, write the balances again and any income that arrived. Apply the formula.</li>
+</ol>
+<p>Missed a week? Nothing to catch up. Enter the next one, and that number simply covers two weeks.</p>
+
+<h2>The template does the maths</h2>
+<p>The <b>Simple Finance Tracker</b> is a free Google Sheets template built around this method. You type one balance per account each week, and your income when it arrives. The sheet works out:</p>
+<ul>
+  <li>weekly and monthly spending;</li>
+  <li>your normal week (medians over 4 weeks, 12 weeks and all time) and the averages;</li>
+  <li>your <a href="/guides/savings-rate">savings rate</a>;</li>
+  <li>your net worth and its history;</li>
+  <li>a projection of where you'll be in two years.</li>
+</ul>
+<p>It handles several currencies and crypto, and keeps price moves apart from spending. A falling Bitcoin price lowers your net worth, not your spending. There are no scripts and no bank logins; it's a plain sheet in your own Google Drive.</p>
+<p>For the full maths, including credit cards and month totals, read <a href="/guides/calculate-spending-from-balances">How to calculate your spending from your balances</a>. For the habit itself, see <a href="/guides/weekly-money-check-in">the 2-minute weekly check-in</a>.</p>
+
+<h2>Quick answers</h2>
+<h3>Does this work if I pay cash a lot?</h3>
+<p>Yes. Count your wallet once a week and enter it like any other account.</p>
+<h3>What if I have irregular income?</h3>
+<p>It works the same way. Record income in the week it arrives. Spending is calculated independently, so a week with no income simply shows spending without anything coming in.</p>
+<h3>Why weekly and not monthly?</h3>
+<p>Monthly works too. Weekly is short enough that you still remember what happened, so a high number is easy to explain.</p>
+    </div>
+    <aside class="cta">
+      <h2>Try it in your own sheet</h2>
+      <p>Simple Finance Tracker is a free Google Sheets template. Write down your balances once a week; it shows what you spent, what you saved and what you own.</p>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get the free template →</a>
+      <p class="fine">Free · Private, in your own Google Drive · No sign-up. <a href="/" style="color:#c9cac3">See how it works</a></p>
+    </aside>
+    <section class="related">
+      <h2>Related guides</h2>
+      <ul>
+    <li><a href="/guides/calculate-spending-from-balances">How to calculate your spending from your bank balances</a><span>The formula, credit cards, monthly totals, and median vs average.</span></li>
+    <li><a href="/guides/savings-rate">How to calculate your savings rate without tracking every purchase</a><span>The share of income you keep, from balances, measured honestly.</span></li>
+    <li><a href="/guides/weekly-money-check-in">A 2-minute weekly money check-in you&#x27;ll actually keep</a><span>The routine, the three numbers to look at, and how to make it stick.</span></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Simple Finance Tracker · free template, open-source bot</span>
+    <span><a href="/">Home</a> · <a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
+  </div>
+</footer>
+</body>
+</html>

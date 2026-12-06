@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Net Worth Tracker in Google Sheets: How to Build One (Free Template)</title>
+<meta name="description" content="A plain guide to tracking net worth in Google Sheets: what to count, how to lay out the sheet, the formulas, and a free template that updates in 2 minutes a week.">
+<link rel="canonical" href="https://simple-finance-tracker.seredkin.me/guides/net-worth-tracker-google-sheets">
+<meta property="og:site_name" content="Simple Finance Tracker">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Net Worth Tracker in Google Sheets: How to Build One (Free Template)">
+<meta property="og:description" content="A plain guide to tracking net worth in Google Sheets: what to count, how to lay out the sheet, the formulas, and a free template that updates in 2 minutes a week.">
+<meta property="og:url" content="https://simple-finance-tracker.seredkin.me/guides/net-worth-tracker-google-sheets">
+<meta property="og:image" content="https://simple-finance-tracker.seredkin.me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simple Finance Tracker: know where your money goes in 2 minutes a week">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Net Worth Tracker in Google Sheets: How to Build One (Free Template)">
+<meta name="twitter:description" content="A plain guide to tracking net worth in Google Sheets: what to count, how to lay out the sheet, the formulas, and a free template that updates in 2 minutes a week.">
+<meta name="twitter:image" content="https://simple-finance-tracker.seredkin.me/og.png">
+<link rel="alternate" type="application/rss+xml" title="Simple Finance Tracker changelog" href="https://simple-finance-tracker.seredkin.me/changelog.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f7b55'/><path d='M8 21l5-5 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="/guides/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "How to track your net worth in Google Sheets",
+   "description": "A plain guide to tracking net worth in Google Sheets: what to count, how to lay out the sheet, the formulas, and a free template that updates in 2 minutes a week.",
+   "url": "https://simple-finance-tracker.seredkin.me/guides/net-worth-tracker-google-sheets",
+   "mainEntityOfPage": "https://simple-finance-tracker.seredkin.me/guides/net-worth-tracker-google-sheets",
+   "image": "https://simple-finance-tracker.seredkin.me/og.png",
+   "datePublished": "2026-12-06",
+   "dateModified": "2026-12-06",
+   "inLanguage": "en",
+   "wordCount": 1116,
+   "author": {
+    "@type": "Person",
+    "name": "Paul Seredkin",
+    "url": "https://seredkin.me/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Paul Seredkin",
+    "url": "https://seredkin.me/"
+   },
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Simple Finance Tracker",
+    "url": "https://simple-finance-tracker.seredkin.me/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://simple-finance-tracker.seredkin.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://simple-finance-tracker.seredkin.me/guides"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to track your net worth in Google Sheets",
+     "item": "https://simple-finance-tracker.seredkin.me/guides/net-worth-tracker-google-sheets"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="https://www.seredkin.me/a.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
+    <div class="links"><a href="/#how">How it works</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a><a href="/changelog">Changelog</a></div>
+    <a class="btn small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="crumbs"><a href="/">Home</a> › <a href="/guides">Guides</a></p>
+  <article>
+    <header class="head">
+      <div class="kicker">Guide</div>
+      <h1>How to track your net worth in Google Sheets</h1>
+      <p class="lead">What to count, how to lay out the sheet so it never breaks, the two formulas you need, and a free template if you&#x27;d rather not build it.</p>
+      <p class="meta">Updated <time datetime="2026-12-06">6 December 2026</time> · 5 min read</p>
+    </header>
+    <div class="body">
+<p>Your net worth is one number: everything you own minus everything you owe. Tracking it over time tells you whether your finances are moving in the right direction. It doesn't care how many purchases you made or which category they belong to. That makes it one of the easiest money habits to keep.</p>
+<p>This guide shows how to track it in Google Sheets. You can build the sheet yourself with the layout below, or copy the <a href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">free Simple Finance Tracker template</a>, which already does all of it.</p>
+
+<h2>What counts toward net worth</h2>
+<p>Keep it to money you can count. For most people that means:</p>
+<ul>
+  <li><b>Bank accounts:</b> current accounts, savings accounts, debit cards.</li>
+  <li><b>Cash:</b> notes in your wallet or a drawer at home.</li>
+  <li><b>Crypto:</b> coins on exchanges or in wallets.</li>
+  <li><b>Debts, as negative numbers:</b> credit cards, personal loans, car loans, money you owe a friend.</li>
+</ul>
+<p>Here is what that looks like with made-up numbers:</p>
+<div class="example"><b>Example</b>
+<div class="calc">Current account      4,000
+Savings account     10,000
+Cash                   200
+Crypto (0.1 BTC)     6,000
+Credit card           −500
+Car loan            −6,000
+<span class="hl">Net worth           13,700 EUR</span></div>
+</div>
+
+<h3>What to leave out, or keep separate</h3>
+<p><b>Your home and car.</b> Their value is a guess, and it changes rarely. Adding them makes the number bigger but tells you little week to week. Many people track them separately, once a year.</p>
+<p><b>Stocks and funds.</b> You can include them in a net worth sheet. But if you also want to see your spending from the same sheet (more on that below), market moves get in the way: a good week on the stock market looks like money you didn't spend. The Simple Finance Tracker template keeps investments out for this reason. Money you move into an investment account is recorded as saved, not spent.</p>
+
+<h2>How often to update</h2>
+<p>Monthly is the classic rhythm. It's enough to see the trend.</p>
+<p>Weekly costs almost the same effort, about two minutes, and gives you something extra: <b>your spending</b>. If you know every balance last week and this week, and the income that came in, you can work out exactly how much you spent. No receipts needed. The guide <a href="/guides/calculate-spending-from-balances">How to calculate your spending from your balances</a> explains the maths.</p>
+<p>Whatever you choose, pick one day and keep it. Comparing a Sunday with a Thursday mixes in a payday or a rent payment and makes the trend noisy.</p>
+
+<h2>The sheet layout that doesn't break</h2>
+<p>Most homemade trackers start with one column per account and one row per month. It works until you open a new account. Then every formula and chart needs fixing.</p>
+<p>A sturdier layout is a <b>long table</b>: one row per account per date.</p>
+<div class="scroll"><table class="t">
+  <tr><th>Date</th><th>Account</th><th class="n">Amount</th></tr>
+  <tr><td>2026-11-29</td><td>Current account</td><td class="n">4,000</td></tr>
+  <tr><td>2026-11-29</td><td>Savings account</td><td class="n">10,000</td></tr>
+  <tr><td>2026-11-29</td><td>Credit card</td><td class="n">−500</td></tr>
+  <tr><td>2026-12-06</td><td>Current account</td><td class="n">3,600</td></tr>
+  <tr><td>2026-12-06</td><td>Savings account</td><td class="n">10,000</td></tr>
+  <tr><td>2026-12-06</td><td>Credit card</td><td class="n">−300</td></tr>
+</table></div>
+<p>A new account is just new rows. A closed account simply stops appearing. Nothing else changes.</p>
+<p>Keep a second small tab, <i>Accounts</i>, with one row per account and a few columns: its type (bank, cash, crypto, debt), its currency and its bank. Then you can group your net worth by any of them later.</p>
+
+<h2>The formulas</h2>
+<p>Say the table above sits in columns A to C of a tab called <i>Balances</i>. The net worth for one date is a single <code>SUMIFS</code>:</p>
+<pre><code>=SUMIFS(Balances!C:C, Balances!A:A, DATE(2026,12,6))</code></pre>
+<p>For the whole history in one go, use <code>QUERY</code>. It returns one row per date with the total:</p>
+<pre><code>=QUERY(Balances!A:C, "select A, sum(C) where A is not null group by A label sum(C) 'Net worth'", 1)</code></pre>
+<p>Put that in a new tab, select the two columns it returns, and choose <i>Insert → Chart</i>. A line chart of net worth over time is the whole point of the exercise.</p>
+<p>To split by type, join the Accounts tab in with a helper column. In D2 of Balances:</p>
+<pre><code>=IFERROR(VLOOKUP(B2, Accounts!A:B, 2, FALSE), "?")</code></pre>
+<p>A <code>?</code> tells you the account name doesn't match the Accounts tab exactly, which is the most common typo in these sheets.</p>
+
+<h2>Mistakes to avoid</h2>
+<ul>
+  <li><b>Debts as positive numbers.</b> A credit card with 350 spent on it is −350. Otherwise paying it off looks like losing money.</li>
+  <li><b>Mixing currencies in one sum.</b> 1,000 USD plus 1,000 EUR is not 2,000 of anything. Convert first. See <a href="/guides/multi-currency-net-worth-spreadsheet">the multi-currency guide</a>.</li>
+  <li><b>Counting money in transit twice, or not at all.</b> If a transfer left one account and hasn't arrived in the other, add it to the receiving account by hand, or wait a day.</li>
+  <li><b>Chasing small differences.</b> Rounding to whole units is fine. A few coins don't change the trend.</li>
+</ul>
+
+<h2>Or use the free template</h2>
+<p>If you'd rather not build and maintain this, the <b>Simple Finance Tracker</b> is a free Google Sheets template built on exactly this long-table layout. Once a week you type one balance per account. The sheet then shows:</p>
+<ul>
+  <li>Your <b>net worth</b> for the latest week, split into cash, bank, crypto and liabilities.</li>
+  <li>A <b>History</b> tab with net worth and every account over time, by week or by month.</li>
+  <li>Where your money is: by bank, by currency (with each one's share), by country.</li>
+  <li><b>Weekly spend</b>, worked out from the balances, plus your normal (median) week and your savings rate.</li>
+  <li>A <b>Plan</b> tab that projects your net worth two years ahead under four scenarios.</li>
+</ul>
+<p>It handles any currency and the main cryptocurrencies, with rates from Google Finance. It has no scripts, add-ons or bank connections. Your copy lives in your own Google Drive.</p>
+
+<h3>Setup in about ten minutes</h3>
+<ol>
+  <li>Copy the template. It opens in your Google Drive.</li>
+  <li>In <i>Settings</i>, choose your base currency: the one all totals are shown in.</li>
+  <li>In <i>Accounts</i>, list every place you keep money: name, bank or wallet, type, currency.</li>
+  <li>In <i>Balances</i>, enter this week's balance for each account. The Dashboard fills in right away.</li>
+</ol>
+<p>From then on it's the two-minute weekly routine. The guide <a href="/guides/weekly-money-check-in">A 2-minute weekly money check-in</a> shows how to make it stick.</p>
+
+<h2>Quick answers</h2>
+<h3>Should net worth include my pension?</h3>
+<p>It's your call. A pension is real wealth, but you can't spend it today, and its value moves with markets. Many people keep it out of the weekly number and look at it once a year.</p>
+<h3>My net worth went down but I didn't spend more. Why?</h3>
+<p>Probably prices. If you hold another currency or crypto and its rate falls, your net worth falls too. That isn't spending. A good tracker shows the two separately; the template has a column just for this "FX and price effect".</p>
+<h3>Is a negative net worth bad?</h3>
+<p>It's a starting point. With a student loan or a new car loan, a negative number is normal. What matters is the direction of the line.</p>
+    </div>
+    <aside class="cta">
+      <h2>Try it in your own sheet</h2>
+      <p>Simple Finance Tracker is a free Google Sheets template. Write down your balances once a week; it shows what you spent, what you saved and what you own.</p>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get the free template →</a>
+      <p class="fine">Free · Private, in your own Google Drive · No sign-up. <a href="/" style="color:#c9cac3">See how it works</a></p>
+    </aside>
+    <section class="related">
+      <h2>Related guides</h2>
+      <ul>
+    <li><a href="/guides/calculate-spending-from-balances">How to calculate your spending from your bank balances</a><span>The formula, credit cards, monthly totals, and median vs average.</span></li>
+    <li><a href="/guides/multi-currency-net-worth-spreadsheet">A multi-currency net worth spreadsheet that gets the maths right</a><span>Three rules and the GOOGLEFINANCE formulas for accounts in several currencies.</span></li>
+    <li><a href="/guides/weekly-money-check-in">A 2-minute weekly money check-in you&#x27;ll actually keep</a><span>The routine, the three numbers to look at, and how to make it stick.</span></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Simple Finance Tracker · free template, open-source bot</span>
+    <span><a href="/">Home</a> · <a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
+  </div>
+</footer>
+</body>
+</html>
