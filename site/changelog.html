@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog · Simple Finance Tracker</title>
+<meta name="description" content="What changed in the Simple Finance Tracker template and Telegram bot.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f7b55'/><path d='M8 21l5-5 4 4 7-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+  :root {
+    --bg: #fbfaf6; --paper: #ffffff; --ink: #1c1d1a; --muted: #5f625b; --faint: #8d9088; --line: #e6e4dc;
+    --green: #0f7b55; --green-soft: #e3f2ea; --radius: 14px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--green); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(251, 250, 246, .88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 20px; height: 62px; max-width: 1080px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--ink); text-decoration: none; font-size: 17px; white-space: nowrap; }
+  .brand svg { width: 26px; height: 26px; }
+  .btn { margin-left: auto; display: inline-flex; align-items: center; white-space: nowrap; padding: 9px 14px; border-radius: 10px; font: 600 14px/1 var(--sans);
+         text-decoration: none; background: var(--green); color: #fff; }
+  header { padding: 64px 0 28px; }
+  header h1 { font-size: clamp(36px, 6vw, 52px); margin-bottom: 10px; }
+  header p { color: var(--muted); font-size: 19px; }
+  .entry { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; margin: 22px 0;
+           box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 12px 32px -18px rgba(30, 40, 20, .25); }
+  .entry .meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; font-size: 14px; color: var(--faint); }
+  .tag { background: var(--green-soft); color: var(--green); padding: 3px 10px; border-radius: 99px; font-weight: 600; font-size: 13px; }
+  .entry h2 { font-size: 26px; margin-bottom: 12px; }
+  .entry ul { padding-left: 20px; }
+  .entry li { margin: 7px 0; }
+  .entry h3 { font: 600 15px/1.3 var(--sans); margin: 18px 0 6px; }
+  .entry p { margin: 8px 0; color: var(--muted); }
+  code { font-family: var(--mono); font-size: .88em; background: #f1efe7; padding: 1px 5px; border-radius: 5px; }
+  footer { padding: 40px 0 56px; color: var(--faint); font-size: 14.5px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 640px) { body { font-size: 16px; } .entry { padding: 20px; } header { padding: 44px 0 16px; } }
+</style>
+<script src="https://www.seredkin.me/a.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
+    <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <h1>Changelog</h1>
+    <p>What changed in the template and the Telegram bot.</p>
+  </header>
+
+  <article class="entry" id="2026-12-06">
+    <div class="meta"><span class="tag">Bot</span><time datetime="2026-12-06">6 December 2026</time></div>
+    <h2>Balances for right now</h2>
+    <ul>
+      <li><b>Balances go to the current week</b>, not the week that just ended. Enter them any day: the bot always writes to the week you're in.</li>
+      <li><b>Enter an account again and the new number wins.</b> No more "this week is complete": just type the new balance.</li>
+      <li><b>Your sheet always shows where you stand now.</b> On the first balance of a week, the bot copies every other account's latest balance into that week, so totals are never half-empty.</li>
+      <li><b>Each account shows its bank or wallet</b> (the Provider column in Accounts), your last input with its date, and the balance now, with its value in your base currency.</li>
+      <li><b>New <code>/accounts</code></b>: every account at a glance; tap one to update it.</li>
+      <li><b><code>/summary</code> is a snapshot of now</b>, and tells you which accounts you haven't updated this week.</li>
+      <li><b>New <code>/week</code>, <code>/month</code>, <code>/3months</code>, <code>/6months</code></b>: net worth then and now, change in cash &amp; bank, crypto and debts, income, spend (with a weekly average), the effect of exchange rates and prices, and how much you saved.</li>
+      <li><b><code>/undo</code></b> takes back your last input this week and puts the account back at its previous balance.</li>
+      <li>Fewer Google Sheets requests; if Google's per-minute limit is hit, the bot waits and tries again instead of showing an error.</li>
+    </ul>
+    <h3>Already have the bot? Update it</h3>
+    <p>The <i>Deploy with Vercel</i> button made a copy of the code in your GitHub, so it doesn't update by itself:</p>
+    <ul>
+      <li>Open your copy on GitHub (it's called <code>finance-bot</code> unless you renamed it) and open <code>api/bot.ts</code>.</li>
+      <li>Click the pencil (<i>Edit</i>), select everything, and paste the <a href="https://raw.githubusercontent.com/nine876-ps/simple-finance-tracker/main/bot/api/bot.ts" target="_blank" rel="noopener">new version</a>. Then <i>Commit changes</i>. Vercel redeploys within a minute.</li>
+      <li>Open <code>https://&lt;your-project&gt;.vercel.app/api/bot?task=setup</code> once, so Telegram shows the new commands in the menu.</li>
+    </ul>
+    <p>Your sheet doesn't need any changes.</p>
+  </article>
+
+  <article class="entry" id="2026-12-02">
+    <div class="meta"><span class="tag">Launch</span><time datetime="2026-12-02">2 December 2026</time></div>
+    <h2>First release</h2>
+    <ul>
+      <li>The Google Sheets template: weekly balances, spend without logging transactions, net worth, currencies and crypto, a plan for the next years.</li>
+      <li>The optional Telegram bot: Monday check-in, summary, <code>/income</code>, and questions in plain words answered by formulas in your sheet.</li>
+    </ul>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/">Simple Finance Tracker</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a>
+  </div>
+</footer>
+</body>
+</html>

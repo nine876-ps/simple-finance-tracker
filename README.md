@@ -30,10 +30,12 @@ The sheet has no scripts or add-ons. Exchange rates and crypto prices come from 
 
 What it does:
 
-- **Every Monday** it asks for each active account's balance, one at a time. Buttons: *Same as last week* and *0*. Sums like `120+35.5` work.
+- **Every Monday** it asks for each active account's balance, one at a time, showing the bank or wallet, your last input and the balance now. Buttons: *Same* and *0*. Sums like `120+35.5` work.
+- Balances always go to the **current week**; enter any account again any day and the new number replaces the old one. The first balance of a week copies the other accounts' latest balances, so the sheet always shows where you stand now.
 - When all accounts are in, it sends the **key figures**: net worth, cash by currency, bank by bank, crypto, liabilities, weekly spend (last week, medians, averages), savings rate.
+- `/week`, `/month`, `/3months`, `/6months`: what changed over that period (net worth, income, spend, rate effects, savings).
 - `/income 2500 EUR salary` adds income at any time, into the right week.
-- `/summary`, `/balances`, `/undo`, `/help`.
+- `/summary` (where you stand now), `/balances`, `/accounts` (all accounts; tap one to update), `/undo`, `/help`.
 - **Questions** in plain language ("spend by month this year", "how much do I have in USD?"). This part is optional and uses Claude (Anthropic API). Claude gets only your question and the sheet's *structure* and writes one spreadsheet formula. The formula runs inside your sheet and the bot sends you its result. **Claude never sees your amounts.** The formula is checked before it runs: no internet functions, only the finance tabs.
 
 Only you can use it: the bot answers just the Telegram account you name in `OWNER_USERNAME`, and only in a private chat.
@@ -102,6 +104,14 @@ To change it, edit `schedule` in [`bot/vercel.json`](bot/vercel.json) in your co
 ([cron syntax](https://crontab.guru/); the free plan allows at most one run per day). You can always start it yourself with `/balances`.
 
 The bot uses the time zone set in your sheet (*File → Settings*) to decide which week it is.
+
+### Updating
+
+The *Deploy with Vercel* button copies the code into your own GitHub repository, so updates don't arrive by themselves.
+To update: in your copy, open `api/bot.ts`, click *Edit*, replace everything with the
+[latest version](https://raw.githubusercontent.com/nine876-ps/simple-finance-tracker/main/bot/api/bot.ts) and commit.
+Vercel redeploys; then open `/api/bot?task=setup` once to refresh the command menu.
+What changed: [changelog](https://simple-finance-tracker.seredkin.me/changelog).
 
 ### Troubleshooting
 

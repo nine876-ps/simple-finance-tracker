@@ -205,7 +205,7 @@
 <nav>
   <div class="wrap">
     <a class="brand" href="#"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
-    <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Bot</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Bot</a><a href="#faq">FAQ</a><a href="/changelog">Changelog</a></div>
     <a class="btn primary small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
   </div>
 </nav>
@@ -360,8 +360,8 @@
       <h2>A Telegram bot that asks every Monday</h2>
       <p class="lead">Free, open source, answers only you.</p>
       <ul>
-        <li><b>Monday check-in:</b> one account at a time, with "same" and "0" buttons.</li>
-        <li><b>Summary</b> right after: net worth, spend, savings rate.</li>
+        <li><b>Monday check-in:</b> one account at a time, with "same" and "0" buttons. Update any account any day.</li>
+        <li><b>Where you stand now</b> with <code>/summary</code>; what changed with <code>/week</code>, <code>/month</code>, <code>/3months</code>, <code>/6months</code>.</li>
         <li><b>Income any time:</b> <code>/income 2500 EUR salary</code></li>
         <li><b>Questions in plain words.</b> Claude writes a formula, your sheet computes it. <b>Claude never sees your amounts.</b></li>
       </ul>
@@ -419,13 +419,13 @@ and how to change that (the schedule in bot/vercel.json in my copy of the reposi
     </div>
 
     <div class="card chat" aria-label="Example conversation with the bot">
-      <div class="msg"><span class="b">Weekly check-in:</span> 5 accounts for the week ending 29.11.<br><br><span class="b">Main account</span> (EUR) · 1/5<br>Last: 2,000. Type the amount.
+      <div class="msg"><span class="b">Weekly check-in:</span> 5 accounts to update for the week ending 06.12.<br>1/5<br><span class="b">My Bank · Main account</span> (EUR)<br>Last input: 2,000 EUR · 24.11<br>Balance now: 2,000 EUR
         <div class="btns"><span>Same: 2,000</span><span>0</span></div></div>
       <div class="msg me">3100</div>
-      <div class="msg"><span class="b">Cash</span> (EUR) · 2/5<br>Last: 200.
+      <div class="msg"><span class="b">Wallet · Cash</span> (EUR) · 2/5<br>Balance now: 200 EUR
         <div class="btns"><span>Same: 200</span><span>0</span></div></div>
       <div class="msg me">120</div>
-      <div class="msg">… <span class="b">All accounts saved.</span><br>Spend, last week: <span class="b">480.00</span><br>Savings rate: <span class="b">68%</span></div>
+      <div class="msg">… <span class="b">All accounts up to date.</span><br>Spend, last week: <span class="b">480.00</span><br>Savings rate: <span class="b">68%</span></div>
       <div class="msg me">spend by month this year</div>
       <div class="msg"><span class="b">Spend by month, 2026</span><pre>Month     Spend
 Sep 2026  1,912.40
@@ -458,7 +458,7 @@ Nov 2026  1,768.20</pre><i>=QUERY(Weekly!A2:I, …)</i></div>
 <footer>
   <div class="wrap">
     <span>Simple Finance Tracker · free template, open-source bot</span>
-    <span><a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
+    <span><a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
   </div>
 </footer>
 
