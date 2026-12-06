@@ -4,6 +4,8 @@ Track your money in about **2 minutes a week** without logging a single transact
 Once a week you write down how much is in each account. A Google Sheet works out what you spent,
 what you saved and where your net worth is heading.
 
+[![Simple Finance Tracker](docs/screenshot.png)](https://simple-finance-tracker.seredkin.me)
+
 **Website:** https://simple-finance-tracker.seredkin.me
 
 ```
