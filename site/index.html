@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simple Finance Tracker: know where your money goes in 2 minutes a week</title>
-<meta name="description" content="A free Google Sheets template: write down your balances once a week, see what you spent, saved and own. No transactions to log.">
+<title>Free Net Worth and Spending Tracker for Google Sheets</title>
+<meta name="description" content="Free Google Sheets template: type your account balances once a week and see spending, net worth and savings rate. No transactions to log, no bank logins.">
 <link rel="canonical" href="https://simple-finance-tracker.seredkin.me/">
 <meta property="og:site_name" content="Simple Finance Tracker">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Simple Finance Tracker: track your money in 2 minutes a week">
+<meta property="og:title" content="Free Net Worth and Spending Tracker for Google Sheets">
 <meta property="og:description" content="A free Google Sheets template. Write down your balances once a week; see what you spent, saved and own. No transactions to log.">
 <meta property="og:url" content="https://simple-finance-tracker.seredkin.me/">
 <meta property="og:image" content="https://simple-finance-tracker.seredkin.me/og.png">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Simple Finance Tracker: know where your money goes in 2 minutes a week">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Simple Finance Tracker: track your money in 2 minutes a week">
+<meta name="twitter:title" content="Free Net Worth and Spending Tracker for Google Sheets">
 <meta name="twitter:description" content="A free Google Sheets template. Write down your balances once a week; see what you spent, saved and own. No transactions to log.">
 <meta name="twitter:image" content="https://simple-finance-tracker.seredkin.me/og.png">
 <link rel="alternate" type="application/rss+xml" title="Simple Finance Tracker changelog" href="https://simple-finance-tracker.seredkin.me/changelog.xml">
@@ -51,7 +51,8 @@
   nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
   nav .links a { color: var(--muted); text-decoration: none; }
   nav .links a:hover { color: var(--ink); }
-  @media (max-width: 760px) { nav .links { display: none; } nav .btn { margin-left: auto; } }
+  @media (max-width: 760px) { nav .links { gap: 14px; font-size: 14px; } nav .links a:not(.m) { display: none; } nav .btn { margin-left: 0; } }
+  @media (max-width: 420px) { .brand span { display: none; } }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; gap: 8px; padding: 13px 22px; border-radius: 10px; font: 600 16px/1 var(--sans);
          text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .15s; }
@@ -64,8 +65,9 @@
   /* hero */
   .hero { padding: 80px 0 96px; }
   .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(40px, 6vw, 64px); margin-bottom: 22px; }
-  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero h1 { font-size: clamp(38px, 5.4vw, 58px); margin-bottom: 18px; }
+  .hero .sub { font-family: var(--serif); font-size: clamp(24px, 3vw, 30px); line-height: 1.25; margin-bottom: 14px; }
+  .hero .sub em { font-style: normal; color: var(--green); }
   .hero .lead { margin-bottom: 30px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .fine { margin-top: 18px; font-size: 14px; color: var(--faint); }
@@ -143,7 +145,8 @@
     .wrap { padding: 0 18px; }
     section { padding: 56px 0; }
     .hero { padding: 36px 0 56px; }
-    .hero h1 { font-size: 38px; }
+    .hero h1 { font-size: 34px; }
+    .hero .sub { font-size: 23px; }
     .lead { font-size: 17.5px; }
     .ctas .btn { flex: 1 1 auto; justify-content: center; }
     .snap { padding: 18px; }
@@ -187,11 +190,11 @@
   .msg .btns span { flex: 1; text-align: center; background: #f1f3f0; border-radius: 8px; padding: 6px; font-size: 13.5px; color: var(--green); font-weight: 600; }
   .msg pre { font: 12.5px/1.5 var(--mono); margin: 6px 0 2px; white-space: pre; overflow-x: auto; }
   .msg i { color: var(--faint); font-size: 12px; font-family: var(--mono); }
-  .deploy { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .deploy a { display: inline-flex; height: 36px; }
-  .deploy img { height: 36px; width: auto; display: block; }
-  .deploy .btn { height: 36px; padding: 0 16px; }
   .prompt { margin-top: 26px; }
+  .more { display: inline-block; margin-top: 16px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .more:hover { text-decoration: underline; }
+  .grid p a { white-space: nowrap; }
+  .plain { color: var(--ink); font-size: 16.5px; margin: -8px 0 22px; }
   .prompt summary { cursor: pointer; font-weight: 600; font-size: 16.5px; color: var(--ink); }
   .prompt .box { position: relative; margin-top: 12px; }
   .prompt pre { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px; font: 13px/1.55 var(--mono); white-space: pre-wrap; max-height: 340px; overflow: auto; color: #33352f; }
@@ -233,7 +236,7 @@
    "publisher": {
     "@type": "Person",
     "name": "Paul Seredkin",
-    "url": "https://seredkin.me/"
+    "url": "https://www.seredkin.me/"
    }
   },
   {
@@ -242,7 +245,7 @@
    "url": "https://simple-finance-tracker.seredkin.me/",
    "applicationCategory": "FinanceApplication",
    "operatingSystem": "Web (Google Sheets)",
-   "description": "A free Google Sheets template for personal finance. Enter each account's balance once a week; it calculates weekly and monthly spending, net worth, savings rate and a two-year projection. Supports multiple currencies and crypto. Optional open-source Telegram bot.",
+   "description": "A free Google Sheets template for personal finance. Enter each account's balance once a week; it calculates weekly and monthly spending, net worth, savings rate and a two-year projection. Supports most fiat currencies plus Bitcoin and Ether, with rates from Google Finance; other coins only where Google Finance has a price. Optional open-source Telegram bot.",
    "image": "https://simple-finance-tracker.seredkin.me/og.png",
    "isAccessibleForFree": true,
    "offers": {
@@ -253,13 +256,13 @@
    "author": {
     "@type": "Person",
     "name": "Paul Seredkin",
-    "url": "https://seredkin.me/"
+    "url": "https://www.seredkin.me/"
    },
    "featureList": [
     "Spending from weekly balances, no transactions",
     "Net worth and its history",
     "Savings rate",
-    "Multiple currencies and crypto via Google Finance",
+    "Most fiat currencies; BTC and ETH; other coins only where Google Finance has a price",
     "Two-year net worth projection",
     "Optional Telegram bot"
    ],
@@ -272,34 +275,42 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "What questions can the sheet answer?",
+     "name": "What can Simple Finance Tracker tell me about my money?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "How much you spend per week, month and year, and what your normal week is. How much you save. Your net worth and its history. Where your money is: by account, bank, currency and country. Where you'll be in a year or two."
+      "text": "How much you spend per week, month and year, and what a normal week costs you. How much of your income you save. Your net worth and its history. Where your money is: by account, bank, currency and country. And, from the Plan tab, where you'll be in a year or two."
      }
     },
     {
      "@type": "Question",
-     "name": "What data does it store?",
+     "name": "How long until I see my spending?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Only what you type: weekly balances, income, corrections and your account list. Plus exchange rates. No transactions, card numbers or bank logins."
+      "text": "From your second week. The first week's balances are the starting point, and spending needs two weeks to compare. Net worth shows from the first day."
      }
     },
     {
      "@type": "Question",
-     "name": "What can't it answer?",
+     "name": "What data does the template store?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "What you spent on: categories, shops, single purchases. Day-by-day spend. How your investments perform."
+      "text": "Only what you type: weekly balances, income, the occasional correction and your list of accounts. Exchange rates load from Google Finance. No transactions, card numbers or bank logins."
      }
     },
     {
      "@type": "Question",
-     "name": "Why is logging every transaction overkill?",
+     "name": "What can't the template tell me?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It's a lot of work for data you rarely use, and it's why most people quit. The total and its trend are what change behaviour. If a week looks high, you'll remember why, or check your banking app."
+      "text": "What you spent on: categories, shops, single purchases. Day-by-day spending. How your investments perform. If you need categories, a transaction-based budgeting app is the better tool."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why not log every transaction?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's a lot of work for data you rarely use, and it's why most people quit. The total and its trend are what change behaviour. If a week looks high, you'll remember why, or check your banking app. More in budgeting without tracking transactions."
      }
     },
     {
@@ -307,55 +318,79 @@
      "name": "What if I miss a week?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Enter the next one. That week's spend covers two."
+      "text": "Nothing to catch up. Enter the next week as usual; its spending figure simply covers both weeks."
      }
     },
     {
      "@type": "Question",
-     "name": "I pay cash a lot.",
+     "name": "Can I track spending if I pay mostly in cash?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Count your wallet weekly and enter it like any account."
+      "text": "Yes. Count your wallet once a week and enter it as an account of type Cash. Cash you spend lowers that balance like any other purchase. The maths, with cash withdrawals and other cases, is in how to calculate spending from your balances."
      }
     },
     {
      "@type": "Question",
-     "name": "Currencies, crypto, debts?",
+     "name": "Which currencies and coins does it support?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "All supported. Debts are negative numbers."
+      "text": "Most fiat currencies, plus Bitcoin and Ether. The template comes with EUR, USD, GBP, CHF, PLN, BTC and ETH; add another by typing its code in row 1 of the Rates tab (room for 25). Rates come from Google Finance for every week, so other coins work only if Google Finance has a price for them; enter stablecoins as USD. See the multi-currency guide."
      }
     },
     {
      "@type": "Question",
-     "name": "What about stocks?",
+     "name": "How do I enter credit cards, loans and other debts?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Don't add them as accounts. Record deposits as a correction: saved, not spent."
+      "text": "As negative balances, with the account type Liability: a card with 350 owed is −350. Paying it off from your bank account then cancels out, so it isn't counted as spending twice."
      }
     },
     {
      "@type": "Question",
-     "name": "Is my data safe?",
+     "name": "Can I track stocks or ETFs in it?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It's a plain sheet in your Drive: no scripts, no bank logins. The bot runs on your own Vercel account."
+      "text": "Not as accounts, because market moves would look like spending. Record money you move into a brokerage account as a correction, so it counts as saved, not spent."
      }
     },
     {
      "@type": "Question",
-     "name": "Excel or Numbers?",
+     "name": "Does Simple Finance Tracker work in Excel or Apple Numbers?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No, Google Sheets only. The phone app works."
+      "text": "No. It relies on Google Sheets functions such as GOOGLEFINANCE and QUERY, so it works only in Google Sheets, including the Google Sheets phone app."
      }
     },
     {
      "@type": "Question",
-     "name": "Does it cost anything?",
+     "name": "Is my financial data safe?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Only bot questions cost a few cents each."
+      "text": "The template is a plain sheet in your own Google Drive: no scripts, no add-ons, no bank logins. The optional Telegram bot runs on your own Vercel account, and the AI behind its questions never sees your amounts (how that works)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is this different from YNAB, Tiller or other budgeting apps?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "YNAB and most budgeting apps work with transactions: you record or import each one and give it a category, usually for a subscription. Tiller fills a spreadsheet with your bank transactions through a bank connection, also for a fee. Simple Finance Tracker needs one balance per account per week, connects to nothing and is free. In exchange, it shows how much you spend, not on what."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The template is free and needs only a Google account. The optional Telegram bot runs on Vercel's free plan; only its question feature uses your own Anthropic API key, at a few cents per question."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this site track me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if you press OK on the small banner: then a PostHog analytics cookie (EU servers) counts visits and clicks. Press No and no analytics load; only your choice is remembered. The template itself sends nothing anywhere except currency codes to Google Finance."
      }
     }
    ]
@@ -366,29 +401,35 @@
 <script src="https://www.seredkin.me/a.js" defer></script>
 </head>
 <body>
+<!-- Click labels (data-track, read first by www.seredkin.me/a.js): <action>:<place>, e.g. copy-template:hero,
+     bot-guide:bot, github:footer. Pages other than the landing use <action>:<page>:<position>. -->
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
-    <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Bot</a><a href="#faq">FAQ</a><a href="/guides">Guides</a><a href="/changelog">Changelog</a></div>
-    <a class="btn primary small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
+    <a class="brand" href="/" aria-label="Simple Finance Tracker home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simple Finance Tracker</span></a>
+    <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Bot</a><a class="m" href="#faq">FAQ</a><a class="m" href="/guides">Guides</a><a href="/changelog">Changelog</a></div>
+    <a class="btn primary small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:nav">Get template</a>
   </div>
 </nav>
 
-<header class="hero">
+<main>
+<header class="hero" id="hero">
   <div class="wrap">
     <div>
       <div class="kicker">Free Google Sheets template</div>
-      <h1>Know where your money goes in <em>2&nbsp;minutes a&nbsp;week</em>.</h1>
-      <p class="lead">No transactions, no categories, no bank connections. Write down your balances once a week; the sheet does the rest.</p>
+      <h1>Free net worth and spending tracker for Google Sheets</h1>
+      <p class="sub">Know where your money goes in <em>2&nbsp;minutes a&nbsp;week</em>.</p>
+      <p class="lead">No transactions, no categories, no bank connections. Write down your balances once a week; the sheet shows what you spent, what you saved and what you own.</p>
       <div class="ctas">
-        <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template →</a>
-        <a class="btn ghost" href="#how">How it works</a>
+        <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:hero">Get the free template →</a>
+        <a class="btn ghost" href="#how" data-track="how-it-works:hero">How it works</a>
       </div>
       <p class="fine">Free · Private · No sign-up</p>
     </div>
+    <!-- TODO(screenshot): replace this mock card with a screenshot of the real Dashboard from the demo sheet
+         (demo numbers only; WebP, width/height set, not lazy). Keep the mock card lower, in #how. Owner decision pending. -->
     <div class="card snap" aria-label="Example weekly snapshot">
-      <div class="top"><span>Sunday snapshot</span><span class="timer">⏱ 1 min 40 s</span></div>
+      <div class="top"><span>Weekly snapshot</span><span class="timer">⏱ 1 min 40 s</span></div>
       <table>
         <tr><td>Main account</td><td class="n">3,100</td><td class="was">was 2,000</td></tr>
         <tr><td>Cash</td><td class="n">120</td><td class="was">was 200</td></tr>
@@ -397,7 +438,7 @@
         <tr><td>Salary this week</td><td class="n">+1,500</td><td class="was">income</td></tr>
       </table>
       <div class="result"><span>Spent this week</span><b>480 EUR</b></div>
-      <p class="note">Plus net worth and savings rate, calculated for you.</p>
+      <p class="note">Four accounts and a salary, typed in under two minutes. Net worth and savings rate are calculated for you.</p>
     </div>
   </div>
 </header>
@@ -453,6 +494,7 @@
         </ul>
       </div>
     </div>
+    <a class="more" href="/guides/calculate-spending-from-balances">The full maths, with credit cards, cash and missed weeks →</a>
   </div>
 </section>
 
@@ -465,20 +507,21 @@
       <div class="card"><h3>Type the numbers</h3><p>Or answer the Telegram bot.</p><p class="time">≈ 45 seconds</p></div>
       <div class="card"><h3>Look at the dashboard</h3><p>Spend, savings rate, net worth.</p><p class="time">≈ 15 seconds</p></div>
     </div>
+    <a class="more" href="/guides/weekly-money-check-in">How to make the weekly check-in stick →</a>
   </div>
 </section>
 
 <section id="features">
   <div class="wrap">
     <div class="kicker">Features</div>
-    <h2>Everything you need, nothing to maintain</h2>
+    <h2>What the Google Sheets template tracks</h2>
     <div class="grid">
       <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Spend without transactions</h3><p>Weekly and monthly spend from balances and income.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Any currency, plus crypto</h3><p>Rates and prices from Google Finance, for every week.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Most currencies, plus Bitcoin and Ether</h3><p>Rates from Google Finance for every week. Other coins only if Google Finance prices them; stablecoins count as USD. <a href="/guides/multi-currency-net-worth-spreadsheet">Multi-currency guide&nbsp;→</a></p></div>
       <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18h16"/><path d="M7 18V9M12 18V5M17 18v-6"/></svg></div><h3>Your normal week</h3><p>Medians that one holiday can't distort. Averages too.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Savings rate and months</h3><p>Income, spend and savings per month.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Where your money is</h3><p>By type, currency, bank and country, plus each account's history.</p></div>
-      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Price moves kept apart</h3><p>A Bitcoin drop lowers net worth, not spending.</p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Savings rate and months</h3><p>Income, spend and savings per month. <a href="/guides/savings-rate">Savings rate guide&nbsp;→</a></p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Where your money is</h3><p>By type, currency, bank and country, plus each account's history. <a href="/guides/net-worth-tracker-google-sheets">Net worth guide&nbsp;→</a></p></div>
+      <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Price moves kept apart</h3><p>A Bitcoin drop lowers net worth, not spending. <a href="/guides/track-crypto-and-bank-accounts">Crypto guide&nbsp;→</a></p></div>
       <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>A plan for the future</h3><p>Net worth projected two years ahead, four scenarios.</p></div>
       <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 22c5-3 8-6.5 8-11V5l-8-3-8 3v6c0 4.5 3 8 8 11z"/></svg></div><h3>Private by design</h3><p>Your own Google Drive. No scripts, no bank logins.</p></div>
       <div><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Forgiving</h3><p>Missed a week? Just enter the next one.</p></div>
@@ -500,20 +543,21 @@
       <tr><td>Cost</td><td>Often a subscription</td><td class="us">Free</td></tr>
     </table>
     <p class="tradeoff"><b>The trade-off:</b> you see how much you spend, not on what. For most people the total is what matters.</p>
+    <a class="more" href="/guides/budget-without-tracking-transactions">Budgeting without tracking transactions: who it suits, and who it doesn't →</a>
   </div>
 </section>
 
 <section class="start" id="start">
   <div class="wrap">
     <div class="kicker" style="color:#7fd3ac">Get started</div>
-    <h2>Start today</h2>
+    <h2>Copy the free template and start today</h2>
     <p class="lead">A "Start here" tab inside walks you through it.</p>
     <ol>
       <li><b>Copy the template</b>Private, in your Google Drive.</li>
       <li><b>List your accounts</b>About ten minutes, once.</li>
-      <li><b>Type balances weekly</b>Same day each week.</li>
+      <li><b>Type balances weekly</b>Same day each week. Using the bot? Make it Monday.</li>
     </ol>
-    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Copy template →</a>
+    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:start">Get the free template →</a>
     <p class="fine">Needs a Google account.</p>
   </div>
 </section>
@@ -530,17 +574,18 @@
         <li><b>Income any time:</b> <code>/income 2500 EUR salary</code></li>
         <li><b>Questions in plain words.</b> Claude writes a formula, your sheet computes it. <b>Claude never sees your amounts.</b></li>
       </ul>
-      <div class="deploy">
-        <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%2Ftree%2Fmain%2Fbot&project-name=finance-bot&repository-name=finance-bot&env=TELEGRAM_BOT_TOKEN,OWNER_USERNAME,SHEET_ID,GOOGLE_SERVICE_ACCOUNT,ANTHROPIC_API_KEY,CRON_SECRET&envDescription=See%20the%20table%20under%20Environment%20variables&envLink=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%23environment-variables" target="_blank" rel="noopener"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
-        <a class="btn ghost small" href="https://github.com/nine876-ps/simple-finance-tracker#2-the-telegram-bot-optional" target="_blank" rel="noopener">GitHub</a>
+      <p class="plain">No coding needed. You create a free Google Cloud key, a Telegram bot and a free Vercel account, then paste six values into a form. About 20 minutes, with every click described.</p>
+      <div class="ctas">
+        <a class="btn primary" href="/guides/telegram-finance-bot-google-sheets#setup" data-track="bot-guide:bot">Set up the bot, step by step →</a>
+        <a class="btn ghost" href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener" data-track="github:bot">Source on GitHub</a>
       </div>
-      <p class="fine">About 20 minutes to set up. Free, except questions (a few cents each).</p>
+      <p class="fine">Free to run. Questions are optional and cost a few cents each, on your own Anthropic key.</p>
 
       <details class="prompt">
-        <summary>Not technical? Let an AI guide you</summary>
-        <p class="fine" style="margin-top:8px">Paste into ChatGPT, Claude or Gemini.</p>
+        <summary data-track="setup-prompt-toggle:bot">Prefer a chat assistant to walk you through it?</summary>
+        <p class="fine" style="margin-top:8px">Copy this prompt into ChatGPT, Claude or Gemini. It never asks you to paste a secret into the chat.</p>
         <div class="box">
-          <button class="btn ghost small copy" type="button" onclick="copyPrompt(this)">Copy</button>
+          <button class="btn ghost small copy" type="button" onclick="copyPrompt(this)" data-track="copy-setup-prompt:bot">Copy</button>
           <pre id="prompt">You are my patient setup guide. I want to set up the Telegram bot for "Simple Finance Tracker", a Google
 Sheets template where I enter my account balances once a week. The bot asks me for the balances every
 Monday, writes them into my sheet and sends me a summary. The code and the official instructions are here:
@@ -569,28 +614,30 @@ The steps:
    Check that my own Telegram account has a username (Settings → Username): the bot only answers that username.
 5. Optional: an Anthropic API key at console.anthropic.com for asking questions about my finances
    (a few cents per question). If I don't want it, I'll type "none" in step 6.
-6. Deploy: open the README on GitHub and click the "Deploy with Vercel" button. Help me sign in with GitHub
-   and fill in: TELEGRAM_BOT_TOKEN, OWNER_USERNAME (my Telegram username without @), SHEET_ID,
+6. Deploy: open https://simple-finance-tracker.seredkin.me/guides/telegram-finance-bot-google-sheets#deploy
+   and click the "Deploy" button there. Help me sign in with GitHub and fill in: TELEGRAM_BOT_TOKEN, OWNER_USERNAME (my Telegram username without @), SHEET_ID,
    GOOGLE_SERVICE_ACCOUNT (the whole content of the JSON file: open it in a text editor, select all, copy),
    ANTHROPIC_API_KEY (or "none"), CRON_SECRET (any long random text). Then Deploy.
 7. Open https://&lt;my-project&gt;.vercel.app/api/bot?task=setup and read me what it says. "ok": true means done.
-   If not, use the README's Troubleshooting table to fix it.
+   If not, use the Troubleshooting table in that guide to fix it.
 8. Open my bot in Telegram, press Start, then send /balances to try it.
 
 At the end, summarise what I set up, remind me that the weekly message comes on Mondays around 07:00 UTC,
-and how to change that (the schedule in bot/vercel.json in my copy of the repository).</pre>
+and how to change that (the schedule in vercel.json in my copy of the repository). Explain that the bot files
+each answer under the week that ends on my snapshot day (the date of my first Balances row), so my snapshot
+day should be Monday, or the schedule should be moved to my snapshot day.</pre>
         </div>
       </details>
     </div>
 
     <div class="card chat" aria-label="Example conversation with the bot">
-      <div class="msg"><span class="b">Weekly check-in:</span> 5 accounts to update for the week ending 06.12.<br>1/5<br><span class="b">My Bank · Main account</span> (EUR)<br>Last input: 2,000 EUR · 24.11<br>Balance now: 2,000 EUR
+      <div class="msg"><span class="b">Weekly check-in:</span> 5 accounts to update for the week ending 07.12.<br>1/5<br><span class="b">My Bank · Main account</span> (EUR)<br>Last input: 2,000 EUR · 30.11<br>Balance now: 2,000 EUR
         <div class="btns"><span>Same: 2,000</span><span>0</span></div></div>
       <div class="msg me">3100</div>
       <div class="msg"><span class="b">Wallet · Cash</span> (EUR) · 2/5<br>Balance now: 200 EUR
         <div class="btns"><span>Same: 200</span><span>0</span></div></div>
       <div class="msg me">120</div>
-      <div class="msg">… <span class="b">All accounts up to date.</span><br>Spend, last week: <span class="b">480.00</span><br>Savings rate: <span class="b">68%</span></div>
+      <div class="msg">… <span class="b">All accounts up to date.</span><br>Spend, last week: <span class="b">480.00</span><br>Savings rate, 12 weeks: <span class="b">31%</span></div>
       <div class="msg me">spend by month this year</div>
       <div class="msg"><span class="b">Spend by month, 2026</span><pre>Month     Spend
 Sep 2026  1,912.40
@@ -603,45 +650,52 @@ Nov 2026  1,768.20</pre><i>=QUERY(Weekly!A2:I, …)</i></div>
 <section id="faq">
   <div class="wrap">
     <div class="kicker">FAQ</div>
-    <h2>Questions</h2>
+    <h2>Questions about the template</h2>
     <div class="faq">
-      <details><summary>What questions can the sheet answer?</summary><p>How much you spend per week, month and year, and what your normal week is. How much you save. Your net worth and its history. Where your money is: by account, bank, currency and country. Where you'll be in a year or two.</p></details>
-      <details><summary>What data does it store?</summary><p>Only what you type: weekly balances, income, corrections and your account list. Plus exchange rates. No transactions, card numbers or bank logins.</p></details>
-      <details><summary>What can't it answer?</summary><p>What you spent on: categories, shops, single purchases. Day-by-day spend. How your investments perform.</p></details>
-      <details><summary>Why is logging every transaction overkill?</summary><p>It's a lot of work for data you rarely use, and it's why most people quit. The total and its trend are what change behaviour. If a week looks high, you'll remember why, or check your banking app.</p></details>
-      <details><summary>What if I miss a week?</summary><p>Enter the next one. That week's spend covers two.</p></details>
-      <details><summary>I pay cash a lot.</summary><p>Count your wallet weekly and enter it like any account.</p></details>
-      <details><summary>Currencies, crypto, debts?</summary><p>All supported. Debts are negative numbers.</p></details>
-      <details><summary>What about stocks?</summary><p>Don't add them as accounts. Record deposits as a correction: saved, not spent.</p></details>
-      <details><summary>Is my data safe?</summary><p>It's a plain sheet in your Drive: no scripts, no bank logins. The bot runs on your own Vercel account.</p></details>
-      <details><summary>Excel or Numbers?</summary><p>No, Google Sheets only. The phone app works.</p></details>
-      <details><summary>Does it cost anything?</summary><p>No. Only bot questions cost a few cents each.</p></details>
+      <details><summary>What can Simple Finance Tracker tell me about my money?</summary><p>How much you spend per week, month and year, and what a normal week costs you. How much of your income you save. Your net worth and its history. Where your money is: by account, bank, currency and country. And, from the Plan tab, where you'll be in a year or two.</p></details>
+      <details><summary>How long until I see my spending?</summary><p>From your second week. The first week's balances are the starting point, and spending needs two weeks to compare. Net worth shows from the first day.</p></details>
+      <details><summary>What data does the template store?</summary><p>Only what you type: weekly balances, income, the occasional correction and your list of accounts. Exchange rates load from Google Finance. No transactions, card numbers or bank logins.</p></details>
+      <details><summary>What can't the template tell me?</summary><p>What you spent on: categories, shops, single purchases. Day-by-day spending. How your investments perform. If you need categories, a transaction-based budgeting app is the better tool.</p></details>
+      <details><summary>Why not log every transaction?</summary><p>It's a lot of work for data you rarely use, and it's why most people quit. The total and its trend are what change behaviour. If a week looks high, you'll remember why, or check your banking app. More in <a href="/guides/budget-without-tracking-transactions">budgeting without tracking transactions</a>.</p></details>
+      <details><summary>What if I miss a week?</summary><p>Nothing to catch up. Enter the next week as usual; its spending figure simply covers both weeks.</p></details>
+      <details><summary>Can I track spending if I pay mostly in cash?</summary><p>Yes. Count your wallet once a week and enter it as an account of type Cash. Cash you spend lowers that balance like any other purchase. The maths, with cash withdrawals and other cases, is in <a href="/guides/calculate-spending-from-balances">how to calculate spending from your balances</a>.</p></details>
+      <details><summary>Which currencies and coins does it support?</summary><p>Most fiat currencies, plus Bitcoin and Ether. The template comes with EUR, USD, GBP, CHF, PLN, BTC and ETH; add another by typing its code in row 1 of the Rates tab (room for 25). Rates come from Google Finance for every week, so other coins work only if Google Finance has a price for them; enter stablecoins as USD. See <a href="/guides/multi-currency-net-worth-spreadsheet">the multi-currency guide</a>.</p></details>
+      <details><summary>How do I enter credit cards, loans and other debts?</summary><p>As negative balances, with the account type Liability: a card with 350 owed is −350. Paying it off from your bank account then cancels out, so it isn't counted as spending twice.</p></details>
+      <details><summary>Can I track stocks or ETFs in it?</summary><p>Not as accounts, because market moves would look like spending. Record money you move into a brokerage account as a correction, so it counts as saved, not spent.</p></details>
+      <details><summary>Does Simple Finance Tracker work in Excel or Apple Numbers?</summary><p>No. It relies on Google Sheets functions such as GOOGLEFINANCE and QUERY, so it works only in Google Sheets, including the Google Sheets phone app.</p></details>
+      <details><summary>Is my financial data safe?</summary><p>The template is a plain sheet in your own Google Drive: no scripts, no add-ons, no bank logins. The optional Telegram bot runs on your own Vercel account, and the AI behind its questions never sees your amounts (<a href="/guides/telegram-finance-bot-google-sheets">how that works</a>).</p></details>
+      <details><summary>How is this different from YNAB, Tiller or other budgeting apps?</summary><p>YNAB and most budgeting apps work with transactions: you record or import each one and give it a category, usually for a subscription. Tiller fills a spreadsheet with your bank transactions through a bank connection, also for a fee. Simple Finance Tracker needs one balance per account per week, connects to nothing and is free. In exchange, it shows how much you spend, not on what.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. The template is free and needs only a Google account. The optional Telegram bot runs on Vercel's free plan; only its question feature uses your own Anthropic API key, at a few cents per question.</p></details>
+      <details><summary>Does this site track me?</summary><p>Only if you press OK on the small banner: then a PostHog analytics cookie (EU servers) counts visits and clicks. Press No and no analytics load; only your choice is remembered. The template itself sends nothing anywhere except currency codes to Google Finance.</p></details>
     </div>
     <div class="guides" id="guides">
       <h3>Guides</h3>
       <ul>
-        <li><a href="/guides/budget-without-tracking-transactions">Budgeting without tracking transactions</a></li>
         <li><a href="/guides/net-worth-tracker-google-sheets">How to track your net worth in Google Sheets</a></li>
+        <li><a href="/guides/budget-without-tracking-transactions">Budgeting without tracking transactions</a></li>
+        <li><a href="/guides/calculate-spending-from-balances">How to calculate spending from your balances</a></li>
         <li><a href="/guides/savings-rate">How to calculate your savings rate</a></li>
         <li><a href="/guides/multi-currency-net-worth-spreadsheet">A multi-currency net worth spreadsheet</a></li>
         <li><a href="/guides/track-crypto-and-bank-accounts">Crypto and bank accounts in one sheet</a></li>
-        <li><a href="/guides/telegram-finance-bot-google-sheets">The Telegram bot: how it keeps amounts private</a></li>
+        <li><a href="/guides/weekly-money-check-in">A 2-minute weekly money check-in</a></li>
+        <li><a href="/guides/telegram-finance-bot-google-sheets">Set up the Telegram bot, step by step</a></li>
       </ul>
       <a class="all" href="/guides">All guides →</a>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
     <span>Simple Finance Tracker · free template, open-source bot</span>
-    <span><a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
+    <span><a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener" data-track="github:footer">GitHub</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker/issues/new" target="_blank" rel="noopener" data-track="issue:footer">Questions or a bug? Open an issue</a> · Made by <a href="https://www.seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
   </div>
 </footer>
 
 <script>
   function copyPrompt(btn) {
-    navigator.clipboard.writeText(document.getElementById("prompt").innerText).then(() => {
+    navigator.clipboard.writeText(document.getElementById("prompt").textContent).then(() => {
       btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1800);
     });
   }
