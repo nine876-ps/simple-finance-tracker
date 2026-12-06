@@ -1,9 +1,14 @@
 # Simple Finance Tracker
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/nine876-ps/simple-finance-tracker)](https://github.com/nine876-ps/simple-finance-tracker/releases)
+
 Track your money in about **2 minutes a week** without logging a single transaction.
 Once a week you write down how much is in each account. A Google Sheet works out what you spent,
 what you saved and where your net worth is heading.
 
+<!-- TODO(screenshot): replace with a screenshot of the Dashboard from the demo sheet (demo numbers only),
+     and add a Telegram check-in / question screenshot in the bot section. Owner decision pending. -->
 [![Simple Finance Tracker](docs/screenshot.png)](https://simple-finance-tracker.seredkin.me)
 
 **Website:** https://simple-finance-tracker.seredkin.me
@@ -20,13 +25,63 @@ This repository has:
 | [`site/`](site) | The website |
 | [`SETUP_PROMPT.md`](SETUP_PROMPT.md) | A prompt for ChatGPT, Claude or any other assistant to walk you through the bot setup step by step |
 
+## How questions stay private
+
+The bot can answer questions like "spend by month this year" with Claude, without Claude ever seeing an amount.
+The model gets the *shape* of your sheet, writes one formula, and your sheet does the maths:
+
+```mermaid
+sequenceDiagram
+    participant You
+    participant Bot as Your bot (your Vercel)
+    participant Claude
+    participant Sheet as Your Google Sheet
+    You->>Bot: "spend by month this year"
+    Bot->>Claude: question + sheet structure + account names (no amounts)
+    Claude->>Bot: one Google Sheets formula
+    Bot->>Bot: allow-list check: no internet functions, only the finance tabs
+    Bot->>Sheet: write the formula into a temporary hidden tab
+    Sheet->>Bot: the result (the tab is deleted right after)
+    Bot->>You: the result, with the formula underneath
+```
+
+1. **[`writeFormula`](bot/api/bot.ts#L415-L438)** sends Claude the question, a description of the tabs and columns,
+   your account names with their type and currency, your base currency and today's date. Nothing else.
+2. **[`checkFormula`](bot/api/bot.ts#L389-L401)** rejects any formula that uses a function outside an allow-list
+   (no `IMPORT*`, `HYPERLINK`, `IMAGE`, `GOOGLEFINANCE`, no URLs) or a tab outside the finance tabs.
+3. **[`runFormula`](bot/api/bot.ts#L441-L451)** runs it in a temporary hidden tab and deletes the tab in `finally`.
+4. If the result is an error, Claude gets only the error code (such as `#N/A`) for one retry, never the data.
+
+**Who sees what.** Anthropic: the items in step 1 and, on a retry, the formula and its error code. Telegram: your
+chat with the bot, including the balances you type (bot chats are not end-to-end encrypted). Vercel: runs your copy
+of the code; balances pass through it and are not stored. Google: your sheet, as before; the bot's service account
+can open only the sheets you share with it. Set `ANTHROPIC_API_KEY` to `none` and nothing goes to Anthropic at all.
+
+**Architecture: one file, no database.** The whole bot is [`bot/api/bot.ts`](bot/api/bot.ts) (about 700 lines),
+deployed as one Vercel function plus a weekly cron. Its only state (your Telegram ID and the account it is asking
+about) lives in a hidden `BotState` tab of your own sheet.
+
 ## 1. The template (all you really need)
 
 1. Open the template and choose **Make a copy**:
    https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy
-2. Read the **Start here** tab: setup takes about 10 minutes, then 2 minutes a week.
+2. **Settings** tab: choose your base currency.
+3. **Accounts** tab: list every account with its type (Cash, Bank, Crypto, Liability) and currency.
+4. **Balances** tab: enter this week's balance for each account. Spending appears from your second week.
 
-The sheet has no scripts or add-ons. Exchange rates and crypto prices come from Google Finance.
+The **Start here** tab inside explains each step: setup takes about 10 minutes, then 2 minutes a week.
+
+What the sheet shows:
+
+- weekly and monthly spending, worked out from balances and income;
+- your normal week: medians over 4 weeks, 12 weeks and all time, plus averages;
+- savings rate (`1 − spend ÷ income` over 12 weeks, adjustable) and a by-month table;
+- net worth and its history, by type, currency, bank and country;
+- exchange-rate and crypto price effects, kept apart from spending;
+- a two-year projection with four scenarios.
+
+The sheet has no scripts or add-ons. Rates come from Google Finance for every week: EUR, USD, GBP, CHF, PLN, BTC and
+ETH are preloaded, and you can add more codes (up to 25) as long as Google Finance prices them. Stablecoins count as USD.
 
 ## 2. The Telegram bot (optional)
 
@@ -43,6 +98,9 @@ What it does:
 Only you can use it: the bot answers just the Telegram account you name in `OWNER_USERNAME`, and only in a private chat.
 On the first `/start` it locks to that account's permanent numeric ID, so changing your @username later doesn't hand it to anyone.
 
+**Not a developer?** Follow the [step-by-step bot setup guide](https://simple-finance-tracker.seredkin.me/guides/telegram-finance-bot-google-sheets): the same steps with every click described,
+in plain words.
+
 ### What you need (about 20 minutes, all free except Claude questions)
 
 | | Where | Cost |
@@ -55,7 +113,7 @@ On the first `/start` it locks to that account's permanent numeric ID, so changi
 
 ### Step by step
 
-Not technical? Paste [`SETUP_PROMPT.md`](SETUP_PROMPT.md) into ChatGPT, Claude or Gemini and it will walk you through these steps one at a time.
+Not technical? Use the [setup guide](https://simple-finance-tracker.seredkin.me/guides/telegram-finance-bot-google-sheets#setup), or paste [`SETUP_PROMPT.md`](SETUP_PROMPT.md) into ChatGPT, Claude or Gemini and it will walk you through these steps one at a time.
 
 **1. Copy the template** (see above) and open your copy. The sheet ID is the long part of its address:
 `https://docs.google.com/spreadsheets/d/`**`THIS_PART`**`/edit`.
@@ -102,10 +160,17 @@ and checks your sheet. You should see `"ok": true`.
 ### When the weekly message comes
 
 Vercel runs the check-in on **Mondays at 07:00 UTC** (Vercel's free plan may run it any time within that hour).
-To change it, edit `schedule` in [`bot/vercel.json`](bot/vercel.json) in your copy of the repository
+To change it, edit `schedule` in `vercel.json` in your copy of the repository (here: [`bot/vercel.json`](bot/vercel.json))
 ([cron syntax](https://crontab.guru/); the free plan allows at most one run per day). You can always start it yourself with `/balances`.
 
 The bot uses the time zone set in your sheet (*File → Settings*) to decide which week it is.
+
+**Match the bot to your snapshot day.** Your weeks end on the weekday of the first date in *Balances* (in an empty
+sheet the template picks the coming Sunday), and the bot writes every answer to the week that ends on or after the
+day you answer. With Sunday weeks, a Monday answer is filed under the following Sunday, and income received later
+that week is set against balances from before it arrived. Either date your first *Balances* rows with a Monday, or
+change the cron to your snapshot day (e.g. `0 17 * * 0` for Sundays 17:00 UTC). Details:
+[which week your answers go to](https://simple-finance-tracker.seredkin.me/guides/telegram-finance-bot-google-sheets#week).
 
 ### Updating
 
@@ -131,15 +196,37 @@ To move the bot to another Telegram account: delete the hidden **BotState** tab 
 
 ### Privacy
 
-- Your balances go from Telegram to your own Vercel function to your own Google Sheet. Nothing is stored anywhere else.
-- Telegram bot chats are not end-to-end encrypted, so Telegram's servers see the messages, as with any bot.
-- With questions on, Anthropic receives your question, the sheet's column layout and your account names, never your amounts.
+See [How questions stay private](#how-questions-stay-private) at the top. In short: your balances go from Telegram
+to your own Vercel function to your own Google Sheet and are not stored anywhere else; Anthropic never sees amounts.
 
 ### Local check
 
 ```bash
 cd bot && npm install && npm run check
 ```
+
+## Guides
+
+Plain-English guides on the website:
+
+- [How to track your net worth in Google Sheets](https://simple-finance-tracker.seredkin.me/guides/net-worth-tracker-google-sheets)
+- [Budgeting without tracking transactions](https://simple-finance-tracker.seredkin.me/guides/budget-without-tracking-transactions)
+- [How to calculate spending from your bank balances](https://simple-finance-tracker.seredkin.me/guides/calculate-spending-from-balances)
+- [How to calculate your savings rate](https://simple-finance-tracker.seredkin.me/guides/savings-rate)
+- [A multi-currency net worth spreadsheet](https://simple-finance-tracker.seredkin.me/guides/multi-currency-net-worth-spreadsheet)
+- [Crypto and bank accounts in one sheet](https://simple-finance-tracker.seredkin.me/guides/track-crypto-and-bank-accounts)
+- [A 2-minute weekly money check-in](https://simple-finance-tracker.seredkin.me/guides/weekly-money-check-in)
+- [The Telegram bot, with the full setup](https://simple-finance-tracker.seredkin.me/guides/telegram-finance-bot-google-sheets)
+
+## Feedback and contributing
+
+Questions, bugs and ideas: [open an issue](https://github.com/nine876-ps/simple-finance-tracker/issues/new).
+Use Issues for questions too.
+
+Welcome: bot fixes, new period commands, clearer bot messages, translations of bot messages.
+Out of scope: spending categories, bank import, anything that sends your data to a new place.
+The template is generated by a separate script, so changes to the sheet itself go through an issue rather than a
+pull request.
 
 ## License
 
