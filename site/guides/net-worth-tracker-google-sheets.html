@@ -41,12 +41,12 @@
    "author": {
     "@type": "Person",
     "name": "Paul Seredkin",
-    "url": "https://seredkin.me/"
+    "url": "https://www.seredkin.me/"
    },
    "publisher": {
     "@type": "Person",
     "name": "Paul Seredkin",
-    "url": "https://seredkin.me/"
+    "url": "https://www.seredkin.me/"
    },
    "isPartOf": {
     "@type": "WebSite",
@@ -86,24 +86,24 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
-    <div class="links"><a href="/#how">How it works</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a><a href="/changelog">Changelog</a></div>
-    <a class="btn small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simple Finance Tracker</span></a>
+    <div class="links"><a href="/#how">How it works</a><a class="m" href="/guides">Guides</a><a class="m" href="/#faq">FAQ</a><a href="/changelog">Changelog</a></div>
+    <a class="btn small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-net-worth-tracker-google-sheets:nav">Get template</a>
   </div>
 </nav>
 
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> › <a href="/guides">Guides</a></p>
   <article>
-    <header class="head">
+    <header class="head" id="intro">
       <div class="kicker">Guide</div>
       <h1>How to track your net worth in Google Sheets</h1>
       <p class="lead">What to count, how to lay out the sheet so it never breaks, the two formulas you need, and a free template if you&#x27;d rather not build it.</p>
       <p class="meta">Updated <time datetime="2026-12-06">6 December 2026</time> · 5 min read</p>
     </header>
-    <div class="body">
+    <section class="body" id="guide">
 <p>Your net worth is one number: everything you own minus everything you owe. Tracking it over time tells you whether your finances are moving in the right direction. It doesn't care how many purchases you made or which category they belong to. That makes it one of the easiest money habits to keep.</p>
-<p>This guide shows how to track it in Google Sheets. You can build the sheet yourself with the layout below, or copy the <a href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">free Simple Finance Tracker template</a>, which already does all of it.</p>
+<p>This guide shows how to track it in Google Sheets. You can build the sheet yourself with the layout below, or copy the <a href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-net-worth-tracker-google-sheets:top">free Simple Finance Tracker template</a>, which already does all of it.</p>
 
 <h2>What counts toward net worth</h2>
 <p>Keep it to money you can count. For most people that means:</p>
@@ -167,7 +167,7 @@ Car loan            −6,000
 </ul>
 
 <h2>Or use the free template</h2>
-<p>If you'd rather not build and maintain this, the <b>Simple Finance Tracker</b> is a free Google Sheets template built on exactly this long-table layout. Once a week you type one balance per account. The sheet then shows:</p>
+<p>If you'd rather not build and maintain this, the <a href="/"><b>Simple Finance Tracker</b></a> is a free Google Sheets template built on exactly this long-table layout. Once a week you type one balance per account. The sheet then shows:</p>
 <ul>
   <li>Your <b>net worth</b> for the latest week, split into cash, bank, crypto and liabilities.</li>
   <li>A <b>History</b> tab with net worth and every account over time, by week or by month.</li>
@@ -193,14 +193,15 @@ Car loan            −6,000
 <p>Probably prices. If you hold another currency or crypto and its rate falls, your net worth falls too. That isn't spending. A good tracker shows the two separately; the template has a column just for this "FX and price effect".</p>
 <h3>Is a negative net worth bad?</h3>
 <p>It's a starting point. With a student loan or a new car loan, a negative number is normal. What matters is the direction of the line.</p>
-    </div>
-    <aside class="cta">
+    </section>
+    <section class="cta" id="cta">
+      <!-- TODO(screenshot): Dashboard screenshot from the demo sheet above the button (demo numbers only). -->
       <h2>Try it in your own sheet</h2>
       <p>Simple Finance Tracker is a free Google Sheets template. Write down your balances once a week; it shows what you spent, what you saved and what you own.</p>
-      <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get the free template →</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-net-worth-tracker-google-sheets:cta">Get the free net worth template →</a>
       <p class="fine">Free · Private, in your own Google Drive · No sign-up. <a href="/" style="color:#c9cac3">See how it works</a></p>
-    </aside>
-    <section class="related">
+    </section>
+    <section class="related" id="related">
       <h2>Related guides</h2>
       <ul>
     <li><a href="/guides/calculate-spending-from-balances">How to calculate your spending from your bank balances</a><span>The formula, credit cards, monthly totals, and median vs average.</span></li>
@@ -214,7 +215,7 @@ Car loan            −6,000
 <footer>
   <div class="wrap">
     <span>Simple Finance Tracker · free template, open-source bot</span>
-    <span><a href="/">Home</a> · <a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
+    <span><a href="/">Home</a> · <a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener" data-track="github:footer">GitHub</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker/issues/new" target="_blank" rel="noopener" data-track="issue:footer">Questions or a bug? Open an issue</a> · Made by <a href="https://www.seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
   </div>
 </footer>
 </body>

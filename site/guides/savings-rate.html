@@ -41,12 +41,12 @@
    "author": {
     "@type": "Person",
     "name": "Paul Seredkin",
-    "url": "https://seredkin.me/"
+    "url": "https://www.seredkin.me/"
    },
    "publisher": {
     "@type": "Person",
     "name": "Paul Seredkin",
-    "url": "https://seredkin.me/"
+    "url": "https://www.seredkin.me/"
    },
    "isPartOf": {
     "@type": "WebSite",
@@ -86,22 +86,23 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Simple Finance Tracker</a>
-    <div class="links"><a href="/#how">How it works</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a><a href="/changelog">Changelog</a></div>
-    <a class="btn small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get template</a>
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simple Finance Tracker</span></a>
+    <div class="links"><a href="/#how">How it works</a><a class="m" href="/guides">Guides</a><a class="m" href="/#faq">FAQ</a><a href="/changelog">Changelog</a></div>
+    <a class="btn small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-savings-rate:nav">Get template</a>
   </div>
 </nav>
 
 <main class="wrap">
   <p class="crumbs"><a href="/">Home</a> › <a href="/guides">Guides</a></p>
   <article>
-    <header class="head">
+    <header class="head" id="intro">
       <div class="kicker">Guide</div>
       <h1>How to calculate your savings rate without tracking every purchase</h1>
       <p class="lead">Your savings rate is the share of your income you keep. Here&#x27;s how to calculate it from your balances, and how to read it without fooling yourself.</p>
       <p class="meta">Updated <time datetime="2026-12-06">6 December 2026</time> · 5 min read</p>
+      <p class="tpl"><a href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-savings-rate:top">Copy the free savings rate template</a> for Google Sheets: it works this out from your weekly balances.</p>
     </header>
-    <div class="body">
+    <section class="body" id="guide">
 <p>If you only track one ratio about your money, make it your savings rate. It answers a simple question: <b>of everything that came in, how much did I keep?</b> It works at any income level, and it doesn't need categories or receipts.</p>
 
 <h2>The formula</h2>
@@ -178,16 +179,17 @@ Saved                 900
 <p>Format the cell as a percentage. Change 84 to 182 for six months.</p>
 
 <h2>The template does this for you</h2>
-<p>The free <b>Simple Finance Tracker</b> template shows your savings rate on the Dashboard, calculated as <code>1 − spend ÷ income</code> over a 12-week window (you can change its length in Settings). Its <i>By month</i> table lists income, spend, saved and savings rate for every month. Spending comes from your weekly balances, so there's nothing to log but one number per account per week, and your income.</p>
+<p>The free <a href="/"><b>Simple Finance Tracker</b></a> template shows your savings rate on the Dashboard, calculated as <code>1 − spend ÷ income</code> over a 12-week window (you can change its length in Settings). Its <i>By month</i> table lists income, spend, saved and savings rate for every month. Spending comes from your weekly balances, so there's nothing to log but one number per account per week, and your income.</p>
 <p>Currency and crypto price moves are shown separately as an "FX and price effect", so they never distort your savings rate.</p>
-    </div>
-    <aside class="cta">
+    </section>
+    <section class="cta" id="cta">
+      <!-- TODO(screenshot): Dashboard screenshot from the demo sheet above the button (demo numbers only). -->
       <h2>Try it in your own sheet</h2>
       <p>Simple Finance Tracker is a free Google Sheets template. Write down your balances once a week; it shows what you spent, what you saved and what you own.</p>
-      <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener">Get the free template →</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-savings-rate:cta">Get the free savings rate template →</a>
       <p class="fine">Free · Private, in your own Google Drive · No sign-up. <a href="/" style="color:#c9cac3">See how it works</a></p>
-    </aside>
-    <section class="related">
+    </section>
+    <section class="related" id="related">
       <h2>Related guides</h2>
       <ul>
     <li><a href="/guides/calculate-spending-from-balances">How to calculate your spending from your bank balances</a><span>The formula, credit cards, monthly totals, and median vs average.</span></li>
@@ -201,7 +203,7 @@ Saved                 900
 <footer>
   <div class="wrap">
     <span>Simple Finance Tracker · free template, open-source bot</span>
-    <span><a href="/">Home</a> · <a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener">GitHub</a> · Made by <a href="https://seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
+    <span><a href="/">Home</a> · <a href="/guides">Guides</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker" target="_blank" rel="noopener" data-track="github:footer">GitHub</a> · <a href="https://github.com/nine876-ps/simple-finance-tracker/issues/new" target="_blank" rel="noopener" data-track="issue:footer">Questions or a bug? Open an issue</a> · Made by <a href="https://www.seredkin.me/" target="_blank" rel="noopener">Paul Seredkin</a></span>
   </div>
 </footer>
 </body>
