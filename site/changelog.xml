@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Simple Finance Tracker: changelog</title>
+  <link>https://simple-finance-tracker.seredkin.me/changelog</link>
+  <atom:link href="https://simple-finance-tracker.seredkin.me/changelog.xml" rel="self" type="application/rss+xml"/>
+  <description>What changed in the Simple Finance Tracker Google Sheets template and Telegram bot.</description>
+  <language>en</language>
+  <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Balances for right now</title>
+    <link>https://simple-finance-tracker.seredkin.me/changelog#2026-12-06</link>
+    <guid isPermaLink="true">https://simple-finance-tracker.seredkin.me/changelog#2026-12-06</guid>
+    <pubDate>Sun, 06 Dec 2026 12:00:00 +0000</pubDate>
+    <description><![CDATA[<ul> <li><b>Balances go to the current week</b>, not the week that just ended. Enter them any day: the bot always writes to the week you're in.</li> <li><b>Enter an account again and the new number wins.</b> No more "this week is complete": just type the new balance.</li> <li><b>Your sheet always shows where you stand now.</b> On the first balance of a week, the bot copies every other account's latest balance into that week, so totals are never half-empty.</li> <li><b>Each account shows its bank or wallet</b> (the Provider column in Accounts), your last input with its date, and the balance now, with its value in your base currency.</li> <li><b>New <code>/accounts</code></b>: every account at a glance; tap one to update it.</li> <li><b><code>/summary</code> is a snapshot of now</b>, and tells you which accounts you haven't updated this week.</li> <li><b>New <code>/week</code>, <code>/month</code>, <code>/3months</code>, <code>/6months</code></b>: net worth then and now, change in cash &amp; bank, crypto and debts, income, spend (with a weekly average), the effect of exchange rates and prices, and how much you saved.</li> <li><b><code>/undo</code></b> takes back your last input this week and puts the account back at its previous balance.</li> <li>Fewer Google Sheets requests; if Google's per-minute limit is hit, the bot waits and tries again instead of showing an error.</li> </ul> <h3>Already have the bot? Update it</h3> <p>The <i>Deploy with Vercel</i> button made a copy of the code in your GitHub, so it doesn't update by itself:</p> <ul> <li>Open your copy on GitHub (it's called <code>finance-bot</code> unless you renamed it) and open <code>api/bot.ts</code>.</li> <li>Click the pencil (<i>Edit</i>), select everything, and paste the <a href="https://raw.githubusercontent.com/nine876-ps/simple-finance-tracker/main/bot/api/bot.ts" target="_blank" rel="noopener">new version</a>. Then <i>Commit changes</i>. Vercel redeploys within a minute.</li> <li>Open <code>https://&lt;your-project&gt;.vercel.app/api/bot?task=setup</code> once, so Telegram shows the new commands in the menu.</li> </ul> <p>Your sheet doesn't need any changes.</p>]]></description>
+  </item>
+  <item>
+    <title>First release</title>
+    <link>https://simple-finance-tracker.seredkin.me/changelog#2026-12-02</link>
+    <guid isPermaLink="true">https://simple-finance-tracker.seredkin.me/changelog#2026-12-02</guid>
+    <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+    <description><![CDATA[<ul> <li>The Google Sheets template: weekly balances, spend without logging transactions, net worth, currencies and crypto, a plan for the next years.</li> <li>The optional Telegram bot: Monday check-in, summary, <code>/income</code>, and questions in plain words answered by formulas in your sheet.</li> </ul>]]></description>
+  </item>
+</channel>
+</rss>
