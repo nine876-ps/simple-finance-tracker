@@ -49,7 +49,7 @@ Key facts:
 ## Main pages
 
 - [Home](https://simple-finance-tracker.seredkin.me/): what the template does, how the calculation works, the bot, FAQ
-- [Get the template](https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy): makes a private copy in your Google Drive
+- [Get the template](https://simple-finance-tracker.seredkin.me/copy?s=llms): makes a private copy in your Google Drive
 - [Changelog](https://simple-finance-tracker.seredkin.me/changelog): what changed in the template and the bot ([RSS](https://simple-finance-tracker.seredkin.me/changelog.xml))
 - [Source code](https://github.com/nine876-ps/simple-finance-tracker): the bot's code (one file), README with the privacy design
 

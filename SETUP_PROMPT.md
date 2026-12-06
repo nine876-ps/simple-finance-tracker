@@ -21,7 +21,7 @@ Assume I am not technical. Rules:
 
 The steps:
 1. Make my own copy of the template:
-   https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy
+   https://simple-finance-tracker.seredkin.me/copy?s=setup-prompt
    Then help me find the sheet ID (the part of the address between /d/ and /edit) and keep it in a note.
    Suggest I fill the Accounts tab now, using its "Start here" tab.
 2. Google service account (a robot account the bot uses to edit my sheet):

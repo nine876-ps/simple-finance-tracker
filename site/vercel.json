@@ -13,5 +13,22 @@
       "source": "/e/:path(.*)",
       "destination": "https://eu.i.posthog.com/:path"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/copy",
+      "destination": "https://dypvlckdiitktrpntsbn.supabase.co/functions/v1/go?k=copy-template",
+      "permanent": false
+    },
+    {
+      "source": "/deploy",
+      "destination": "https://dypvlckdiitktrpntsbn.supabase.co/functions/v1/go?k=deploy-bot",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "https://dypvlckdiitktrpntsbn.supabase.co/functions/v1/go?k=demo",
+      "permanent": false
+    }
   ]
 }

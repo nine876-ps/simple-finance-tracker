@@ -392,7 +392,7 @@
      "name": "Does this site track me?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Only if you press OK on the small banner: then a PostHog analytics cookie (EU servers) counts visits and clicks. Press No and no analytics load; only your choice is remembered. The template itself sends nothing anywhere except currency codes to Google Finance."
+      "text": "Only if you press OK on the small banner: then a PostHog analytics cookie (EU servers) counts visits and clicks. Press No and no analytics load; only your choice is remembered. Clicks on the template, example and bot-deploy links are counted by a small redirect, without cookies and without storing anything about you. The template itself sends nothing anywhere except currency codes to Google Finance."
      }
     }
    ]
@@ -404,13 +404,15 @@
 </head>
 <body>
 <!-- Click labels (data-track, read first by www.seredkin.me/a.js): <action>:<place>, e.g. copy-template:hero,
-     bot-guide:bot, github:footer. Pages other than the landing use <action>:<page>:<position>. -->
+     bot-guide:bot, github:footer. Pages other than the landing use <action>:<page>:<position>.
+     Template, example and deploy links go through /copy, /demo, /deploy?s=<placement> (redirects in vercel.json to
+     the cookie-free counter); placements must stay under 40 characters. -->
 
 <nav>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Simple Finance Tracker home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simple Finance Tracker</span></a>
     <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#bot">Bot</a><a class="m" href="#faq">FAQ</a><a class="m" href="/guides">Guides</a><a href="/changelog">Changelog</a></div>
-    <a class="btn primary small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:nav">Get template</a>
+    <a class="btn primary small" href="/copy?s=nav" target="_blank" rel="noopener" data-track="copy-template:nav">Get template</a>
   </div>
 </nav>
 
@@ -423,8 +425,8 @@
       <p class="sub">Know where your money goes in <em>2&nbsp;minutes a&nbsp;week</em>.</p>
       <p class="lead">No transactions, no categories, no bank connections. Write down your balances once a week; the sheet shows what you spent, what you saved and what you own.</p>
       <div class="ctas">
-        <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:hero">Get the free template →</a>
-        <a class="btn ghost" href="#how" data-track="how-it-works:hero">How it works</a>
+        <a class="btn primary" href="/copy?s=hero" target="_blank" rel="noopener" data-track="copy-template:hero">Get the free template →</a>
+        <a class="btn ghost" href="/demo?s=hero" target="_blank" rel="noopener" data-track="view-demo:hero">See a filled-in example</a>
       </div>
       <p class="fine">Free · Private · No sign-up</p>
     </div>
@@ -559,7 +561,7 @@
       <li><b>List your accounts</b>About ten minutes, once.</li>
       <li><b>Type balances weekly</b>Same day each week. Using the bot? Make it Monday.</li>
     </ol>
-    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:start">Get the free template →</a>
+    <a class="btn primary" href="/copy?s=start" target="_blank" rel="noopener" data-track="copy-template:start">Get the free template →</a>
     <p class="fine">Needs a Google account.</p>
   </div>
 </section>
@@ -605,7 +607,7 @@ Assume I am not technical. Rules:
 
 The steps:
 1. Make my own copy of the template:
-   https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy
+   https://simple-finance-tracker.seredkin.me/copy?s=setup-prompt
    Then help me find the sheet ID (the part of the address between /d/ and /edit) and keep it in a note.
    Suggest I fill the Accounts tab now, using its "Start here" tab.
 2. Google service account (a robot account the bot uses to edit my sheet):
@@ -669,7 +671,7 @@ Nov 2026  1,768.20</pre><i>=QUERY(Weekly!A2:I, …)</i></div>
       <details><summary>Is my financial data safe?</summary><p>The template is a plain sheet in your own Google Drive: no scripts, no add-ons, no bank logins. The optional Telegram bot runs on your own Vercel account, and the AI behind its questions never sees your amounts (<a href="/guides/telegram-finance-bot-google-sheets">how that works</a>).</p></details>
       <details><summary>How is this different from YNAB, Tiller or other budgeting apps?</summary><p>YNAB and most budgeting apps work with transactions: you record or import each one and give it a category, usually for a subscription. Tiller fills a spreadsheet with your bank transactions through a bank connection, also for a fee. Simple Finance Tracker needs one balance per account per week, connects to nothing and is free. In exchange, it shows how much you spend, not on what.</p></details>
       <details><summary>Is it really free?</summary><p>Yes. The template is free and needs only a Google account. The optional Telegram bot runs on Vercel's free plan; only its question feature uses your own Anthropic API key, at a few cents per question.</p></details>
-      <details><summary>Does this site track me?</summary><p>Only if you press OK on the small banner: then a PostHog analytics cookie (EU servers) counts visits and clicks. Press No and no analytics load; only your choice is remembered. The template itself sends nothing anywhere except currency codes to Google Finance.</p></details>
+      <details><summary>Does this site track me?</summary><p>Only if you press OK on the small banner: then a PostHog analytics cookie (EU servers) counts visits and clicks. Press No and no analytics load; only your choice is remembered. Clicks on the template, example and bot-deploy links are counted by a small redirect, without cookies and without storing anything about you. The template itself sends nothing anywhere except currency codes to Google Finance.</p></details>
     </div>
     <div class="guides" id="guides">
       <h3>Guides</h3>

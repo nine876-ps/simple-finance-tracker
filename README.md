@@ -64,7 +64,7 @@ about) lives in a hidden `BotState` tab of your own sheet.
 ## 1. The template (all you really need)
 
 1. Open the template and choose **Make a copy**:
-   https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy
+   https://simple-finance-tracker.seredkin.me/copy?s=github
 2. **Settings** tab: choose your base currency.
 3. **Accounts** tab: list every account with its type (Cash, Bank, Crypto, Liability) and currency.
 4. **Balances** tab: enter this week's balance for each account. Spending appears from your second week.
@@ -135,7 +135,7 @@ Optional but recommended: `/setjoingroups` → your bot → *Disable*.
 
 **6. Deploy**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%2Ftree%2Fmain%2Fbot&project-name=finance-bot&repository-name=finance-bot&env=TELEGRAM_BOT_TOKEN,OWNER_USERNAME,SHEET_ID,GOOGLE_SERVICE_ACCOUNT,ANTHROPIC_API_KEY,CRON_SECRET&envDescription=See%20the%20table%20under%20Environment%20variables&envLink=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%23environment-variables)
+[![Deploy with Vercel](https://vercel.com/button)](https://simple-finance-tracker.seredkin.me/deploy?s=github)
 
 The button copies this repository into your GitHub account and asks for the variables below.
 

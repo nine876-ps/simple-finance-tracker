@@ -90,7 +90,7 @@
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f7b55"/><path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simple Finance Tracker</span></a>
     <div class="links"><a href="/#how">How it works</a><a class="m" href="/guides">Guides</a><a class="m" href="/#faq">FAQ</a><a href="/changelog">Changelog</a></div>
-    <a class="btn small" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-telegram-finance-bot-google-sheets:nav">Get template</a>
+    <a class="btn small" href="/copy?s=guide-bot-nav" target="_blank" rel="noopener" data-track="copy-template:guide-telegram-finance-bot-google-sheets:nav">Get template</a>
   </div>
 </nav>
 
@@ -102,7 +102,7 @@
       <h1>A Telegram bot for your personal finance sheet, where the AI never sees your amounts</h1>
       <p class="lead">It asks for your balances every Monday, writes them into your own Google Sheet, and answers questions in plain words. You run it yourself, and the AI part never sees a single amount. Below: what it does, how the privacy works, and the full setup, step by step.</p>
       <p class="meta">Updated <time datetime="2026-12-06">6 December 2026</time> · 9 min read</p>
-      <p class="tpl">The bot works with your own copy of the template: <a href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-telegram-finance-bot-google-sheets:top">copy the free template</a> first (step 1 below).</p>
+      <p class="tpl">The bot works with your own copy of the template: <a href="/copy?s=guide-bot-top" target="_blank" rel="noopener" data-track="copy-template:guide-telegram-finance-bot-google-sheets:top">copy the free template</a> first (step 1 below). <a href="/demo?s=guide-bot-top" target="_blank" rel="noopener" data-track="view-demo:guide-telegram-finance-bot-google-sheets:top">See a filled-in example</a>.</p>
     </header>
     <section class="body" id="guide">
 <p>A spreadsheet is a good home for your money data: private, flexible, yours. Its weak spot is that you have to remember to open it. A chat bot fixes that. It comes to you, asks a few questions, and puts the answers in the right cells.</p>
@@ -183,7 +183,7 @@ Bot:  Spend by month, 2026
 <div class="note">Four values are secret: the Telegram bot token, the Google JSON key file, the Anthropic API key and the cron secret. They go only into the Vercel form in step 6. Never paste them into a chat, an email or an AI assistant. If one leaks, create a new one and replace it in Vercel.</div>
 
 <h3 id="step-1">Step 1. Copy the template and find its ID</h3>
-<p><a href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-telegram-finance-bot-google-sheets:step-1">Make your copy of the template</a> and open it. The sheet ID is the long part of its address, between <code>/d/</code> and <code>/edit</code>:</p>
+<p><a href="/copy?s=guide-bot-step-1" target="_blank" rel="noopener" data-track="copy-template:guide-telegram-finance-bot-google-sheets:step-1">Make your copy of the template</a> and open it. The sheet ID is the long part of its address, between <code>/d/</code> and <code>/edit</code>:</p>
 <pre><code>https://docs.google.com/spreadsheets/d/<b>THIS_PART</b>/edit</code></pre>
 <p>Keep it in a note for step 6. If you haven't yet, list your accounts in the <i>Accounts</i> tab; the <i>Start here</i> tab explains each column.</p>
 
@@ -213,7 +213,7 @@ Bot:  Spend by month, 2026
 
 <h3 id="deploy">Step 6. Deploy the bot to Vercel</h3>
 <p>Click the button. Sign in to Vercel with GitHub; create either account if you don't have one (Vercel's free Hobby plan is enough). Vercel copies the bot's code into a new repository in your GitHub account, then asks for six values:</p>
-<div class="deploy"><a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnine876-ps%2Fsimple-finance-tracker%2Ftree%2Fmain%2Fbot&amp;project-name=finance-bot&amp;repository-name=finance-bot&amp;env=TELEGRAM_BOT_TOKEN,OWNER_USERNAME,SHEET_ID,GOOGLE_SERVICE_ACCOUNT,ANTHROPIC_API_KEY,CRON_SECRET&amp;envDescription=Where%20to%20find%20each%20value%3A%20step%206%20of%20the%20setup%20guide&amp;envLink=https%3A%2F%2Fsimple-finance-tracker.seredkin.me%2Fguides%2Ftelegram-finance-bot-google-sheets%23deploy" target="_blank" rel="noopener" data-track="deploy-bot:guide"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a></div>
+<div class="deploy"><a href="/deploy?s=guide-bot" target="_blank" rel="noopener" data-track="deploy-bot:guide"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a></div>
 <div class="scroll"><table class="t" id="variables">
   <tr><th>Name</th><th>What to paste</th></tr>
   <tr><td><code>TELEGRAM_BOT_TOKEN</code></td><td>The token from @BotFather (step 4)</td></tr>
@@ -268,7 +268,7 @@ Bot:  Spend by month, 2026
       <!-- TODO(screenshot): Dashboard screenshot from the demo sheet above the button (demo numbers only). -->
       <h2>Try it in your own sheet</h2>
       <p>Simple Finance Tracker is a free Google Sheets template. Write down your balances once a week; it shows what you spent, what you saved and what you own.</p>
-      <a class="btn" href="https://docs.google.com/spreadsheets/d/1sgQQWhlAGxx91o_-v-kHJ6VJzoP3DzYbWszEcKKNjc0/copy" target="_blank" rel="noopener" data-track="copy-template:guide-telegram-finance-bot-google-sheets:cta">Get the free template →</a>
+      <a class="btn" href="/copy?s=guide-bot-cta" target="_blank" rel="noopener" data-track="copy-template:guide-telegram-finance-bot-google-sheets:cta">Get the free template →</a>
       <p class="fine">Free · Private, in your own Google Drive · No sign-up. <a href="/" style="color:#c9cac3">See how it works</a></p>
     </section>
     <section class="related" id="related">
