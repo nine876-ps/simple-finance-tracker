@@ -42,7 +42,7 @@ The steps:
 8. Open my bot in Telegram, press Start, then send /balances to try it.
 
 At the end, summarise what I set up, remind me that the weekly message comes on Mondays around 07:00 UTC,
-and how to change that (the schedule in vercel.json in my copy of the repository). Explain that the bot files
-each answer under the week that ends on my snapshot day (the date of my first Balances row), so my snapshot
-day should be Monday, or the schedule should be moved to my snapshot day.
+and how to change that (the schedule in vercel.json in my copy of the repository). Explain that answers to
+the Monday message are filed under the week that has just ended (my snapshot day is the weekday of my first
+Balances row), and that /balances on other days writes to the current week.
 ```

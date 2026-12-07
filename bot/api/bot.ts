@@ -1,7 +1,7 @@
 // Simple Finance Tracker: Telegram bot for the Google Sheets template.
 //
 //   POST /api/bot                 Telegram webhook (checked with a secret derived from the bot token)
-//   GET  /api/bot?task=weekly     Vercel Cron, Mondays (see vercel.json): asks for this week's balances
+//   GET  /api/bot?task=weekly     Vercel Cron, Mondays (see vercel.json): asks for the balances of the week that just ended
 //   GET  /api/bot?task=setup      run once after deploying: registers the webhook and the command menu
 //
 // No database: the owner's Telegram id is stored in a hidden "BotState" tab of your own sheet.
@@ -86,6 +86,8 @@ async function getRange(range: string, formatted = false): Promise<Row[]> {
 }
 const putRange = (range: string, values: Row[], input = "RAW") =>
   gs(`/values/${encodeURIComponent(range)}?valueInputOption=${input}`, { method: "PUT", body: JSON.stringify({ values }) });
+const putRanges = (data: { range: string; values: Row[] }[]) => data.length
+  ? gs("/values:batchUpdate", { method: "POST", body: JSON.stringify({ valueInputOption: "RAW", data }) }) : null;
 const clearRange = (range: string) => gs(`/values/${encodeURIComponent(range)}:clear`, { method: "POST", body: "{}" });
 const batch = (requests: unknown[]) => gs(":batchUpdate", { method: "POST", body: JSON.stringify({ requests }) });
 
@@ -96,11 +98,16 @@ async function stateValue(key: string): Promise<string> {
     return String(rows.find((r) => r[0] === key)?.[1] ?? "");
   } catch { return ""; }
 }
-async function setStateValue(key: string, value: string) {
+// Keys: owner_user_id, owner_chat_id, pending_account (the account the next typed number belongs to),
+// input_week (the week the open check-in writes to: the week that just ended, after the Monday message).
+async function setState(values: Record<string, string>) {
   const rows = await getRange("BotState!A1:B20");
-  const i = rows.findIndex((r) => r[0] === key);
-  const row = i >= 0 ? i + 1 : rows.length + 1;
-  await putRange(`BotState!A${row}:B${row}`, [[key, value]]);
+  let next = rows.length + 1;
+  await putRanges(Object.entries(values).map(([key, value]) => {
+    const i = rows.findIndex((r) => r[0] === key);
+    const row = i >= 0 ? i + 1 : next++;
+    return { range: `BotState!A${row}:B${row}`, values: [[key, value]] };
+  }));
 }
 
 // ---------- dates: sheet serial numbers in the sheet's own time zone ----------
@@ -123,10 +130,13 @@ async function baseCurrency() {
 }
 
 // ---------- balances: one row per (week, account); the current week is the live snapshot ----------
-// Inputs go to the CURRENT week (the week-end date on or after today). The first input of a week copies every
-// active account's latest amount into that week (note "carried"), so the week is always complete and the
-// Dashboard's latest week = balances right now. A new input for the same account and week overwrites its row:
-// the last input wins. Notes: "bot <yyyy-mm-dd hh:mm>[ · <sum>]" for bot inputs, "carried" for copies.
+// Inputs go to the CURRENT week (the week-end date on or after today), except during the Monday check-in: the
+// scheduled message opens a check-in for the week that has just ended (input_week), and answers to it go there
+// until it is complete or you start /balances yourself. The first input of a week copies every active account's
+// latest amount into that week (note "carried"), so the week is always complete and the Dashboard's latest week
+// = balances right now. A new input for the same account and week overwrites its row: the last input wins. An
+// input for a past week also updates the later weeks that only carried that account's balance forward.
+// Notes: "bot <yyyy-mm-dd hh:mm>[ · <sum>| · same]" for bot inputs, "carried" for copies.
 type Acc = { name: string; provider: string; currency: string; index: number };
 type Bal = { row: number; week: number; amount: number; note: string; base: number | null };
 const CARRIED = "carried";
@@ -150,16 +160,22 @@ const label = (a: Acc) => (a.provider && a.provider !== a.name ? `${a.provider} 
 const money = (n: number, c: string) => `${fmtNum(n)} ${c}`;
 const round0 = (n: number) => Math.round(n).toLocaleString("en-GB");
 
-async function state() {
-  const [[accRows, balRows, first, baseRow], today] = await Promise.all([
-    getRanges(["Accounts!A2:F", "Balances!A2:H", "Settings!B2", "BaseCur"]), sheetNow(),
+// state(): the week of the open check-in (input_week) if it is still the week that just ended, else the current
+// week. state(week): that week.
+async function state(want?: number) {
+  const [[accRows, balRows, first, baseRow, bot], today] = await Promise.all([
+    getRanges(["Accounts!A2:F", "Balances!A2:H", "Settings!B2", "BaseCur", "BotState!A1:B20"]), sheetNow(),
   ]);
   const base = String(baseRow[0]?.[0] || "EUR");
+  const kv = (k: string) => String(bot.find((r) => r[0] === k)?.[1] ?? "");
   const accounts: Acc[] = accRows
     .map((r, i) => ({ name: String(r[0] ?? ""), provider: String(r[1] ?? ""), currency: String(r[4] ?? ""), active: r[5] === true, index: i }))
     .filter((a) => a.name && a.active);
   const firstWeek = Number(first[0]?.[0]) || today;
-  const week = today + (((firstWeek - today) % 7) + 7) % 7; // current week: week-end date >= today
+  const current = today + (((firstWeek - today) % 7) + 7) % 7; // current week: week-end date >= today
+  const lastClosed = current === today ? current : current - 7; // the latest week-end date <= today
+  const session = Number(kv("input_week"));
+  const week = want ?? (session === lastClosed ? lastClosed : current);
   const byAcc = new Map<string, Bal[]>();
   balRows.forEach((r, i) => {
     const w = Number(r[0]), a = String(r[1] ?? "");
@@ -176,8 +192,12 @@ async function state() {
     const lastInput = inputs.sort((x, y) => x.week - y.week || stampOf(x.note).localeCompare(stampOf(y.note)) || x.row - y.row).at(-1);
     return { thisWeek, before, current: thisWeek ?? before, lastInput };
   };
+  const later = (a: Acc) => (byAcc.get(a.name) ?? []).filter((b) => b.week > week);
   const missing = accounts.filter((a) => { const t = info(a).thisWeek; return !t || isCarried(t.note); });
-  return { accounts, balRows, week, base, info, missing, nextRow: balRows.length + 2 };
+  return {
+    accounts, balRows, week, current, lastClosed, base, info, later, missing,
+    pending: kv("pending_account"), nextRow: balRows.length + 2,
+  };
 }
 type State = Awaited<ReturnType<typeof state>>;
 
@@ -196,18 +216,19 @@ function accountCard(s: State, a: Acc) {
   return lines.join("\n");
 }
 
-// Ask for the next account that has no input this week.
-async function askNext(chat: string | number, intro = "") {
-  const s = await state();
+// Ask for the next account that has no input in that week.
+async function askNext(chat: string | number, week: number) {
+  const s = await state(week);
   if (!s.accounts.length) return send(chat, "No active accounts yet: add them in the Accounts tab of your sheet.");
   if (!s.missing.length) return finish(chat, s.week);
   const a = s.missing[0];
   const done = s.accounts.length - s.missing.length + 1;
-  await ask(chat, s, a, `${intro}${done}/${s.accounts.length} · week ending ${fmtDate(s.week)}\n`);
+  await ask(chat, s, a, `${done}/${s.accounts.length} · week ending ${fmtDate(s.week)}\n`);
 }
 
 async function ask(chat: string | number, s: State, a: Acc, head = "") {
-  await setStateValue("pending_account", a.name); // the next number typed belongs to this account
+  // the next number typed belongs to this account and week
+  await setState({ pending_account: a.name, input_week: s.week < s.current ? String(s.week) : "" });
   const now = s.info(a).current;
   const buttons = [];
   if (now && now.amount !== 0) buttons.push({ text: `Same: ${fmtNum(now.amount)}`, callback_data: `s:${s.week}:${a.index}` });
@@ -216,37 +237,116 @@ async function ask(chat: string | number, s: State, a: Acc, head = "") {
     { reply_markup: { inline_keyboard: [buttons] } });
 }
 
-// Fill the current week with every active account's latest amount, once per week.
+// ---------- the check-in starts with a picker: tick the accounts that changed, the rest stay the same ----------
+const TICK = "✅ ", BOX = "▫️ ";
+type Button = { text: string; callback_data: string };
+const pickerButtons = (selected: number) => [
+  [{ text: "↺ Same as last week (all)", callback_data: "" }],
+  [{ text: selected ? `Enter ${selected} selected →` : "Tick accounts above, or tap Same", callback_data: "" }],
+];
+
+async function picker(chat: string | number, s: State, intro = "") {
+  if (!s.accounts.length) return send(chat, "No active accounts yet: add them in the Accounts tab of your sheet.");
+  if (!s.missing.length) return listAccounts(chat, s);
+  await setState({ pending_account: "", input_week: s.week < s.current ? String(s.week) : "" });
+  const lines = s.missing.map((a) => {
+    const now = s.info(a).current;
+    return `• ${esc(label(a))}: ${now ? esc(money(now.amount, a.currency)) : "no balance yet"}`;
+  });
+  let list = "";
+  for (const l of lines) { if ((list + l).length > 3000) { list += "\n…"; break; } list += (list ? "\n" : "") + l; }
+  const toggles: Button[] = s.missing.map((a) => ({ text: BOX + label(a).slice(0, 30), callback_data: `t:${s.week}:${a.index}` }));
+  const kb: Button[][] = [];
+  for (let i = 0; i < toggles.length; i += 2) kb.push(toggles.slice(i, i + 2));
+  const [same, next] = pickerButtons(0);
+  same[0].callback_data = `a:${s.week}:0`;
+  next[0].callback_data = `n:${s.week}:0`;
+  const done = s.accounts.length - s.missing.length;
+  await send(chat, `${intro}<b>Week ending ${fmtDate(s.week)}</b> · ${s.missing.length} account(s) to update` +
+    `${done ? ` (${done} already done)` : ""}\n\n${list}\n\n` +
+    `Tick the accounts whose balance changed, then tap <b>Enter selected</b>; the others keep the balance above.\n` +
+    `Nothing changed? Tap <b>Same as last week</b>.`,
+    { reply_markup: { inline_keyboard: [...kb, same, next] } });
+}
+
+// Tick or untick an account: only the buttons change, nothing is written yet.
+async function toggle(chat: string | number, data: string, message: { message_id: number; reply_markup?: { inline_keyboard: Button[][] } }) {
+  const kb = message.reply_markup?.inline_keyboard ?? [];
+  for (const row of kb) for (const b of row) {
+    if (b.callback_data === data) b.text = b.text.startsWith(TICK) ? BOX + b.text.slice(TICK.length) : TICK + b.text.slice(BOX.length);
+  }
+  const selected = kb.flat().filter((b) => b.callback_data.startsWith("t:") && b.text.startsWith(TICK)).length;
+  const nextBtn = kb.flat().find((b) => b.callback_data.startsWith("n:"));
+  if (nextBtn) nextBtn.text = pickerButtons(selected)[1][0].text;
+  await tg("editMessageReplyMarkup", { chat_id: chat, message_id: message.message_id, reply_markup: { inline_keyboard: kb } });
+}
+
+// "Same as last week" (all) or "Enter selected": unticked accounts keep their balance, ticked ones are asked one by one.
+async function pickerDone(chat: string | number, s: State, kind: string, message: { message_id: number; reply_markup?: { inline_keyboard: Button[][] } }) {
+  const ticked = new Set((message.reply_markup?.inline_keyboard ?? []).flat()
+    .filter((b) => kind === "n" && b.callback_data.startsWith("t:") && b.text.startsWith(TICK))
+    .map((b) => Number(b.callback_data.split(":")[2])));
+  const same = s.missing.filter((a) => !ticked.has(a.index));
+  const stamp = await nowStamp();
+  await writeRows(s, same.map((a) => ({ a, amount: s.info(a).current?.amount ?? 0, note: `${stamp} · same` })));
+  const rest = s.missing.length - same.length;
+  await tg("editMessageText", {
+    chat_id: chat, message_id: message.message_id, parse_mode: "HTML",
+    text: `<b>Week ending ${fmtDate(s.week)}</b>: ${same.length} account(s) kept last week's balance` +
+      (rest ? `; ${rest} to enter.` : "."),
+  });
+  if (!rest) return finish(chat, s.week);
+  return askNext(chat, s.week);
+}
+
+// Fill the week with every active account's latest amount, once per week.
 async function carryForward(s: State) {
   const rows = s.accounts.filter((a) => !s.info(a).thisWeek)
     .map((a) => [s.week, a.name, s.info(a).before?.amount ?? 0, CARRIED]);
   if (rows.length) await putRange(`Balances!A${s.nextRow}:D${s.nextRow + rows.length - 1}`, rows);
 }
 
-async function writeBalance(chat: string | number, accountName: string, amount: number, note: string) {
-  let s = await state();
+// Write balances into s.week in one request. Later weeks that only carried an account forward follow the new amount.
+async function writeRows(s0: State, items: { a: Acc; amount: number; note: string }[]) {
+  if (!items.length) return;
+  let s = s0;
+  if (items.some((i) => !s.info(i.a).thisWeek)) { await carryForward(s); s = await state(s.week); }
+  const data: { range: string; values: Row[] }[] = [];
+  for (const { a, amount, note } of items) {
+    const row = s.info(a).thisWeek!.row;
+    data.push({ range: `Balances!A${row}:D${row}`, values: [[s.week, a.name, amount, note]] });
+    for (const b of s.later(a)) {
+      if (!isCarried(b.note)) break;
+      data.push({ range: `Balances!C${b.row}`, values: [[amount]] });
+    }
+  }
+  await putRanges(data);
+}
+
+async function writeBalance(chat: string | number, accountName: string, amount: number, note: string, week: number) {
+  const s = await state(week);
   const a = s.accounts.find((x) => x.name === accountName);
   if (!a) return send(chat, "That account is no longer active.");
-  if (!s.info(a).thisWeek) { await carryForward(s); s = await state(); }
-  const row = s.info(a).thisWeek!.row;
-  await putRange(`Balances!A${row}:D${row}`, [[s.week, a.name, amount, note]]);
-  await setStateValue("pending_account", "");
+  await writeRows(s, [{ a, amount, note }]);
+  await setState({ pending_account: "" });
   await send(chat, `Saved <b>${esc(label(a))}</b>: ${esc(money(amount, a.currency))} for the week ending ${fmtDate(s.week)}.`);
-  if (s.missing.some((m) => m.name !== a.name)) return askNext(chat);
+  const wasMissing = s.missing.some((m) => m.name === a.name);
+  if (s.missing.some((m) => m.name !== a.name)) return askNext(chat, s.week);
+  if (wasMissing) return finish(chat, s.week);
 }
 
 async function finish(chat: string | number, week: number) {
-  await setStateValue("pending_account", "");
+  await setState({ pending_account: "", input_week: "" }); // the check-in is over: new inputs go to the current week
   await send(chat, `All accounts are up to date for the week ending ${fmtDate(week)}. Calculating…`);
   await new Promise((r) => setTimeout(r, 4000));
   await sendSummary(chat, week);
 }
 
 // /accounts: every active account with its last input and balance now; tap one to change it.
-async function listAccounts(chat: string | number) {
-  const s = await state();
+async function listAccounts(chat: string | number, st?: State) {
+  const s = st ?? await state();
   if (!s.accounts.length) return send(chat, "No active accounts yet: add them in the Accounts tab of your sheet.");
-  const blocks = s.accounts.map((a) => accountCard(s, a) + (s.missing.includes(a) ? "\n<i>not updated this week</i>" : ""));
+  const blocks = s.accounts.map((a) => accountCard(s, a) + (s.missing.includes(a) ? "\n<i>not updated for this week yet</i>" : ""));
   const buttons = s.accounts.map((a) => ({ text: label(a).slice(0, 40), callback_data: `u:${s.week}:${a.index}` }));
   const kb: { text: string; callback_data: string }[][] = [];
   for (let i = 0; i < buttons.length; i += 2) kb.push(buttons.slice(i, i + 2));
@@ -263,15 +363,21 @@ async function listAccounts(chat: string | number) {
 
 // /summary: the snapshot right now (the latest week = current balances).
 async function sendSummary(chat: string | number, week?: number) {
-  const [d, b, s, g] = await Promise.all([
-    getRange("Dashboard!A2:E11", true), getRange("Dashboard!A15:F24", true), state(), getRange("Balances!A2:G"),
+  const [d, b, s, g, win] = await Promise.all([
+    getRange("Dashboard!A2:E11", true), getRange("Dashboard!A15:F24", true), state(week), getRange("Balances!A2:G"),
+    getRanges(["WinShort", "WinLong"]).catch(() => [[[4]], [[12]]]),
   ]);
   const base = s.base;
+  const weeksIn = (w: string) => Number(win[/^short/i.test(w) ? 0 : 1][0]?.[0]) || (/^short/i.test(w) ? 4 : 12);
+  // Older copies of the template say "short-window median": name the number of weeks instead.
+  const named = (lab: string) => lab
+    .replace(/(short|long)[- ]window (median|avg|average)/i, (_, w, k) => `${weeksIn(w)}-week ${k}`)
+    .replace(/(short|long)[- ]window/i, (_, w) => `${weeksIn(w)} weeks`);
   const lines = [`<b>Now</b> · latest balance of every account (week ending ${esc(String(d[0]?.[1] ?? "?"))})`];
   for (const [h, v] of [[2, 3], [5, 6], [8, 9]]) { // label/value row pairs on the Dashboard
     lines.push("");
     (d[h] ?? []).forEach((lab: string, i: number) => {
-      if (lab) lines.push(`${esc(lab)}: <b>${esc(String(d[v]?.[i] ?? ""))}</b>`);
+      if (lab) lines.push(`${esc(named(String(lab)))}: <b>${esc(String(d[v]?.[i] ?? ""))}</b>`);
     });
   }
   const cash = b.filter((r) => r[0] && r[0] !== "no data yet")
@@ -283,7 +389,7 @@ async function sendSummary(chat: string | number, week?: number) {
   const noRate = g.filter((r) => Number(r[0]) === w && r[6] === "no rate").length;
   if (noRate) lines.push("", `⚠️ ${noRate} balance(s) have no exchange rate yet; totals are too low until rates load.`);
   if (s.missing.length && s.missing.length < s.accounts.length) {
-    lines.push("", `${s.missing.length} account(s) not updated this week; their last balance is used. /balances to update.`);
+    lines.push("", `${s.missing.length} account(s) not updated for the week ending ${fmtDate(s.week)}; their last balance is used. /balances to update.`);
   }
   lines.push("", "Changes: /week · /month · /3months · /6months");
   await send(chat, lines.join("\n"));
@@ -337,9 +443,10 @@ async function undo(chat: string | number) {
   }
   if (!best) return send(chat, "Nothing entered by the bot this week.");
   const prev = s.info(best.a).before?.amount ?? 0;
-  await putRange(`Balances!A${best.b.row}:D${best.b.row}`, [[s.week, best.a.name, prev, CARRIED]]);
-  await send(chat, `Removed the input for <b>${esc(label(best.a))}</b>; it is back to ${esc(money(prev, best.a.currency))} from before this week.`);
-  return ask(chat, await state(), best.a);
+  await writeRows(s, [{ a: best.a, amount: prev, note: CARRIED }]);
+  await send(chat, `Removed the input for <b>${esc(label(best.a))}</b> (week ending ${fmtDate(s.week)}); ` +
+    `it is back to ${esc(money(prev, best.a.currency))} from the week before.`);
+  return ask(chat, await state(s.week), best.a);
 }
 
 // ---------- amounts: digits, + - * / ( ), comma or dot decimals; no eval ----------
@@ -372,10 +479,10 @@ function parseAmount(text: string): { value: number; expr: string } | null {
 const SCHEMA = (base: string) => `Google Sheet "Simple Finance Tracker" (locale en_GB: comma argument separator, dot decimals). Header in row 1, data from row 2. Base currency: ${base}.
 Balances (one row per snapshot date and account): A Week, B Account, C Amount (account's own currency), D Note, E Currency, F Type (Cash|Bank|Crypto|Liability), G Rate to base, H Amount in base, I Previous amount, J Change in base, K Provider (bank/wallet), L Country.
 Flows: A Week, B Kind (Income|Correction|Plan: weekly change|Plan: one-off), C Amount, D Currency, E Note, F Rate to base, G Amount in base. Future weeks = planned.
-Weekly (one row per week): A Week, B Month (1st of month), C Net worth, D Cash & bank, E Crypto, F Liabilities, G Income, H Corrections, I Spend (weekly spending), J Spend long-window median, K FX & price effect, L Accounts entered, M Rows without rate. Money columns are in base currency.
+Weekly (one row per week): A Week, B Month (1st of month), C Net worth, D Cash & bank, E Crypto, F Liabilities, G Income, H Corrections, I Spend (weekly spending), J Spend median over the last WinLong weeks, K FX & price effect, L Accounts entered, M Rows without rate. Money columns are in base currency.
 Plan (one row per week from the plan anchor): A Week, B Plan weekly change, C Plan one-off, D Income, E-H planned Spend (Pessimistic, Optimal, Optimistic, Budget), I-L Projected net worth (same order), M Fact net worth, N-Q Fact minus projection.
 Accounts: A Account, B Provider, C Country, D Type, E Currency, F Active (TRUE/FALSE).
-Named ranges: LastWeek (latest week with data), FirstWeek, MedianSpend, PlanAnchor, WinLong, WinShort, BaseCur.
+Named ranges: LastWeek (latest week with data), FirstWeek, MedianSpend, PlanAnchor, WinLong (number of weeks, default 12), WinShort (number of weeks, default 4), BaseCur.
 Weeks are snapshot (week-end) dates. In QUERY use ranges starting at row 2 with header 0, dates as date 'yyyy-mm-dd', and label columns.`;
 
 const ALLOWED_FN = new Set(("QUERY SUM SUMIF SUMIFS SUMPRODUCT AVERAGE AVERAGEIF AVERAGEIFS MEDIAN MIN MAX MINIFS MAXIFS COUNT COUNTA " +
@@ -548,12 +655,12 @@ async function incomeButton(chat: string | number, kind: string, row: number, me
 
 // ---------- webhook ----------
 const HELP = `Commands:
-/balances – update balances for the current week (asks for accounts not updated yet, one at a time)
+/balances – update balances for the current week: tick the accounts that changed (or tap "Same as last week"), then enter them one at a time
 /accounts – every account: last input and balance now; tap one to change it
 /summary – where you stand right now
 /week · /month · /3months · /6months – what changed over that period
 /undo – take back your last balance input this week
-Balances always go to the current week; a new input for the same account replaces the earlier one.
+Answers to the Monday check-in go to the week that has just ended; everything else goes to the current week. A new input for the same account and week replaces the earlier one.
 /income 2500 EUR salary – add income any time (currency, date dd.mm and note optional)
 Anything else you write is a question about your finances, e.g. "spend by month this year".`;
 
@@ -571,8 +678,7 @@ async function webhook(update: any) {
     // First /start from OWNER_USERNAME claims the bot. After that only the numeric user id counts,
     // so changing or losing the @username can't hand the bot to someone else.
     if (OWNER_USERNAME && text.startsWith("/start") && String(from.username ?? "").toLowerCase() === OWNER_USERNAME) {
-      await setStateValue("owner_user_id", String(from.id));
-      await setStateValue("owner_chat_id", String(chat));
+      await setState({ owner_user_id: String(from.id), owner_chat_id: String(chat) });
       return send(chat, `Connected. Every Monday I'll ask for your balances.\n\n${HELP}`);
     }
     return;
@@ -583,21 +689,26 @@ async function webhook(update: any) {
     await tg("answerCallbackQuery", { callback_query_id: cb.id });
     const [kind, week, idx] = String(cb.data).split(":");
     if (kind === "ip" || kind === "iu") return incomeButton(chat, kind, Number(week), cb.message.message_id);
-    const s = await state();
-    if (Number(week) !== s.week) return send(chat, "That button is from an older week. /balances");
+    if (kind === "t") return toggle(chat, String(cb.data), cb.message);
+    const s = await state(Number(week)); // buttons carry their week: the current one or the one that just ended
+    if (s.week !== s.current && s.week !== s.lastClosed) {
+      await tg("editMessageReplyMarkup", { chat_id: chat, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [] } });
+      return send(chat, "That button is from an older week. /balances");
+    }
+    if (kind === "a" || kind === "n") return pickerDone(chat, s, kind, cb.message);
     const a = s.accounts.find((m) => m.index === Number(idx));
     if (!a) return;
     if (kind === "u") return ask(chat, s, a);
     await tg("editMessageReplyMarkup", { chat_id: chat, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [] } });
     const amount = kind === "s" ? (s.info(a).current?.amount ?? 0) : 0;
     const stamp = await nowStamp();
-    return writeBalance(chat, a.name, amount, kind === "s" ? `${stamp} · same` : stamp);
+    return writeBalance(chat, a.name, amount, kind === "s" ? `${stamp} · same` : stamp, s.week);
   }
   if (!text) return;
   if (text === "/start" || text === "/help") return send(chat, HELP);
-  if (text === "/balances") {
+  if (text === "/balances") { // starts over in the current week, also during the Monday check-in
     const s = await state();
-    return s.missing.length ? askNext(chat) : listAccounts(chat);
+    return picker(chat, await state(s.current));
   }
   if (text === "/accounts") return listAccounts(chat);
   if (text === "/summary") return sendSummary(chat);
@@ -606,12 +717,12 @@ async function webhook(update: any) {
   if (text === "/income" || text.startsWith("/income ")) return addIncome(chat, text.slice(7));
   const amount = parseAmount(text);
   if (amount) {
-    const [s, pending] = await Promise.all([state(), stateValue("pending_account")]);
-    const target = pending && s.accounts.some((x) => x.name === pending) ? pending : s.missing[0]?.name;
-    if (!target) return send(chat, "Every account is up to date this week. Tap one in /accounts to change it.");
+    const s = await state();
+    const target = s.pending && s.accounts.some((x) => x.name === s.pending) ? s.pending : s.missing[0]?.name;
+    if (!target) return send(chat, `Every account is up to date for the week ending ${fmtDate(s.week)}. Tap one in /accounts to change it.`);
     const stamp = await nowStamp();
     const note = /[-+*/]/.test(amount.expr.slice(1)) ? `${stamp} · ${amount.expr}` : stamp;
-    return writeBalance(chat, target, amount.value, note);
+    return writeBalance(chat, target, amount.value, note, s.week);
   }
   return "question";
 }
@@ -619,10 +730,11 @@ async function webhook(update: any) {
 async function weekly() {
   const owner = await stateValue("owner_chat_id");
   if (!owner) return { skipped: "nobody has pressed Start yet" };
-  const s = await state();
-  if (!s.missing.length) return { skipped: "this week is already complete" };
-  await askNext(owner, `Weekly check-in: ${s.missing.length} account(s) to update for the week ending ${fmtDate(s.week)}.\n`);
-  return { started: true };
+  const now = await state();
+  const s = await state(now.lastClosed); // the check-in is about the week that has just ended
+  if (!s.missing.length) return { skipped: `the week ending ${fmtDate(s.week)} is already complete` };
+  await picker(owner, s, "Weekly check-in. ");
+  return { started: true, week: fmtDate(s.week) };
 }
 
 async function setup(origin: string) {

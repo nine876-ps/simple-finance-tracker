@@ -97,6 +97,20 @@
     <p>What changed in the template and the Telegram bot. Follow along with the <a href="/changelog.xml">RSS feed</a>.</p>
   </header>
 
+  <article class="entry" id="2026-12-07">
+    <div class="meta"><span class="tag">Bot</span><time datetime="2026-12-07">7 December 2026</time></div>
+    <h2>A faster Monday check-in</h2>
+    <ul>
+      <li><b>Pick the accounts that changed.</b> The check-in starts with a list of the accounts left for the week and their balances. Tick the ones that changed and the bot asks only for those; the rest keep last week's balance.</li>
+      <li><b>"Same as last week"</b>: one tap when nothing changed, for all accounts at once.</li>
+      <li><b>Monday answers go to the week that just ended.</b> Answers to the Monday message are filed under your latest snapshot day (with Sunday weeks, the day before), until the check-in is complete. <code>/balances</code> and inputs on other days still go to the current week. No need to change your snapshot day for the bot any more.</li>
+      <li>Correct a past week and the current week's copied balance follows.</li>
+      <li><b>Fixed:</b> the summary didn't always arrive after the last account of the week was entered.</li>
+      <li><b>Periods in weeks, not "windows".</b> "Spend, short-window median" is now "Spend, 4-week median", "long window" is "12 weeks", in the bot's summary and in the template's Dashboard. The labels follow your Settings if you changed the lengths. Copies made earlier keep the old labels in the sheet; the bot shows the new ones anyway.</li>
+    </ul>
+    <h3>Already have the bot? Update it</h3>
+    <p>Replace <code>api/bot.ts</code> in your copy on GitHub with the <a href="https://raw.githubusercontent.com/nine876-ps/simple-finance-tracker/main/bot/api/bot.ts" target="_blank" rel="noopener">new version</a> and commit. Your sheet doesn't need any changes.</p>
+  </article>
   <article class="entry" id="2026-12-06-guides">
     <div class="meta"><span class="tag">Guides</span><time datetime="2026-12-06">6 December 2026</time></div>
     <h2>Bot setup guide and corrected claims</h2>

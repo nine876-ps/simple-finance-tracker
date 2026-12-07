@@ -591,7 +591,7 @@
     <ol>
       <li><b>Copy the template</b>Private, in your Google Drive.</li>
       <li><b>List your accounts</b>About ten minutes, once.</li>
-      <li><b>Type balances weekly</b>Same day each week. Using the bot? Make it Monday.</li>
+      <li><b>Type balances weekly</b>Same day each week, or let the bot ask on Mondays.</li>
     </ol>
     <a class="btn primary" href="/copy?s=start" target="_blank" rel="noopener" data-track="copy-template:start">Get the free template →</a>
     <p class="fine">Needs a Google account.</p>
@@ -605,7 +605,7 @@
       <h2>A Telegram bot that asks every Monday</h2>
       <p class="lead">Free, open source, answers only you.</p>
       <ul>
-        <li><b>Monday check-in:</b> one account at a time, with "same" and "0" buttons. Update any account any day.</li>
+        <li><b>Monday check-in for the week just ended:</b> tick the accounts that changed, or tap "Same as last week". Update any account any day.</li>
         <li><b>Where you stand now</b> with <code>/summary</code>; what changed with <code>/week</code>, <code>/month</code>, <code>/3months</code>, <code>/6months</code>.</li>
         <li><b>Income any time:</b> <code>/income 2500 EUR salary</code></li>
         <li><b>Questions in plain words.</b> Claude writes a formula, your sheet computes it. <b>Claude never sees your amounts.</b></li>
@@ -660,9 +660,9 @@ The steps:
 8. Open my bot in Telegram, press Start, then send /balances to try it.
 
 At the end, summarise what I set up, remind me that the weekly message comes on Mondays around 07:00 UTC,
-and how to change that (the schedule in vercel.json in my copy of the repository). Explain that the bot files
-each answer under the week that ends on my snapshot day (the date of my first Balances row), so my snapshot
-day should be Monday, or the schedule should be moved to my snapshot day.</pre>
+and how to change that (the schedule in vercel.json in my copy of the repository). Explain that answers to
+the Monday message are filed under the week that has just ended (my snapshot day is the weekday of my first
+Balances row), and that /balances on other days writes to the current week.</pre>
         </div>
       </details>
     </div>

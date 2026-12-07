@@ -110,8 +110,8 @@
 
 <h2>What it does</h2>
 <ul>
-  <li><b>A Monday check-in.</b> Every Monday morning it asks for each active account's balance, one at a time. Each question shows the bank or wallet, your last input with its date, and the balance now. Buttons: <i>Same</i> and <i>0</i>. You can type sums like <code>120+35.5</code>.</li>
-  <li><b>Any day, too.</b> Balances always go to the current week. Enter an account again and the new number replaces the old one. <code>/accounts</code> lists all accounts; tap one to update it. <code>/undo</code> takes back your last input.</li>
+  <li><b>A Monday check-in for the week that just ended.</b> Every Monday morning it lists your accounts with their balances. Tick the ones that changed and it asks for those one at a time; the rest keep last week's balance. Nothing changed? One tap on <i>Same as last week</i>. Each question shows the bank or wallet, your last input with its date, and the balance now, with <i>Same</i> and <i>0</i> buttons. You can type sums like <code>120+35.5</code>.</li>
+  <li><b>Any day, too.</b> Outside the Monday check-in, balances go to the current week. Enter an account again and the new number replaces the old one. <code>/accounts</code> lists all accounts; tap one to update it. <code>/undo</code> takes back your last input.</li>
   <li><b>Key figures when you're done.</b> Net worth, cash by currency, bank by bank, crypto, liabilities, last week's spend with medians and averages, and your savings rate.</li>
   <li><b>Where you stand now:</b> <code>/summary</code>, which also tells you which accounts you haven't updated this week.</li>
   <li><b>What changed:</b> <code>/week</code>, <code>/month</code>, <code>/3months</code>, <code>/6months</code>. Net worth then and now, income, spend, the effect of exchange rates and prices, and how much you saved.</li>
@@ -120,16 +120,21 @@
 </ul>
 
 <div class="example"><b>Example conversation</b>
-<div class="calc">Bot:  Weekly check-in: 5 accounts to update
-      for the week ending 07.12.
-      1/5  My Bank · Main account (EUR)
-      Last input: 2,000 EUR · 24.11
+<div class="calc">Bot:  Weekly check-in. Week ending 06.12
+      · 5 accounts to update
+      • My Bank · Main account: 2,000 EUR
+      • Wallet · Cash: 200 EUR
+      …
+      [✅ My Bank · Main] [✅ Wallet · Cash] …
+      [↺ Same as last week (all)]
+      [Enter 2 selected →]
+Bot:  3 account(s) kept last week's balance; 2 to enter.
+      My Bank · Main account (EUR)
       [Same: 2,000]  [0]
 You:  3100
-Bot:  Wallet · Cash (EUR) · 2/5
+Bot:  Wallet · Cash (EUR)
       [Same: 200]  [0]
 You:  120
-      …
 Bot:  All accounts up to date.
       Spend, last week: 480.00
       Savings rate, 12 weeks: 31%</div>
@@ -233,13 +238,12 @@ Bot:  Spend by month, 2026
 <p>Prefer a chat assistant to walk you through these steps? The homepage has a <a href="/#bot">ready-made prompt</a> for ChatGPT, Claude or Gemini. It tells the assistant to go one step at a time and never to ask for a secret.</p>
 
 <h2 id="week">Which week your answers go to</h2>
-<p>Your weeks end on your <b>snapshot day</b>: the weekday of the first date in your <i>Balances</i> tab. In an empty sheet the template picks the coming Sunday. The bot writes every answer to the week that ends on or after the day you answer.</p>
-<p>So the Monday check-in fits best when your weeks end on Monday. With Sunday weeks, a Monday answer is filed under the following Sunday, six days early. Income that arrives later that week is then set against balances from before it arrived, so one week looks too high and the next too low. They even out over two weeks, but it's easy to avoid. Pick one:</p>
+<p>Your weeks end on your <b>snapshot day</b>: the weekday of the first date in your <i>Balances</i> tab. In an empty sheet the template picks the coming Sunday.</p>
 <ul>
-  <li><b>Make Monday your snapshot day.</b> Date your first <i>Balances</i> rows with a Monday before you start with the bot. Each Monday check-in then lands on that Monday.</li>
-  <li><b>Or move the bot to your day.</b> In your copy of the code on GitHub, open <code>vercel.json</code>, click the pencil, and change <code>0 7 * * 1</code> (Mondays at 07:00 UTC) to your day: <code>0 17 * * 0</code> is Sundays at 17:00 UTC. Pick an hour that is still Sunday where you live, then commit; Vercel redeploys by itself.</li>
+  <li><b>The Monday check-in is about the week that has just ended.</b> Its answers go to your latest snapshot day: with Sunday weeks, the Sunday before; with Monday weeks, that same Monday. It stays on that week until every account is in, even if you answer a day later.</li>
+  <li><b>Everything else goes to the current week</b>, the one that ends on or after today: <code>/balances</code> (which also closes an open Monday check-in), and updates on any other day.</li>
 </ul>
-<p>Either way, you can update any account on any day: the latest number for the week wins.</p>
+<p>Any snapshot day works, so you don't need to change it for the bot. If you correct a past week and the current week only copied that account's old balance, the bot updates the copy too. You can update any account on any day: the latest number for the week wins.</p>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <div class="scroll"><table class="t">
@@ -251,7 +255,6 @@ Bot:  Spend by month, 2026
   <tr><td>The bot doesn't answer <code>/start</code></td><td><code>OWNER_USERNAME</code> must be your exact Telegram username, and you need a username in Telegram settings.</td></tr>
   <tr><td>No Monday message</td><td>Check Vercel → your project → <i>Cron Jobs</i>, and that <code>CRON_SECRET</code> is set. You can always start with <code>/balances</code>.</td></tr>
   <tr><td>"Questions are off"</td><td>Set <code>ANTHROPIC_API_KEY</code> and redeploy.</td></tr>
-  <tr><td>Monday answers show under next Sunday</td><td>Your weeks end on Sunday. See <a href="#week">which week your answers go to</a>.</td></tr>
 </table></div>
 <p>To move the bot to another Telegram account: delete the hidden <i>BotState</i> tab in your sheet (<i>View → Hidden sheets</i>), change <code>OWNER_USERNAME</code> in Vercel, redeploy, and press Start from the new account.</p>
 

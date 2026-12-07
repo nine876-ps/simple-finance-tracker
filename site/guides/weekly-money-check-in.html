@@ -180,7 +180,7 @@
 
 <h2>Making it stick</h2>
 <ul>
-  <li><b>Fix the day and time.</b> Sunday evening or Monday morning works for many people. The same moment every week turns it into a habit, not a decision. If you'll use the Telegram bot, choose Monday: that's when it asks.</li>
+  <li><b>Fix the day and time.</b> Sunday evening or Monday morning works for many people. The same moment every week turns it into a habit, not a decision. If you'll use the Telegram bot, it asks on Monday mornings about the week that just ended.</li>
   <li><b>Attach it to something you already do.</b> Weekend coffee, the train to work on Monday, the evening tea.</li>
   <li><b>Set a reminder.</b> A recurring calendar event, or a bot that asks you (more below).</li>
   <li><b>Open the apps in the same order every time.</b> It becomes automatic.</li>
@@ -190,8 +190,8 @@
 <p>That last point is the real advantage over transaction logging. A missed day in a budgeting app is a pile of receipts. A missed week here costs you nothing.</p>
 
 <h2>Let a bot ask you</h2>
-<p>If remembering is the hard part, have something ask you. The open-source Telegram bot for the Simple Finance Tracker sends you a check-in every Monday. It goes through your accounts one at a time, shows the last balance, and offers <i>Same</i> and <i>0</i> buttons, so unchanged accounts take one tap. When all accounts are in, it sends last week's spend and your savings rate.</p>
-<p>One thing to set up right: the bot files each answer under the week that ends on your snapshot day. So with the bot, make Monday your snapshot day, or move the bot's day to yours. Both take a minute; the <a href="/guides/telegram-finance-bot-google-sheets#week">bot guide explains how</a>, along with the full setup.</p>
+<p>If remembering is the hard part, have something ask you. The open-source Telegram bot for the Simple Finance Tracker sends you a check-in every Monday. It lists your accounts with last week's balances; you tick the ones that changed and type only those. Nothing changed? One tap on <i>Same as last week</i>. When all accounts are in, it sends last week's spend and your savings rate.</p>
+<p>Answers to the Monday check-in go to the week that has just ended, whatever your snapshot day. The <a href="/guides/telegram-finance-bot-google-sheets#week">bot guide explains the details</a>, along with the full setup.</p>
 
 <h2>A sheet made for this routine</h2>
 <p>The free <a href="/"><b>Simple Finance Tracker</b></a> Google Sheets template is built around exactly this weekly check-in. You type one balance per account and your income; the Dashboard shows:</p>

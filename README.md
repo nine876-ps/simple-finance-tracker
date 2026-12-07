@@ -88,8 +88,8 @@ ETH are preloaded, and you can add more codes (up to 25) as long as Google Finan
 
 What it does:
 
-- **Every Monday** it asks for each active account's balance, one at a time, showing the bank or wallet, your last input and the balance now. Buttons: *Same* and *0*. Sums like `120+35.5` work.
-- Balances always go to the **current week**; enter any account again any day and the new number replaces the old one. The first balance of a week copies the other accounts' latest balances, so the sheet always shows where you stand now.
+- **Every Monday** it asks about the week that has just ended. First it lists your accounts with last week's balances: tick the ones that changed, or tap **Same as last week** if nothing did. The unticked accounts keep their balance; the ticked ones are asked one at a time (buttons *Same* and *0*; sums like `120+35.5` work).
+- Answers to the Monday check-in go to the **week that has just ended** (your last snapshot day). Everything else (`/balances`, `/accounts`, any other day) goes to the **current week**; enter any account again and the new number replaces the old one. The first balance of a week copies the other accounts' latest balances, so the sheet always shows where you stand now.
 - When all accounts are in, it sends the **key figures**: net worth, cash by currency, bank by bank, crypto, liabilities, weekly spend (last week, medians, averages), savings rate.
 - `/week`, `/month`, `/3months`, `/6months`: what changed over that period (net worth, income, spend, rate effects, savings).
 - `/income 2500 EUR salary` adds income at any time, into the right week.
@@ -166,11 +166,12 @@ To change it, edit `schedule` in `vercel.json` in your copy of the repository (h
 
 The bot uses the time zone set in your sheet (*File → Settings*) to decide which week it is.
 
-**Match the bot to your snapshot day.** Your weeks end on the weekday of the first date in *Balances* (in an empty
-sheet the template picks the coming Sunday), and the bot writes every answer to the week that ends on or after the
-day you answer. With Sunday weeks, a Monday answer is filed under the following Sunday, and income received later
-that week is set against balances from before it arrived. Either date your first *Balances* rows with a Monday, or
-change the cron to your snapshot day (e.g. `0 17 * * 0` for Sundays 17:00 UTC). Details:
+**Which week your answers go to.** Your weeks end on the weekday of the first date in *Balances* (in an empty sheet
+the template picks the coming Sunday). Answers to the Monday check-in go to the latest week that has ended by the
+day you answer: with Sunday weeks, the Sunday just before; with Monday weeks, that Monday. The check-in stays on
+that week until it is complete or you type `/balances`, which starts over in the current week (the week that ends
+on or after today). All other inputs go to the current week. If a later week already exists and only carried an
+account's old balance forward, it is updated too. Details:
 [which week your answers go to](https://simple-finance-tracker.seredkin.me/guides/telegram-finance-bot-google-sheets#week).
 
 ### Updating
