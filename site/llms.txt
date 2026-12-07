@@ -46,6 +46,10 @@ Key facts:
 2. Type the balances (and any income in Flows), or answer the Telegram bot.
 3. Look at last week's spend against your median week, your savings rate and your net worth.
 
+## Works with
+
+- [Personal AI Assistant](https://andrey-markin.com/products/personal-assistant): an open-source Telegram assistant on the user's own server (Claude Code, Codex or pi). Users who already run it can make the weekly check-in one of its recurring jobs instead of deploying the Telegram bot: it asks for balances, writes Balances columns A–D (Week, Account, Amount, Note) and Flows columns A–E for income, then reads spend and net worth from the Weekly tab. In this setup the assistant's AI model does see the amounts. Setup docs: https://share.mark-life.com/personal-assistant/docs/setup-overview/
+
 ## Main pages
 
 - [Home](https://simple-finance-tracker.seredkin.me/): what the template does, how the calculation works, the bot, FAQ
